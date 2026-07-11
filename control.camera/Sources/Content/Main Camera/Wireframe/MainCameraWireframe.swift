@@ -93,6 +93,7 @@ class MainCameraWireframe: BaseWireframe {
         presenter.soundService = soundService
         presenter.presetsStorage = PresetsStorageImplementation.default
         presenter.presetMapper = PresetMapperImplementation()
+        presenter.proSubscriptionService = ProSubscriptionServiceImplementation.default
         presenter.captureEventService = captureEventService
 
         captureEventService.output = presenter

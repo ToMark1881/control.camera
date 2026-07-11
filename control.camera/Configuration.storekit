@@ -1,0 +1,91 @@
+{
+  "identifier" : "F1A7C2E4-9B3D-4E5A-8C6F-0D1B2A3C4D5E",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "29.99",
+      "familyShareable" : false,
+      "internalID" : "A1B2C3D4-0001-0000-0000-000000000001",
+      "localizations" : [
+        {
+          "description" : "Unlock all PRO controls forever",
+          "displayName" : "PRO Lifetime",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "tomark.controlcamera.pro.lifetime",
+      "referenceName" : "PRO Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "A1B2C3D4-0002-0000-0000-000000000001",
+      "localizations" : [
+
+      ],
+      "name" : "PRO",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "1.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "A1B2C3D4-0003-0000-0000-000000000001",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlock all PRO controls",
+              "displayName" : "PRO Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "tomark.controlcamera.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "PRO Monthly",
+          "subscriptionGroupID" : "A1B2C3D4-0002-0000-0000-000000000001",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "19.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "A1B2C3D4-0003-0000-0000-000000000002",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlock all PRO controls",
+              "displayName" : "PRO Yearly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "tomark.controlcamera.pro.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "PRO Yearly",
+          "subscriptionGroupID" : "A1B2C3D4-0002-0000-0000-000000000001",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

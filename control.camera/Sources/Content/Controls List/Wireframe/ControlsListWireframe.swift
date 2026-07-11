@@ -67,6 +67,7 @@ final class ControlsListWireframe: BaseWireframe {
         presenter.router = router
         presenter.builder = builder
         presenter.arrangeService = arrangeService
+        presenter.proSubscriptionService = ProSubscriptionServiceImplementation.default
         
         view.output = presenter
         view.dataSource = dataSource

@@ -93,6 +93,20 @@
 		7D9893DE3001726A002090C0 /* UIImage+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9893DC3001726A002090C0 /* UIImage+Extensions.swift */; };
 		7D9893E03001748D002090C0 /* UIColor+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9893DF3001748D002090C0 /* UIColor+Extensions.swift */; };
 		7D9893E13001748D002090C0 /* UIColor+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9893DF3001748D002090C0 /* UIColor+Extensions.swift */; };
+		7DE8F7FC3002AB2C000CE7BF /* PaywallPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE8F7F23002AB2C000CE7BF /* PaywallPresenter.swift */; };
+		7DE8F7FD3002AB2C000CE7BF /* PaywallModuleOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE8F7F13002AB2C000CE7BF /* PaywallModuleOutput.swift */; };
+		7DE8F7FE3002AB2C000CE7BF /* PaywallWireframe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE8F7FA3002AB2C000CE7BF /* PaywallWireframe.swift */; };
+		7DE8F7FF3002AB2C000CE7BF /* PaywallViewInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE8F7F73002AB2C000CE7BF /* PaywallViewInput.swift */; };
+		7DE8F8003002AB2C000CE7BF /* PaywallViewOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE8F7F83002AB2C000CE7BF /* PaywallViewOutput.swift */; };
+		7DE8F8013002AB2C000CE7BF /* PaywallViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE8F7F63002AB2C000CE7BF /* PaywallViewController.swift */; };
+		7DE8F8023002AB2C000CE7BF /* PaywallRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE8F7F43002AB2C000CE7BF /* PaywallRouter.swift */; };
+		7DE8F8033002AB2C000CE7BF /* PaywallPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE8F7F23002AB2C000CE7BF /* PaywallPresenter.swift */; };
+		7DE8F8043002AB2C000CE7BF /* PaywallModuleOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE8F7F13002AB2C000CE7BF /* PaywallModuleOutput.swift */; };
+		7DE8F8053002AB2C000CE7BF /* PaywallWireframe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE8F7FA3002AB2C000CE7BF /* PaywallWireframe.swift */; };
+		7DE8F8063002AB2C000CE7BF /* PaywallViewInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE8F7F73002AB2C000CE7BF /* PaywallViewInput.swift */; };
+		7DE8F8073002AB2C000CE7BF /* PaywallViewOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE8F7F83002AB2C000CE7BF /* PaywallViewOutput.swift */; };
+		7DE8F8083002AB2C000CE7BF /* PaywallViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE8F7F63002AB2C000CE7BF /* PaywallViewController.swift */; };
+		7DE8F8093002AB2C000CE7BF /* PaywallRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE8F7F43002AB2C000CE7BF /* PaywallRouter.swift */; };
 		FA014EF82B9EF0E300DB928F /* ISOCameraControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA014EF72B9EF0E300DB928F /* ISOCameraControl.swift */; };
 		FA014EF92B9EF0E300DB928F /* ISOCameraControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA014EF72B9EF0E300DB928F /* ISOCameraControl.swift */; };
 		FA0188C52BCF952300572A9B /* FormatCameraControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0188C42BCF952300572A9B /* FormatCameraControl.swift */; };
@@ -278,6 +292,7 @@
 		FA56FF372B88E3A600CC1080 /* CameraContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA56FF362B88E3A600CC1080 /* CameraContainerView.swift */; };
 		FA56FF382B88E3A600CC1080 /* CameraContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA56FF362B88E3A600CC1080 /* CameraContainerView.swift */; };
 		FA595FB9031AFFC669D2693D /* ControlGroupHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA3DD278CBF8689340E7ADFE /* ControlGroupHeaderView.swift */; };
+		FA5ECE7B6E9721824ACB940E /* ProSubscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAD594DB4F976EC9A422926F /* ProSubscriptionService.swift */; };
 		FA630E0EF61966837EF09296 /* ManagePresetsCameraControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAAB26FE42DFDCEBAADD85AC /* ManagePresetsCameraControl.swift */; };
 		FA696F352B875249004F78BD /* CroppingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA696F342B875248004F78BD /* CroppingService.swift */; };
 		FA696F362B875249004F78BD /* CroppingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA696F342B875248004F78BD /* CroppingService.swift */; };
@@ -317,6 +332,7 @@
 		FA878F9E2BB95BB2002C88E2 /* SwitchControlViewInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA878F9D2BB95BB2002C88E2 /* SwitchControlViewInput.swift */; };
 		FA878F9F2BB95BB2002C88E2 /* SwitchControlViewInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA878F9D2BB95BB2002C88E2 /* SwitchControlViewInput.swift */; };
 		FA8C53DB4AC1E60AB9CDFD73 /* ManagePresetsViewInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0EF2633F531FC0881E17F4 /* ManagePresetsViewInput.swift */; };
+		FA907CE55A84EDA5E4F34B78 /* ProSubscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAD594DB4F976EC9A422926F /* ProSubscriptionService.swift */; };
 		FA96C6E9D24E777065F5EAAD /* ManagePresetsWireframe.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA73D26FD5B06B4A282ADF57 /* ManagePresetsWireframe.swift */; };
 		FA974EE6777058FF71188854 /* SavePresetCameraControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADDACABB1E7562DFAB5F56A /* SavePresetCameraControl.swift */; };
 		FA97E9DDBE2663C17D8A4420 /* ManagePresetsRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAAA806F5C99D226054983A1 /* ManagePresetsRouter.swift */; };
@@ -594,6 +610,13 @@
 		7D9893D9300170A8002090C0 /* UIFont+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIFont+Extensions.swift"; sourceTree = "<group>"; };
 		7D9893DC3001726A002090C0 /* UIImage+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Extensions.swift"; sourceTree = "<group>"; };
 		7D9893DF3001748D002090C0 /* UIColor+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extensions.swift"; sourceTree = "<group>"; };
+		7DE8F7F13002AB2C000CE7BF /* PaywallModuleOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallModuleOutput.swift; sourceTree = "<group>"; };
+		7DE8F7F23002AB2C000CE7BF /* PaywallPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallPresenter.swift; sourceTree = "<group>"; };
+		7DE8F7F43002AB2C000CE7BF /* PaywallRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallRouter.swift; sourceTree = "<group>"; };
+		7DE8F7F63002AB2C000CE7BF /* PaywallViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallViewController.swift; sourceTree = "<group>"; };
+		7DE8F7F73002AB2C000CE7BF /* PaywallViewInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallViewInput.swift; sourceTree = "<group>"; };
+		7DE8F7F83002AB2C000CE7BF /* PaywallViewOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallViewOutput.swift; sourceTree = "<group>"; };
+		7DE8F7FA3002AB2C000CE7BF /* PaywallWireframe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallWireframe.swift; sourceTree = "<group>"; };
 		FA014EF72B9EF0E300DB928F /* ISOCameraControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISOCameraControl.swift; sourceTree = "<group>"; };
 		FA0188C42BCF952300572A9B /* FormatCameraControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormatCameraControl.swift; sourceTree = "<group>"; };
 		FA0307752B9072C200AC9B27 /* ActionSwitchViewProps.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ActionSwitchViewProps.swift; sourceTree = "<group>"; };
@@ -758,6 +781,7 @@
 		FABD87B52B9118AB00CBFA49 /* RangeWithDefaultSwitchControlRouterOutputProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RangeWithDefaultSwitchControlRouterOutputProtocol.swift; sourceTree = "<group>"; };
 		FABD87B62B9118AB00CBFA49 /* RangeWithDefaultSwitchControlRouter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RangeWithDefaultSwitchControlRouter.swift; sourceTree = "<group>"; };
 		FACF0FD2AE8D0B1E074D21CC /* ManagePresetsModuleOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagePresetsModuleOutput.swift; sourceTree = "<group>"; };
+		FAD594DB4F976EC9A422926F /* ProSubscriptionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProSubscriptionService.swift; sourceTree = "<group>"; };
 		FAD89AAA2BA6D9E300F19558 /* CollectionViewDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionViewDataSource.swift; sourceTree = "<group>"; };
 		FAD89AAD2BA6DA5100F19558 /* CollectionSectionModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CollectionSectionModel.swift; sourceTree = "<group>"; };
 		FAD89AAE2BA6DA5100F19558 /* ReusableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ReusableView.swift; sourceTree = "<group>"; };
@@ -794,6 +818,7 @@
 		FAEEEF482902AD3D0019EE29 /* CameraViewConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraViewConfiguration.swift; sourceTree = "<group>"; };
 		FAF15C8D64F124882596CEC8 /* ManagePresetsViewOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagePresetsViewOutput.swift; sourceTree = "<group>"; };
 		FAF2EBE234FB387C680670D4 /* SelectPresetCameraControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectPresetCameraControl.swift; sourceTree = "<group>"; };
+		FAF3D8FA8735B7CF99228C0B /* Configuration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Configuration.storekit; sourceTree = "<group>"; };
 		FAFAF959E88C1F3512170E38 /* PresetMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetMapper.swift; sourceTree = "<group>"; };
 		FAFE39DF2BA7641B00DAB5A2 /* ControlContainerCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlContainerCollectionViewCell.swift; sourceTree = "<group>"; };
 		FAFE39E02BA7641B00DAB5A2 /* ControlContainerCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ControlContainerCollectionViewCell.xib; sourceTree = "<group>"; };
@@ -868,6 +893,7 @@
 			children = (
 				7D57C40F27F898E3007F3CC5 /* main.swift */,
 				7D57C3DF27F898AB007F3CC5 /* AppDelegate.swift */,
+				FAF3D8FA8735B7CF99228C0B /* Configuration.storekit */,
 				7D57C41127F898F5007F3CC5 /* Assets */,
 				7D57C41327F89946007F3CC5 /* Sources */,
 				7D57C41227F89902007F3CC5 /* Supporting Files */,
@@ -931,6 +957,7 @@
 				FA37A700290262A000B9F575 /* Onboarding */,
 				FAEEEF182902A31B0019EE29 /* Main Camera */,
 				FAA25FF42BB738D600E2F06E /* Controls List */,
+				FA8D78FDED0BF2B447DF44A7 /* Paywall */,
 				FA601DFF9EE068AB062F2E65 /* Manage Presets */,
 				FA2644052902D28C00655F22 /* Camera Control */,
 			);
@@ -1155,6 +1182,41 @@
 				FA623599F7826BC7CF4756C3 /* PresetCellViewModel.swift */,
 			);
 			path = Entities;
+			sourceTree = "<group>";
+		};
+		7DE8F7F33002AB2C000CE7BF /* Presenter */ = {
+			isa = PBXGroup;
+			children = (
+				7DE8F7F13002AB2C000CE7BF /* PaywallModuleOutput.swift */,
+				7DE8F7F23002AB2C000CE7BF /* PaywallPresenter.swift */,
+			);
+			path = Presenter;
+			sourceTree = "<group>";
+		};
+		7DE8F7F53002AB2C000CE7BF /* Router */ = {
+			isa = PBXGroup;
+			children = (
+				7DE8F7F43002AB2C000CE7BF /* PaywallRouter.swift */,
+			);
+			path = Router;
+			sourceTree = "<group>";
+		};
+		7DE8F7F93002AB2C000CE7BF /* View */ = {
+			isa = PBXGroup;
+			children = (
+				7DE8F7F63002AB2C000CE7BF /* PaywallViewController.swift */,
+				7DE8F7F73002AB2C000CE7BF /* PaywallViewInput.swift */,
+				7DE8F7F83002AB2C000CE7BF /* PaywallViewOutput.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		7DE8F7FB3002AB2C000CE7BF /* Wireframe */ = {
+			isa = PBXGroup;
+			children = (
+				7DE8F7FA3002AB2C000CE7BF /* PaywallWireframe.swift */,
+			);
+			path = Wireframe;
 			sourceTree = "<group>";
 		};
 		FA0307732B9072C200AC9B27 /* Action Switch Control */ = {
@@ -1436,6 +1498,7 @@
 			isa = PBXGroup;
 			children = (
 				FA48CC382B7AB9E200E19814 /* CameraSettingsStorage.swift */,
+				FAD594DB4F976EC9A422926F /* ProSubscriptionService.swift */,
 				FAFAF959E88C1F3512170E38 /* PresetMapper.swift */,
 				FA572A2F93AEAE48400D62D0 /* PresetsStorage.swift */,
 				FA5399AD2BCF07090021B28F /* OnboardingService.swift */,
@@ -1513,6 +1576,17 @@
 				FA6F7AE12B7C010D00F7EFB0 /* ArraySwitchControlRouter.swift */,
 			);
 			path = Router;
+			sourceTree = "<group>";
+		};
+		FA8D78FDED0BF2B447DF44A7 /* Paywall */ = {
+			isa = PBXGroup;
+			children = (
+				7DE8F7F33002AB2C000CE7BF /* Presenter */,
+				7DE8F7F53002AB2C000CE7BF /* Router */,
+				7DE8F7F93002AB2C000CE7BF /* View */,
+				7DE8F7FB3002AB2C000CE7BF /* Wireframe */,
+			);
+			path = Paywall;
 			sourceTree = "<group>";
 		};
 		FAA25FF42BB738D600E2F06E /* Controls List */ = {
@@ -2152,6 +2226,7 @@
 				FA2644342902DC7C00655F22 /* SimpleSwitchViewProps.swift in Sources */,
 				7D57C45D27F89DFB007F3CC5 /* Array+Extensions.swift in Sources */,
 				FABD87A42B90E8E300CBFA49 /* FocusCameraControl.swift in Sources */,
+				FA907CE55A84EDA5E4F34B78 /* ProSubscriptionService.swift in Sources */,
 				FA235688A3F47154B5FEC9FD /* ControlGroup.swift in Sources */,
 				FA595FB9031AFFC669D2693D /* ControlGroupHeaderView.swift in Sources */,
 				FA73D60209E52A6A32439B37 /* ControlGroupHeaderViewModel.swift in Sources */,
@@ -2278,6 +2353,13 @@
 				FA26441B2902D3DF00655F22 /* SimpleSwitchControlRouterOutput.swift in Sources */,
 				7D7AAC4730018DC100AA6E06 /* UIView+Constrainable.swift in Sources */,
 				7D7AAC4830018DC100AA6E06 /* UIEdgeInsets+Extensions.swift in Sources */,
+				7DE8F7FC3002AB2C000CE7BF /* PaywallPresenter.swift in Sources */,
+				7DE8F7FD3002AB2C000CE7BF /* PaywallModuleOutput.swift in Sources */,
+				7DE8F7FE3002AB2C000CE7BF /* PaywallWireframe.swift in Sources */,
+				7DE8F7FF3002AB2C000CE7BF /* PaywallViewInput.swift in Sources */,
+				7DE8F8003002AB2C000CE7BF /* PaywallViewOutput.swift in Sources */,
+				7DE8F8013002AB2C000CE7BF /* PaywallViewController.swift in Sources */,
+				7DE8F8023002AB2C000CE7BF /* PaywallRouter.swift in Sources */,
 				7D7AAC4930018DC100AA6E06 /* Constrainable+Superview.swift in Sources */,
 				7D7AAC4A30018DC100AA6E06 /* Constrainable+Constraints.swift in Sources */,
 				7D7AAC4B30018DC100AA6E06 /* Constraints+Activation.swift in Sources */,
@@ -2404,6 +2486,7 @@
 				FA2644352902DC7C00655F22 /* SimpleSwitchViewProps.swift in Sources */,
 				7D92BE8D27F8A6240025398D /* Array+Extensions.swift in Sources */,
 				FABD87A52B90E8E300CBFA49 /* FocusCameraControl.swift in Sources */,
+				FA5ECE7B6E9721824ACB940E /* ProSubscriptionService.swift in Sources */,
 				FA3746E7955F7A6FBA9D6C0A /* ControlGroup.swift in Sources */,
 				FAF2873FC668C6C0ED79188B /* ControlGroupHeaderView.swift in Sources */,
 				FAE5D1550B7761CEFCAAB674 /* ControlGroupHeaderViewModel.swift in Sources */,
@@ -2530,6 +2613,13 @@
 				FA26441C2902D3DF00655F22 /* SimpleSwitchControlRouterOutput.swift in Sources */,
 				7D7AAC4130018DC100AA6E06 /* UIView+Constrainable.swift in Sources */,
 				7D7AAC4230018DC100AA6E06 /* UIEdgeInsets+Extensions.swift in Sources */,
+				7DE8F8033002AB2C000CE7BF /* PaywallPresenter.swift in Sources */,
+				7DE8F8043002AB2C000CE7BF /* PaywallModuleOutput.swift in Sources */,
+				7DE8F8053002AB2C000CE7BF /* PaywallWireframe.swift in Sources */,
+				7DE8F8063002AB2C000CE7BF /* PaywallViewInput.swift in Sources */,
+				7DE8F8073002AB2C000CE7BF /* PaywallViewOutput.swift in Sources */,
+				7DE8F8083002AB2C000CE7BF /* PaywallViewController.swift in Sources */,
+				7DE8F8093002AB2C000CE7BF /* PaywallRouter.swift in Sources */,
 				7D7AAC4330018DC100AA6E06 /* Constrainable+Superview.swift in Sources */,
 				7D7AAC4430018DC100AA6E06 /* Constrainable+Constraints.swift in Sources */,
 				7D7AAC4530018DC100AA6E06 /* Constraints+Activation.swift in Sources */,

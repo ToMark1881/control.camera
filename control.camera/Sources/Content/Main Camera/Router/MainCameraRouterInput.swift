@@ -93,6 +93,8 @@ protocol MainCameraRouterInputProtocol: AnyObject {
                                    moduleOutput: SwitchControlModuleOutput)
 
     func presentManagePresets(moduleOutput: ManagePresetsModuleOutput)
+
+    func presentPaywall(moduleOutput: PaywallModuleOutput)
     
     func setupEmptyControl(for view: UIView,
                            moduleInput: inout SwitchControlModuleInput?,

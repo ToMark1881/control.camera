@@ -55,6 +55,7 @@ class MainCameraPresenter: BasePresenter {
     var captureEventService: CaptureEventListeningService!
     var presetsStorage: PresetsStorage!
     var presetMapper: PresetMapper!
+    var proSubscriptionService: ProSubscriptionService!
 
     /// setupSwitch fires didChangeSwitch synchronously, so programmatic
     /// rebuilds of the select preset control must not re-apply presets
@@ -218,6 +219,16 @@ extension MainCameraPresenter: CameraConfigurationOutput {
 extension MainCameraPresenter: SwitchControlModuleOutput {
     
     func didChangeSwitch(for control: CameraControl) {
+        // PRO controls only accept non-neutral values with the subscription:
+        // the attempt is reverted and the paywall is shown instead
+        if control.controlType.isProControl,
+           !proSubscriptionService.isProUnlocked,
+           hasActiveProValue(control) {
+            revertProControl(control)
+            router.presentPaywall(moduleOutput: self)
+            return
+        }
+
         #if !targetEnvironment(simulator)
         settingsStorage.store(control)
 
@@ -541,8 +552,30 @@ private extension MainCameraPresenter {
          settingsStorage.store(controlValue)
     }
 
+    // MARK: - PRO gating
+
+    func hasActiveProValue(_ control: CameraControl) -> Bool {
+        switch control {
+        case let noiseControl as NoiseCameraControl:
+            return noiseControl.isActive
+        case let colorCorrectionControl as ColorCorrectionCameraControl:
+            return !colorCorrectionControl.isNeutral
+        default:
+            return false
+        }
+    }
+
+    func revertProControl(_ control: CameraControl) {
+        guard let baseControl = presetMapper.makeControl(for: control.controlType, from: nil) else {
+            return
+        }
+
+        settingsStorage.store(baseControl)
+        updateModuleInput(for: control.controlType, with: baseControl)
+    }
+
     // MARK: - Preset controls
-    
+
     func setupSavePresetControl() {
         let action: (() -> Void) = { [weak self] in
             self?.saveCurrentPreset()
@@ -685,6 +718,15 @@ private extension MainCameraPresenter {
         print(#function)
     }
     
+}
+
+extension MainCameraPresenter: PaywallModuleOutput {
+
+    func didUnlockPro() {
+        // Nothing to restore: the values were reverted to the base
+        // before the paywall was presented
+    }
+
 }
 
 extension MainCameraPresenter: ManagePresetsModuleOutput {

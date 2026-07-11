@@ -23,6 +23,7 @@ class MainCameraRouter: BaseRouter {
     private lazy var arrayWithDefaultWireframe = { ArrayWithDefaultSwitchControlWireframe() }()
     private lazy var controlsListWireframe = { ControlsListWireframe() }()
     private lazy var managePresetsWireframe = { ManagePresetsWireframe() }()
+    private lazy var paywallWireframe = { PaywallWireframe() }()
     
 }
 
@@ -146,6 +147,12 @@ extension MainCameraRouter: MainCameraRouterInputProtocol {
 
     func presentManagePresets(moduleOutput: ManagePresetsModuleOutput) {
         managePresetsWireframe.presentIn(view, moduleOutput: moduleOutput)
+    }
+
+    func presentPaywall(moduleOutput: PaywallModuleOutput) {
+        guard !paywallWireframe.isShowed else { return }
+
+        paywallWireframe.presentIn(view, moduleOutput: moduleOutput)
     }
 
     func setupLibraryControl(for view: UIView,

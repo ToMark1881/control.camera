@@ -14,12 +14,17 @@ final class ControlsListPresenter: BasePresenter {
     var router: ControlsListRouterInput!
     var builder: ControlsListViewModelBuilder!
     var arrangeService: ControlArrangeService!
-    
+    var proSubscriptionService: ProSubscriptionService!
+
     weak var moduleOutput: ControlsListModuleOutput?
-    
+
     var selectedControl: ControlType!
     var selectedIndex: Int!
-    
+
+    /// The PRO control the user tried to add: it is applied
+    /// right after a successful unlock
+    private var pendingProControl: ControlType?
+
 }
 
 // MARK: - Module Input
@@ -47,8 +52,16 @@ extension ControlsListPresenter: ControlsListViewOutput {
         guard let model = model as? ControlCellViewModel else {
             return
         }
-        
+
         let updatedControl = model.type
+
+        // Adding a PRO control requires the subscription
+        guard !updatedControl.isProControl || proSubscriptionService.isProUnlocked else {
+            pendingProControl = updatedControl
+            router.presentPaywall(moduleOutput: self)
+            return
+        }
+
         update(control: updatedControl)
     }
     
@@ -56,7 +69,21 @@ extension ControlsListPresenter: ControlsListViewOutput {
 
 // MARK: - Router - Presenter
 extension ControlsListPresenter: ControlsListRouterOutput {
-    
+
+}
+
+// MARK: - Paywall
+extension ControlsListPresenter: PaywallModuleOutput {
+
+    func didUnlockPro() {
+        if let pendingControl = pendingProControl {
+            update(control: pendingControl)
+        }
+
+        pendingProControl = nil
+        reloadUI()
+    }
+
 }
 
 private extension ControlsListPresenter {
@@ -70,7 +97,8 @@ private extension ControlsListPresenter {
         
         let sections = builder.buildSections(for: controls,
                                              selectedControl: selectedControl,
-                                             shouldIgnoreEmptyControl: true)
+                                             shouldIgnoreEmptyControl: true,
+                                             isProUnlocked: proSubscriptionService.isProUnlocked)
         
         let shouldShowRemoveButton = selectedControl != .empty
         let properties: ControlsListViewProperties = .init(sections: sections,

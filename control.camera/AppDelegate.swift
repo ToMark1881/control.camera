@@ -12,9 +12,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
         
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-                        
+
+        // Starts the StoreKit transaction listener and refreshes
+        // the PRO entitlement
+        ProSubscriptionServiceImplementation.default.start()
+
         self.configureRootViewController()
-        
+
         return true
     }
     

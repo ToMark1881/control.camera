@@ -10,14 +10,16 @@ import Foundation
 protocol ControlsListViewModelBuilder {
     func buildSections(for controls: [ControlType],
                        selectedControl: ControlType,
-                       shouldIgnoreEmptyControl: Bool) -> [TableSectionModel]
+                       shouldIgnoreEmptyControl: Bool,
+                       isProUnlocked: Bool) -> [TableSectionModel]
 }
 
 class ControlsListViewModelBuilderImplementation: ControlsListViewModelBuilder {
     
     func buildSections(for controls: [ControlType],
                        selectedControl: ControlType,
-                       shouldIgnoreEmptyControl: Bool) -> [TableSectionModel] {
+                       shouldIgnoreEmptyControl: Bool,
+                       isProUnlocked: Bool) -> [TableSectionModel] {
         var controls = controls
 
         if shouldIgnoreEmptyControl {
@@ -32,6 +34,7 @@ class ControlsListViewModelBuilderImplementation: ControlsListViewModelBuilder {
             }
 
             let viewModels = groupControls.map({ ControlCellViewModel(isSelected: $0 == selectedControl,
+                                                                      isLocked: $0.isProControl && !isProUnlocked,
                                                                       type: $0) })
 
             return TableSectionModel(with: viewModels,

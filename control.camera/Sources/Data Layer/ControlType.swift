@@ -98,6 +98,13 @@ enum ControlType: String, CaseIterable, Codable {
         return ControlType.dockControls.contains(self)
     }
 
+    /// Controls available only with the PRO subscription
+    static let proControlTypes: [ControlType] = [.red, .green, .blue, .noise]
+
+    var isProControl: Bool {
+        return ControlType.proControlTypes.contains(self)
+    }
+
     init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         
