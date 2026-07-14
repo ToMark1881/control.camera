@@ -639,6 +639,12 @@ private extension MainCameraPresenter {
 
         presetsStorage.selectedPresetId = preset.id
         apply(values: preset.values)
+
+        // The preset is applied without its PRO values, and the paywall
+        // explains why. After the unlock it is re-applied in full
+        if containsLockedProValues(preset.values) {
+            router.presentPaywall(moduleOutput: self)
+        }
     }
 
     /// Restores every preset-able control: values from the preset,
@@ -650,13 +656,29 @@ private extension MainCameraPresenter {
                 continue
             }
 
-            guard let control = presetMapper.makeControl(for: type, from: values[type.rawValue]) else {
+            // PRO values from presets are not applied without the
+            // subscription: the control falls back to the base value.
+            // Gating here is essential, because the values go straight
+            // into the settings storage that the live preview and the
+            // saving pipeline read from
+            let isLocked = type.isProControl && !proSubscriptionService.isProUnlocked
+            let value = isLocked ? nil : values[type.rawValue]
+
+            guard let control = presetMapper.makeControl(for: type, from: value) else {
                 continue
             }
 
             settingsStorage.store(control)
             updateModuleInput(for: type, with: control)
         }
+    }
+
+    func containsLockedProValues(_ values: [String: PresetValue]) -> Bool {
+        guard !proSubscriptionService.isProUnlocked else {
+            return false
+        }
+
+        return values.keys.contains(where: { ControlType(rawValue: $0)?.isProControl == true })
     }
 
     func updateModuleInput(for type: ControlType, with control: CameraControl) {
@@ -720,8 +742,9 @@ private extension MainCameraPresenter {
 extension MainCameraPresenter: PaywallModuleOutput {
 
     func didUnlockPro() {
-        // Nothing to restore: the values were reverted to the base
-        // before the paywall was presented
+        // The selected preset is re-applied in full: the PRO values
+        // that were skipped while locked now take effect
+        applySelectedPresetIfNeeded()
     }
 
 }
