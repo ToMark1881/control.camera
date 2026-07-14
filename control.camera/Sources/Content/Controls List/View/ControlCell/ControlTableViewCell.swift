@@ -8,6 +8,7 @@
 import UIKit
 
 class ControlTableViewCell: UITableViewCell {
+    @IBOutlet weak var proBadgeContainer: UIView!
     @IBOutlet weak var nameLabel: UILabel!
     @IBOutlet weak var radioButtonImageView: UIImageView!
 }

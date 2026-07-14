@@ -14,7 +14,6 @@ final class PaywallViewController: BaseViewController {
 
     // MARK: - UI
 
-    private let closeButton = UIButton(type: .system)
     private let titleLabel = UILabel()
     private let subtitleLabel = UILabel()
     private let plansStackView = UIStackView()
@@ -50,23 +49,17 @@ private extension PaywallViewController {
     func setupUI() {
         view.backgroundColor = .black
 
-        closeButton.translatesAutoresizingMaskIntoConstraints = false
-        closeButton.setImage(UIImage(systemName: "xmark"), for: .normal)
-        closeButton.tintColor = .lightGray
-        closeButton.addTarget(self, action: #selector(didTapClose), for: .touchUpInside)
-        view.addSubview(closeButton)
-
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
-        titleLabel.text = "control.camera PRO"
+        titleLabel.text = "control.camera"
         titleLabel.textColor = .white
-        titleLabel.font = .systemFont(ofSize: 28.0, weight: .bold)
+        titleLabel.font = .touchSans(weight: .bold, size: 28.0)
         titleLabel.textAlignment = .center
         view.addSubview(titleLabel)
 
         subtitleLabel.translatesAutoresizingMaskIntoConstraints = false
-        subtitleLabel.text = "Unlock the Red, Green, Blue\nand Noise controls"
+        subtitleLabel.text = "Unlock the PRO controls"
         subtitleLabel.textColor = .lightGray
-        subtitleLabel.font = .systemFont(ofSize: 16.0)
+        subtitleLabel.font = .touchSans(weight: .regular, size: 16.0)
         subtitleLabel.textAlignment = .center
         subtitleLabel.numberOfLines = 0
         view.addSubview(subtitleLabel)
@@ -79,7 +72,7 @@ private extension PaywallViewController {
 
         statusLabel.translatesAutoresizingMaskIntoConstraints = false
         statusLabel.textColor = .lightGray
-        statusLabel.font = .systemFont(ofSize: 14.0)
+        statusLabel.font = .touchSans(weight: .regular, size: 14)
         statusLabel.textAlignment = .center
         statusLabel.numberOfLines = 0
         view.addSubview(statusLabel)
@@ -87,16 +80,11 @@ private extension PaywallViewController {
         restoreButton.translatesAutoresizingMaskIntoConstraints = false
         restoreButton.setTitle("Restore Purchases", for: .normal)
         restoreButton.setTitleColor(.lightGray, for: .normal)
-        restoreButton.titleLabel?.font = .systemFont(ofSize: 15.0)
+        restoreButton.titleLabel?.font = .touchSans(weight: .semiBold, size: 15.0)
         restoreButton.addTarget(self, action: #selector(didTapRestore), for: .touchUpInside)
         view.addSubview(restoreButton)
 
         NSLayoutConstraint.activate([
-            closeButton.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 16.0),
-            closeButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16.0),
-            closeButton.widthAnchor.constraint(equalToConstant: 32.0),
-            closeButton.heightAnchor.constraint(equalToConstant: 32.0),
-
             titleLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 64.0),
             titleLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24.0),
             titleLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24.0),
@@ -122,27 +110,19 @@ private extension PaywallViewController {
         plansStackView.arrangedSubviews.forEach({ $0.removeFromSuperview() })
 
         for (index, plan) in plans.enumerated() {
-            let button = UIButton(type: .system)
-            button.tag = index
+            let button = ControlCameraButton()
+            button.setup(with: .accentYellow)
+            
             button.setTitle("\(plan.title) — \(plan.price)", for: .normal)
-            button.setTitleColor(.white, for: .normal)
-            button.titleLabel?.font = .systemFont(ofSize: 17.0, weight: .semibold)
-            button.layer.borderColor = UIColor.white.cgColor
-            button.layer.borderWidth = 1.0
-            button.layer.cornerRadius = 12.0
-            button.heightAnchor.constraint(equalToConstant: 52.0).isActive = true
-            button.addTarget(self, action: #selector(didTapPlan(_:)), for: .touchUpInside)
+            button.titleLabel?.font = .touchSans(weight: .semiBold, size: 18)
+            button.heightAnchor.constraint(equalToConstant: 50.0).isActive = true
+            
+            button.addAction(.init(handler: { [weak self] _ in
+                self?.output.didSelectPlan(at: index)
+            }), for: .touchUpInside)
 
             plansStackView.addArrangedSubview(button)
         }
-    }
-
-    @objc func didTapPlan(_ sender: UIButton) {
-        output.didSelectPlan(at: sender.tag)
-    }
-
-    @objc func didTapClose() {
-        output.onCloseTap()
     }
 
     @objc func didTapRestore() {

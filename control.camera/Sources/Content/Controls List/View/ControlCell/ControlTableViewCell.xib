@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
+        <array key="TouchSansOne-Bold.ttf">
+            <string>TouchSansOne-Bold</string>
+        </array>
         <array key="TouchSansOne-Regular.ttf">
             <string>TouchSansOne-Regular</string>
         </array>
@@ -31,16 +35,41 @@
                         </constraints>
                     </imageView>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Control name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kPm-UX-Kp2">
-                        <rect key="frame" x="66" y="11" width="234" height="20"/>
+                        <rect key="frame" x="66" y="11" width="112.66666666666669" height="20"/>
                         <fontDescription key="fontDescription" name="TouchSansOne-Regular" family="Touch Sans One" pointSize="17"/>
                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <nil key="highlightedColor"/>
                     </label>
+                    <view clipsSubviews="YES" alpha="0.5" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="HDP-vf-kVF" userLabel="Pro container">
+                        <rect key="frame" x="183.66666666666666" y="13" width="23" height="16"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="PRO" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lUO-Qn-pTc">
+                                <rect key="frame" x="4" y="3" width="17" height="10"/>
+                                <fontDescription key="fontDescription" name="TouchSansOne-Bold" family="Touch Sans One" pointSize="8"/>
+                                <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" name="control.darkenedYellow"/>
+                        <constraints>
+                            <constraint firstItem="lUO-Qn-pTc" firstAttribute="top" secondItem="HDP-vf-kVF" secondAttribute="top" constant="3" id="8af-U8-NiP"/>
+                            <constraint firstAttribute="height" constant="16" id="QFj-NJ-VTs"/>
+                            <constraint firstAttribute="bottom" secondItem="lUO-Qn-pTc" secondAttribute="bottom" constant="3" id="bl3-hV-mlc"/>
+                            <constraint firstAttribute="trailing" secondItem="lUO-Qn-pTc" secondAttribute="trailing" constant="2" id="udj-MQ-Fjj"/>
+                            <constraint firstItem="lUO-Qn-pTc" firstAttribute="leading" secondItem="HDP-vf-kVF" secondAttribute="leading" constant="4" id="zDW-no-GcL"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                <real key="value" value="8"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </view>
                 </subviews>
                 <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 <constraints>
                     <constraint firstItem="LG6-PT-MdG" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="06r-pD-qAA"/>
-                    <constraint firstAttribute="trailing" secondItem="kPm-UX-Kp2" secondAttribute="trailing" constant="20" id="bmh-2p-ZtB"/>
+                    <constraint firstItem="HDP-vf-kVF" firstAttribute="leading" secondItem="kPm-UX-Kp2" secondAttribute="trailing" constant="5" id="0WB-Os-aIt"/>
+                    <constraint firstItem="HDP-vf-kVF" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="gyw-QM-wTu"/>
                     <constraint firstItem="LG6-PT-MdG" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="30" id="jzI-Cy-bW8"/>
                     <constraint firstItem="kPm-UX-Kp2" firstAttribute="leading" secondItem="LG6-PT-MdG" secondAttribute="trailing" constant="20" id="l93-K4-v4b"/>
                     <constraint firstItem="kPm-UX-Kp2" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="o6z-vZ-FfG"/>
@@ -49,12 +78,16 @@
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
                 <outlet property="nameLabel" destination="kPm-UX-Kp2" id="r4c-dk-TDx"/>
+                <outlet property="proBadgeContainer" destination="HDP-vf-kVF" id="oMX-kl-Epj"/>
                 <outlet property="radioButtonImageView" destination="LG6-PT-MdG" id="Egc-3a-iSK"/>
             </connections>
-            <point key="canvasLocation" x="9" y="42"/>
+            <point key="canvasLocation" x="7.6335877862595414" y="41.549295774647888"/>
         </tableViewCell>
     </objects>
     <resources>
         <image name="Radio Button Off" width="16" height="16"/>
+        <namedColor name="control.darkenedYellow">
+            <color red="0.81199997663497925" green="0.70099997520446777" blue="0.36899998784065247" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
     </resources>
 </document>

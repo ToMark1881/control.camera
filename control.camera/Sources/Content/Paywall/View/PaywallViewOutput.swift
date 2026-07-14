@@ -11,5 +11,4 @@ protocol PaywallViewOutput: AnyObject {
 
     func didSelectPlan(at index: Int)
     func onRestoreTap()
-    func onCloseTap()
 }

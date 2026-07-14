@@ -268,7 +268,6 @@ private extension MainCameraPresenter {
         let sections = moduleBuilder.buildSections(for: arrangeService.controlArrangement)
         view.setup(with: sections)
 
-        // The dock row is fixed: it is not part of the arrangement
         let dockSections = moduleBuilder.buildSections(for: ControlType.dockControls)
         view.setupDock(with: dockSections)
         
@@ -628,8 +627,6 @@ private extension MainCameraPresenter {
         }
 
         guard let name = name else {
-            // The virtual "Off" preset: drops the selection
-            // and resets every effect to the base values
             presetsStorage.selectedPresetId = nil
             apply(values: [:])
             return

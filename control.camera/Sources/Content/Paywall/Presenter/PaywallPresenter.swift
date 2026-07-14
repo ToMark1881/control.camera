@@ -74,10 +74,6 @@ extension PaywallPresenter: PaywallViewOutput {
         }
     }
 
-    func onCloseTap() {
-        view.dismiss(animated: true)
-    }
-
 }
 
 // MARK: - Router - Presenter
