@@ -6,7 +6,11 @@
 import Foundation
 
 protocol PresetsStorage: AnyObject {
+    /// The user's presets
     var presets: [CameraPreset] { get }
+    /// The film presets that come with the app, read-only. They can be
+    /// selected and found by name like the user's ones
+    var builtInPresets: [CameraPreset] { get }
     var selectedPresetId: UUID? { get set }
     var selectedPreset: CameraPreset? { get }
 
@@ -30,6 +34,9 @@ final class PresetsStorageImplementation: PresetsStorage {
 
     private(set) lazy var presets: [CameraPreset] = loadPresets()
 
+    /// The films need the look stage of the new pipeline
+    let builtInPresets = FeatureFlags.isNewPipelineEnabled ? CameraPreset.films : []
+
     var selectedPresetId: UUID? {
         get {
             return UserDefaults.standard.string(forKey: Constants.selectedPresetKey).flatMap(UUID.init)
@@ -44,7 +51,7 @@ final class PresetsStorageImplementation: PresetsStorage {
     }
 
     var selectedPreset: CameraPreset? {
-        return presets.first(where: { $0.id == selectedPresetId })
+        return (builtInPresets + presets).first(where: { $0.id == selectedPresetId })
     }
 
     @discardableResult
@@ -86,7 +93,7 @@ final class PresetsStorageImplementation: PresetsStorage {
     }
 
     func preset(named name: String) -> CameraPreset? {
-        return presets.first(where: { $0.name == name })
+        return (builtInPresets + presets).first(where: { $0.name == name })
     }
 
 }

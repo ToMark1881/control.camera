@@ -44,6 +44,10 @@ class PresetMapperImplementation: PresetMapper {
             values[type.rawValue] = value
         }
 
+        if let film = storage.film {
+            values[PresetConstants.filmKey] = .string(film.rawValue)
+        }
+
         return values
     }
 

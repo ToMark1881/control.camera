@@ -80,6 +80,48 @@
               ],
             }, {
               "kind": "group",
+              "path": "Looks",
+              "children": [
+                {
+                  "path": "golden200.cube",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                }, {
+                  "path": "max400.cube",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                }, {
+                  "path": "portrait400.cube",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                }, {
+                  "path": "tungsten800.cube",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                }, {
+                  "path": "verde400.cube",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                }, {
+                  "path": "vivid100.cube",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                },
+              ],
+            }, {
+              "kind": "group",
               "path": "Fonts",
               "children": [
                 {
@@ -2464,6 +2506,11 @@
           ],
         }, {
           "path": "PresetMapperTests.swift",
+          "target-membership": [
+            "control.cameraTests/compile-sources",
+          ],
+        }, {
+          "path": "FilmPresetsTests.swift",
           "target-membership": [
             "control.cameraTests/compile-sources",
           ],

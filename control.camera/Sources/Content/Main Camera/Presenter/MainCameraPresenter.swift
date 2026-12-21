@@ -703,7 +703,7 @@ private extension MainCameraPresenter {
     }
 
     func setupSelectPresetControl() {
-        let names = presetsStorage.presets.map({ $0.name })
+        let names = (presetsStorage.builtInPresets + presetsStorage.presets).map({ $0.name })
         let controlValue = SelectPresetCameraControl(presetNames: names,
                                                      selected: presetsStorage.selectedPreset?.name)
 
@@ -768,6 +768,17 @@ private extension MainCameraPresenter {
     /// Restores every preset-able control: values from the preset,
     /// everything else back to the base settings
     func apply(values: [String: PresetValue]) {
+        // A film preset is PRO as a whole: its grain and glow without the
+        // film colors would be a different look, so nothing of it is applied
+        let isFilmLocked = values[PresetConstants.filmKey] != nil && !proSubscriptionService.isProUnlocked
+        let values = isFilmLocked ? [:] : values
+
+        if case .string(let filmName)? = values[PresetConstants.filmKey] {
+            settingsStorage.film = PipelineLook(rawValue: filmName)
+        } else {
+            settingsStorage.film = nil
+        }
+
         let namesWhiteBalancePreset = values[ControlType.whiteBalancePreset.rawValue] != nil
 
         for type in presetMapper.presetableControlTypes {
@@ -809,7 +820,9 @@ private extension MainCameraPresenter {
             return false
         }
 
-        return values.keys.contains(where: { ControlType(rawValue: $0)?.isProControl == true })
+        return values.keys.contains(where: {
+            $0 == PresetConstants.filmKey || ControlType(rawValue: $0)?.isProControl == true
+        })
     }
 
     func updateModuleInput(for type: ControlType, with control: CameraControl) {

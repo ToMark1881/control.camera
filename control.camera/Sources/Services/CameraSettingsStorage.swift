@@ -29,6 +29,9 @@ protocol CameraSettingsStorage {
     var blackWhiteControl: BlackWhiteCameraControl! { get }
     /// Dials of the new pipeline recipe, keyed by their control type
     var recipeControls: [ControlType: RecipeCameraControl] { get }
+    /// The film look of the applied preset. It has no control of its own:
+    /// only presets set it
+    var film: PipelineLook? { get set }
 
     var maxControlCount: Int { get }
     
@@ -59,6 +62,7 @@ final class CameraSettingsStorageImplementation: CameraSettingsStorage {
     var blueControl: ColorCorrectionCameraControl!
     var blackWhiteControl: BlackWhiteCameraControl!
     var recipeControls = [ControlType: RecipeCameraControl]()
+    var film: PipelineLook?
 
     var maxControlCount: Int {
         // The sixth row is occupied by the fixed dock

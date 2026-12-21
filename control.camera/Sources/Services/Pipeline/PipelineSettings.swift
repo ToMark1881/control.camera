@@ -54,6 +54,11 @@ extension PipelineSettings {
             recipe.setLevel(Float(control.selectedLevel), for: type)
         }
 
+        // The film replaces the neutral look; the Look dial keeps its strength
+        if let film = storage.film {
+            recipe.look = film
+        }
+
         if let preset = storage.whiteBalancePresetControl?.preset {
             recipe.whiteBalance = Recipe.WhiteBalance(temperature: Float(preset.temperature), tint: preset.tint)
         } else if case .locked(let kelvinTemp)? = storage.whiteBalanceControl?.whiteBalanceType {
