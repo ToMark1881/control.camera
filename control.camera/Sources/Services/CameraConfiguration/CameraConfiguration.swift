@@ -187,6 +187,7 @@ class CameraConfigurationImplementation: NSObject, CameraConfiguration {
         // Configure the session with the input and the output devices
         captureSession.addInput(captureDeviceInput)
         captureSession.addOutput(stillImageOutput)
+        applyPhotoOutputCapabilities()
 
         // Provide frames for the live effects preview. The connection stays
         // disabled until at least one live effect is activated
@@ -253,6 +254,9 @@ class CameraConfigurationImplementation: NSObject, CameraConfiguration {
         captureSession.inputs.forEach({ captureSession.removeInput($0) })
         captureSession.addInput(captureDeviceInput)
         currentDevice = device
+
+        // A new input resets what the photo output can deliver
+        applyPhotoOutputCapabilities()
 
         // Swapping the input recreates the video data output connection,
         // so its state must be applied again
@@ -411,18 +415,82 @@ class CameraConfigurationImplementation: NSObject, CameraConfiguration {
         case .heic:
             photoSettings = AVCapturePhotoSettings(format: [AVVideoCodecKey: AVVideoCodecType.hevc])
         case .raw:
-            let availableRawFormat = stillImageOutput.availableRawPhotoPixelFormatTypes.first!
-            let processedFormat = [AVVideoCodecKey: AVVideoCodecType.hevc]
-            photoSettings = AVCapturePhotoSettings(rawPixelFormatType: availableRawFormat,
-                                                   processedFormat: processedFormat)
+            photoSettings = makeRAWPhotoSettings(prefersProRAW: false)
+        case .proRaw:
+            photoSettings = makeRAWPhotoSettings(prefersProRAW: true)
         }
-        
-        photoSettings.isHighResolutionPhotoEnabled = true
+
         photoSettings.flashMode = settingsStorage.flashControl.flashMode
         photoSettings.photoQualityPrioritization = .speed
-        
-        stillImageOutput.isHighResolutionCaptureEnabled = true
+
+        if #available(iOS 16.0, *), FeatureFlags.isNewPipelineEnabled {
+            // Only ProRAW is taken at the full sensor resolution (48 MP
+            // where the camera has it), the other formats stay at 12 MP
+            let isProRAW = AVCapturePhotoOutput.isAppleProRAWPixelFormat(photoSettings.rawPhotoPixelFormatType)
+
+            if let dimensions = photoDimensions(largest: isProRAW) {
+                photoSettings.maxPhotoDimensions = dimensions
+            }
+        } else {
+            photoSettings.isHighResolutionPhotoEnabled = true
+            stillImageOutput.isHighResolutionCaptureEnabled = true
+        }
+
         stillImageOutput.capturePhoto(with: photoSettings, delegate: self)
+    }
+
+    /// Bayer RAW or Apple ProRAW, whichever is asked for and available.
+    /// A camera without RAW gets a regular HEIC photo instead
+    private func makeRAWPhotoSettings(prefersProRAW: Bool) -> AVCapturePhotoSettings {
+        let formats = stillImageOutput.availableRawPhotoPixelFormatTypes
+        let proRAWFormat = formats.first(where: { AVCapturePhotoOutput.isAppleProRAWPixelFormat($0) })
+        let bayerFormat = formats.first(where: { AVCapturePhotoOutput.isBayerRAWPixelFormat($0) })
+        let processedFormat = [AVVideoCodecKey: AVVideoCodecType.hevc]
+
+        guard let rawFormat = prefersProRAW ? (proRAWFormat ?? bayerFormat) : (bayerFormat ?? proRAWFormat) else {
+            Logger.shared.log("CameraConfiguration: RAW is not available on this camera")
+            return AVCapturePhotoSettings(format: processedFormat)
+        }
+
+        if FeatureFlags.isNewPipelineEnabled {
+            // The pipeline develops the DNG itself,
+            // so a processed companion is not captured
+            return AVCapturePhotoSettings(rawPixelFormatType: rawFormat)
+        }
+
+        return AVCapturePhotoSettings(rawPixelFormatType: rawFormat, processedFormat: processedFormat)
+    }
+
+    /// With the new pipeline the photo output offers ProRAW and the largest
+    /// photo of the active camera format. Must be called again after the
+    /// session input changes
+    private func applyPhotoOutputCapabilities() {
+        guard FeatureFlags.isNewPipelineEnabled else {
+            return
+        }
+
+        // ProRAW pixel formats are listed only while ProRAW is enabled
+        stillImageOutput.isAppleProRAWEnabled = stillImageOutput.isAppleProRAWSupported
+
+        if #available(iOS 16.0, *), let largest = photoDimensions(largest: true) {
+            stillImageOutput.maxPhotoDimensions = largest
+        }
+    }
+
+    /// One of the photo sizes the active format supports: the largest, or
+    /// the largest that still counts as a regular 12 MP photo
+    @available(iOS 16.0, *)
+    private func photoDimensions(largest: Bool) -> CMVideoDimensions? {
+        let regularPixelCount = 12_500_000
+        let pixelCount: (CMVideoDimensions) -> Int = { Int($0.width) * Int($0.height) }
+        let supported = currentDevice.activeFormat.supportedMaxPhotoDimensions
+            .sorted(by: { pixelCount($0) < pixelCount($1) })
+
+        if largest {
+            return supported.last
+        }
+
+        return supported.last(where: { pixelCount($0) <= regularPixelCount }) ?? supported.first
     }
     
 }

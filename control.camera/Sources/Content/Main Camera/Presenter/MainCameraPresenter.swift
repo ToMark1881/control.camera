@@ -279,7 +279,7 @@ extension MainCameraPresenter: SwitchControlModuleOutput {
 private extension MainCameraPresenter {
     
     var isInRAWFormat: Bool {
-        settingsStorage.formatControl.photoFormat == .raw
+        settingsStorage.formatControl.photoFormat.isRAW
     }
     
     // MARK: - Main controls function
