@@ -68,3 +68,6 @@ playground.xcworkspace
 
 ### Keys (see control.camera/Secrets/Secrets.example.plist)
 Secrets.plist
+
+### App Store screenshots (kept locally)
+/store-screenshots/
