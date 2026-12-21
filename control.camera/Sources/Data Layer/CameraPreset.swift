@@ -14,6 +14,9 @@ enum PresetConstants {
     /// the select control could not tell them apart
     static let virtualOffPresetName = "Off"
 
+    /// Longer names do not fit the preset drum and the manage screen
+    static let maxNameLength = 12
+
 }
 
 /// A saved look. Only the values that differ from the base

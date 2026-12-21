@@ -8,6 +8,7 @@ import UIKit
 
 struct ManagePresetsViewProperties {
     let sections: [TableSectionModel]
+    let subtitle: String
     let isEmptyStateVisible: Bool
 }
 
