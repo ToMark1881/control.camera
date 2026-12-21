@@ -8,35 +8,16 @@
 import UIKit
 
 class AppDelegate: UIResponder, UIApplicationDelegate {
-    
-    var window: UIWindow?
-        
+
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-
-        // Starts the StoreKit transaction listener and refreshes
-        // the PRO entitlement
         ProSubscriptionServiceImplementation.default.start()
-
-        self.configureRootViewController()
-
         return true
     }
-    
-}
 
-// MARK: - Additional Methods
-extension AppDelegate {
-    
-    fileprivate func configureRootViewController() {
-        let rootWireframe = RootWireframe()
-        var input: RootModuleInput?
-        let viewController = rootWireframe.createModule(moduleInput: &input,
-                                                        moduleOutput: nil)
-        
-        if let window = self.window {
-            window.rootViewController = viewController
-        }
+    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        let configuration = UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
+        configuration.delegateClass = SceneDelegate.self
+        return configuration
     }
-    
-}
 
+}

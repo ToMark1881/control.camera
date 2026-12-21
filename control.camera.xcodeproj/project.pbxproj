@@ -10,6 +10,8 @@
 		7D3EF89630D900980088621A /* EZLayout in Frameworks */ = {isa = PBXBuildFile; productRef = 7D3EF89530D900980088621A /* EZLayout */; };
 		7D3EF89930D900A10088621A /* EZLayout in Frameworks */ = {isa = PBXBuildFile; productRef = 7D3EF89830D900A10088621A /* EZLayout */; };
 		7D57C3E027F898AB007F3CC5 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D57C3DF27F898AB007F3CC5 /* AppDelegate.swift */; };
+		AA5CE0012F00000000000002 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5CE0012F00000000000001 /* SceneDelegate.swift */; };
+		AA5CE0012F00000000000003 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5CE0012F00000000000001 /* SceneDelegate.swift */; };
 		7D57C3E927F898AD007F3CC5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7D57C3E827F898AD007F3CC5 /* Assets.xcassets */; };
 		7D57C3EC27F898AD007F3CC5 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7D57C3EA27F898AD007F3CC5 /* LaunchScreen.storyboard */; };
 		7D57C41027F898E3007F3CC5 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D57C40F27F898E3007F3CC5 /* main.swift */; };
@@ -553,6 +555,7 @@
 /* Begin PBXFileReference section */
 		7D57C3DC27F898AB007F3CC5 /* control.camera.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = control.camera.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7D57C3DF27F898AB007F3CC5 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		AA5CE0012F00000000000001 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		7D57C3E827F898AD007F3CC5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7D57C3EB27F898AD007F3CC5 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		7D57C3ED27F898AD007F3CC5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -887,6 +890,7 @@
 			children = (
 				7D57C40F27F898E3007F3CC5 /* main.swift */,
 				7D57C3DF27F898AB007F3CC5 /* AppDelegate.swift */,
+				AA5CE0012F00000000000001 /* SceneDelegate.swift */,
 				FAF3D8FA8735B7CF99228C0B /* Configuration.storekit */,
 				7D57C41127F898F5007F3CC5 /* Assets */,
 				7D57C41327F89946007F3CC5 /* Sources */,
@@ -2428,6 +2432,7 @@
 				FAEEEF2C2902A33B0019EE29 /* MainCameraPresenter.swift in Sources */,
 				FA4F81022B8F85F70026AA55 /* Double+Extension.swift in Sources */,
 				7D57C3E027F898AB007F3CC5 /* AppDelegate.swift in Sources */,
+				AA5CE0012F00000000000002 /* SceneDelegate.swift in Sources */,
 				7D57C45E27F89DFB007F3CC5 /* String+Extensions.swift in Sources */,
 				FA2F427428BDC86700F6E6A7 /* RootViewInput.swift in Sources */,
 				7D57C45A27F89DFB007F3CC5 /* UINavigationController+Extensions.swift in Sources */,
@@ -2682,6 +2687,7 @@
 				FAEEEF2D2902A33B0019EE29 /* MainCameraPresenter.swift in Sources */,
 				FA4F81032B8F85F70026AA55 /* Double+Extension.swift in Sources */,
 				7D92BEB427F8A6240025398D /* AppDelegate.swift in Sources */,
+				AA5CE0012F00000000000003 /* SceneDelegate.swift in Sources */,
 				7D92BEB527F8A6240025398D /* String+Extensions.swift in Sources */,
 				FA2F427528BDC86700F6E6A7 /* RootViewInput.swift in Sources */,
 				7D92BEB627F8A6240025398D /* UINavigationController+Extensions.swift in Sources */,
@@ -2854,7 +2860,6 @@
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "To save pictures";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Root;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -2893,7 +2898,6 @@
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "To save pictures";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Root;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -3004,7 +3008,6 @@
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "To save pictures";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Root;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
@@ -3037,7 +3040,6 @@
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "To save pictures";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Root;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;

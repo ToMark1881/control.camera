@@ -8,6 +8,11 @@
 	<false/>
 	<key>NSAppleMusicUsageDescription</key>
 	<string>To save pictures</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
 	<key>UIAppFonts</key>
 	<array>
 		<string>TouchSansOne-Black.ttf</string>
