@@ -1,0 +1,11 @@
+# Cloudflare (Worker control-site, static assets; see wrangler.jsonc) reads this file and adds these HTTP headers to responses.
+# The site loads nothing from other hosts, so the policy allows only its own files.
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/img/*
+  Cache-Control: public, max-age=604800

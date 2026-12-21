@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Control: manual camera for iPhone</title>
+<meta name="description" content="A manual camera for iPhone that you build yourself: shutter speed, ISO, focus, film looks, bloom and halation. No AI, no account, fully offline.">
+<link rel="canonical" href="https://controlcamera.app/">
+<meta property="og:title" content="Control: manual camera for iPhone">
+<meta property="og:description" content="Pin the dials you use. Hide the rest.">
+<meta property="og:image" content="https://controlcamera.app/img/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Control only what you need: the camera app on an iPhone with shutter, ISO and focus dials">
+<meta property="og:url" content="https://controlcamera.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="preload" href="/fonts/TouchSansOne-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="" width="40" height="40"><span>control.camera</span></a>
+  <nav aria-label="Sections">
+    <a href="#film">Film</a>
+    <a href="#glow">Glow</a>
+    <a href="#screens">Screenshots</a>
+    <a href="/support/">Support</a>
+  </nav>
+  <!-- When the app is live: replace both .store spans with <a class="store" href="https://apps.apple.com/app/id…">Download on the App Store</a> -->
+  <span class="store">Soon on the App Store</span>
+</header>
+
+<main>
+  <section class="wrap split hero" id="board">
+    <div class="txt">
+      <h1>Control only what you need.</h1>
+      <p class="lead">A manual camera for iPhone that you build yourself. Drag a dial up or down and watch the photo change.</p>
+      <h2 class="label">Your board</h2>
+      <div class="chips" id="chips"></div>
+      <p class="hint">Pin a control and it appears on the photo. Unpin it and it is gone.</p>
+    </div>
+    <figure class="finder">
+      <div class="photo">
+        <img id="heroImg" src="/img/clock.webp" width="1200" height="1600" alt="A glowing New Year clock with neon curls and a large red ornament at night">
+        <canvas id="heroCv" aria-hidden="true"></canvas>
+        <div class="dials" id="heroDials"></div>
+      </div>
+      <figcaption><span>Imitated in your browser.</span><button type="button" class="btn" id="heroReset">Reset</button></figcaption>
+    </figure>
+  </section>
+
+  <section class="paper" id="film">
+    <div class="wrap desk">
+      <div class="txt">
+        <h2>Film looks in your phone.</h2>
+        <p class="lead">Pick a film and press the shutter. The print lands on the desk, and you can move it around.</p>
+        <p class="hint">Six looks with grain and glow. Included in PRO.</p>
+      </div>
+      <div class="phone">
+        <div class="photo">
+          <img id="filmImg" src="/img/lake.webp" width="1200" height="1600" loading="lazy" alt="Trees over a calm lake at sunset">
+          <canvas id="filmCv" aria-hidden="true"></canvas>
+          <div class="blink" id="blink"></div>
+        </div>
+        <div class="films" id="films" role="group" aria-label="Film"></div>
+        <button type="button" class="shutter" id="shutter" aria-label="Take a photo"></button>
+      </div>
+      <div class="prints" id="prints"></div>
+    </div>
+  </section>
+
+  <section class="wrap split rev" id="glow">
+    <div class="txt">
+      <h2 class="fx-glow">Light that spills.</h2>
+      <p class="lead">Film never kept a street lamp inside its edges. Bring that back, live in the viewfinder.</p>
+      <dl>
+        <dt>Bloom</dt><dd>A soft glow around the brightest parts of the frame.</dd>
+        <dt>Bloom Level</dt><dd>How bright a spot has to be to start glowing. Higher lets more of the photo in.</dd>
+        <dt>Halation</dt><dd>The red ring around lights, as if they bounced off the back of the film.</dd>
+      </dl>
+    </div>
+    <figure class="finder">
+      <div class="photo">
+        <img id="glowImg" src="/img/walk.webp" width="1200" height="1600" loading="lazy" alt="A foggy street at night, a bright lamp above and a person in a red hat walking away">
+        <canvas id="glowCv" aria-hidden="true"></canvas>
+        <div class="dials" id="glowDials"></div>
+      </div>
+      <figcaption><span>The same formulas as in the app.</span><button type="button" class="btn" id="glowBefore">Hold for before</button></figcaption>
+    </figure>
+  </section>
+
+  <section id="screens">
+    <h2 class="wrap">See it on iPhone.</h2>
+    <div class="shots" tabindex="0" role="region" aria-label="Screenshots">
+      <img src="/img/shot-01-control.webp" width="506" height="1100" loading="lazy" alt="Control only what you need: three dials over a photo">
+      <img src="/img/shot-02-manual.webp" width="506" height="1100" loading="lazy" alt="Shutter, ISO and focus: a full board of dials">
+      <img src="/img/shot-03-film.webp" width="506" height="1100" loading="lazy" alt="Film looks: one photo in six films">
+      <img src="/img/shot-04-photo.webp" width="506" height="1100" loading="lazy" alt="The photo you took: tap to focus on a tree">
+      <img src="/img/shot-05-board.webp" width="506" height="1100" loading="lazy" alt="Build your own board: controls in arrange mode">
+      <img src="/img/shot-06-offline.webp" width="506" height="1100" loading="lazy" alt="Fully offline: the camera screen at night">
+      <img src="/img/shot-07-no-ai.webp" width="506" height="1100" loading="lazy" alt="No AI, on purpose">
+    </div>
+  </section>
+
+  <section class="paper">
+    <div class="wrap split noai">
+      <div class="ai" aria-hidden="true">AI<span>OFF</span></div>
+      <div class="txt">
+        <h2>No AI.<br>On purpose.</h2>
+        <p class="lead">Just your camera and your eye. Nothing is invented, and nothing leaves your iPhone: no account, no uploads, no tracking.</p>
+        <span class="store">Soon on the App Store</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>© 2026 control.camera</span>
+  <a href="/privacy/">Privacy</a>
+  <a href="/support/">Support</a>
+  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+</footer>
+</body>
+</html>
