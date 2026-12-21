@@ -1,0 +1,14 @@
+/* Colours from the app: white on black, control.yellow for accents. */
+* { box-sizing: border-box; margin: 0; }
+body { background: #000; color: #fff; font: 1.125rem/1.5 system-ui, sans-serif; }
+main {
+  min-height: 100svh; max-width: 60rem; margin: auto; padding: 3rem 1.5rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3rem 5rem;
+}
+main > div { flex: 0 1 26rem; }
+h1 { font-size: clamp(2.25rem, 7vw, 3.5rem); line-height: 1.1; font-weight: 600; margin-bottom: 1rem; text-wrap: balance; }
+p { color: #c8c8c8; }
+a, .note { color: #cfff5e; }
+.note, p + p { margin-top: 1.5rem; }
+.icon { display: block; border: 1px solid #333; border-radius: 22%; margin-bottom: 2rem; }
+.screen { width: min(100%, 20rem); height: auto; border: 1px solid #333; border-radius: 2.5rem; }

@@ -1,0 +1,10 @@
+{
+  // Cloudflare Worker "control-site" serves website/ as static assets (Workers Builds, deploys from main).
+  // 404-page: an unknown URL gets 404.html instead of an empty 404.
+  "name": "control-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./website",
+    "not_found_handling": "404-page"
+  }
+}
