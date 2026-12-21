@@ -153,6 +153,16 @@ final class CameraPipelineServiceTests: XCTestCase {
         XCTAssertEqual(recipe.grainSize, 3)
     }
 
+    func testHigherBloomLevelLowersTheThreshold() {
+        var recipe = Recipe.neutral
+
+        recipe.setLevel(0, for: .bloomLevel)
+        XCTAssertEqual(recipe.bloomThreshold, 1)
+
+        recipe.setLevel(10, for: .bloomLevel)
+        XCTAssertEqual(recipe.bloomThreshold, 0)
+    }
+
     // MARK: - Photo file
 
     /// A lossless source goes through the whole photo path: strict decode,

@@ -25,7 +25,7 @@ class RecipeCameraControl: CameraControl {
         case .shoulder, .chrome, .look, .bloom, .halation:
             return Scale(min: 0, max: 10, neutral: 0)
         case .bloomLevel:
-            return Scale(min: 0, max: 10, neutral: 8)
+            return Scale(min: 0, max: 10, neutral: 2)
         case .grainSize:
             return Scale(min: 1, max: 4, neutral: 1)
         default:

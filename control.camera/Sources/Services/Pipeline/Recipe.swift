@@ -88,7 +88,8 @@ extension Recipe {
             look = level > 0 ? .neutral : nil
             lookStrength = level > 0 ? level / 10 : 1
         case .bloomLevel:
-            bloomThreshold = level / 10
+            // A higher level lowers the threshold, so more of the frame glows
+            bloomThreshold = (10 - level) / 10
         case .bloom:
             bloomAmount = level / 10
         case .halation:
