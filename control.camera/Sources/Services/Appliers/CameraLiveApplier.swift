@@ -35,6 +35,8 @@ class CameraLiveApplierImplementation: CameraLiveApplier {
             applyISOControl(control as? ISOCameraControl)
         case is WhiteBalanceCameraControl:
             applyWhiteBalanceControl(control as? WhiteBalanceCameraControl)
+        case is WhiteBalancePresetCameraControl:
+            applyWhiteBalancePresetControl(control as? WhiteBalancePresetCameraControl)
         case is FormatCameraControl:
             applyFormatControl(control as? FormatCameraControl)
         case is NoiseCameraControl,
@@ -145,7 +147,19 @@ private extension CameraLiveApplierImplementation {
         case .auto:
             camera.setAutoWhiteBalance()
         case .locked(let kelvinTemp):
-            camera.setCustomWhiteBalance(kelvinTemp)
+            camera.setCustomWhiteBalance(kelvinTemp, tint: nil)
+        }
+    }
+    
+    func applyWhiteBalancePresetControl(_ control: WhiteBalancePresetCameraControl?) {
+        guard let control = control, !control.isCustom else {
+            return
+        }
+        
+        if let preset = control.preset {
+            camera.setCustomWhiteBalance(preset.temperature, tint: preset.tint)
+        } else {
+            camera.setAutoWhiteBalance()
         }
     }
     

@@ -29,7 +29,8 @@ protocol CameraConfiguration: AnyObject {
     func setCustomISO(_ iso: Float)
     
     func setAutoWhiteBalance()
-    func setCustomWhiteBalance(_ kelvinTemp: Int)
+    /// tint == nil keeps the tint the camera currently uses
+    func setCustomWhiteBalance(_ kelvinTemp: Int, tint: Float?)
     
     func updatePhotoFormat()
 
@@ -376,13 +377,12 @@ class CameraConfigurationImplementation: NSObject, CameraConfiguration {
         }
     }
     
-    func setCustomWhiteBalance(_ kelvinTemp: Int) {
+    func setCustomWhiteBalance(_ kelvinTemp: Int, tint: Float?) {
         do {
             try currentDevice.lockForConfiguration()
             
-            let currentDeviceGains = currentDevice.deviceWhiteBalanceGains
-            let temperatureAndTint = currentDevice.temperatureAndTintValues(for: currentDeviceGains)
-            let gains = currentDevice.deviceWhiteBalanceGains(for: .init(temperature: Float(kelvinTemp), tint: temperatureAndTint.tint))
+            let currentTint = currentDevice.temperatureAndTintValues(for: currentDevice.deviceWhiteBalanceGains).tint
+            let gains = currentDevice.deviceWhiteBalanceGains(for: .init(temperature: Float(kelvinTemp), tint: tint ?? currentTint))
             let normalizedGains = whiteBalanceService.normalize(gains: gains, for: currentDevice)
             
             currentDevice.setWhiteBalanceModeLocked(with: normalizedGains)

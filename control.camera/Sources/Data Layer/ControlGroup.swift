@@ -34,7 +34,7 @@ extension ControlType {
 
     var group: ControlGroup {
         switch self {
-        case .flash, .device, .zoom, .focus, .exposure, .iso, .whiteBalance:
+        case .flash, .device, .zoom, .focus, .exposure, .iso, .whiteBalance, .whiteBalancePreset:
             return .camera
         case .form, .format, .frame, .borderColor:
             return .composition

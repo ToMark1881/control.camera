@@ -45,6 +45,8 @@ class MainCameraModulesBuilderImplementation: MainCameraModulesBuilder {
                 viewModel = buildISOViewModel(for: index)
             case .whiteBalance:
                 viewModel = buildWhiteBalanceViewModel(for: index)
+            case .whiteBalancePreset:
+                viewModel = buildWhiteBalancePresetViewModel(for: index)
             case .shutter:
                 viewModel = buildShutterButtonViewModel(for: index)
             case .arrange:
@@ -188,6 +190,16 @@ private extension MainCameraModulesBuilderImplementation {
         parent.whiteBalanceModuleInput?.setControl(index: index)
         
        return ControlContainerCellViewModel(embeddedView: embeddingView)
+    }
+    
+    func buildWhiteBalancePresetViewModel(for index: Int) -> CollectionCellViewModel {
+        let embeddingView = UIView(frame: CGRect(x: 0, y: 0, width: 120, height: 120))
+        router.setupWhiteBalancePresetControl(for: embeddingView,
+                                              moduleInput: &parent.whiteBalancePresetModuleInput,
+                                              moduleOutput: parent)
+        parent.whiteBalancePresetModuleInput?.setControl(index: index)
+        
+        return ControlContainerCellViewModel(embeddedView: embeddingView)
     }
     
     func buildFormatViewModel(for index: Int) -> CollectionCellViewModel {

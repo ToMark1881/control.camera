@@ -16,6 +16,7 @@ protocol CameraSettingsStorage {
     var exposureControl: ExposureCameraControl! { get }
     var isoControl: ISOCameraControl! { get }
     var whiteBalanceControl: WhiteBalanceCameraControl! { get }
+    var whiteBalancePresetControl: WhiteBalancePresetCameraControl! { get }
     var arrangeControl: ArrangeCameraControl! { get }
     var formatControl: FormatCameraControl! { get }
     var frameControl: FrameCameraControl! { get }
@@ -44,6 +45,7 @@ final class CameraSettingsStorageImplementation: CameraSettingsStorage {
     var exposureControl: ExposureCameraControl!
     var isoControl: ISOCameraControl!
     var whiteBalanceControl: WhiteBalanceCameraControl!
+    var whiteBalancePresetControl: WhiteBalancePresetCameraControl!
     var arrangeControl: ArrangeCameraControl!
     var formatControl: FormatCameraControl!
     var frameControl: FrameCameraControl!
@@ -78,6 +80,8 @@ final class CameraSettingsStorageImplementation: CameraSettingsStorage {
             isoControl = control as? ISOCameraControl
         case is WhiteBalanceCameraControl:
             whiteBalanceControl = control as? WhiteBalanceCameraControl
+        case is WhiteBalancePresetCameraControl:
+            whiteBalancePresetControl = control as? WhiteBalancePresetCameraControl
         case is ArrangeCameraControl:
             arrangeControl = control as? ArrangeCameraControl
         case is FormatCameraControl:

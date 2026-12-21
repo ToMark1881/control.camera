@@ -18,6 +18,7 @@ enum ControlType: String, CaseIterable, Codable {
     case exposure
     case iso
     case whiteBalance
+    case whiteBalancePreset
     case shutter
     case arrange
     case format
@@ -55,6 +56,8 @@ enum ControlType: String, CaseIterable, Codable {
         case .iso:
             "ISO"
         case .whiteBalance:
+            "WB Temp"
+        case .whiteBalancePreset:
             "White Balance"
         case .shutter:
             "Shutter"

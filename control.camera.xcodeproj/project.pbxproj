@@ -460,7 +460,9 @@
 		FAD89ACF2BA6DF8700F19558 /* ControlType.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAD89ACE2BA6DF8700F19558 /* ControlType.swift */; };
 		FAD89AD02BA6DF8700F19558 /* ControlType.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAD89ACE2BA6DF8700F19558 /* ControlType.swift */; };
 		FADB28982B9F32DA00465C86 /* WhiteBalanceCameraControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADB28972B9F32DA00465C86 /* WhiteBalanceCameraControl.swift */; };
+		FAAB00022D17000000465C86 /* WhiteBalancePresetCameraControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAAB00012D17000000465C86 /* WhiteBalancePresetCameraControl.swift */; };
 		FADB28992B9F32DA00465C86 /* WhiteBalanceCameraControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADB28972B9F32DA00465C86 /* WhiteBalanceCameraControl.swift */; };
+		FAAB00032D17000000465C86 /* WhiteBalancePresetCameraControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAAB00012D17000000465C86 /* WhiteBalancePresetCameraControl.swift */; };
 		FADB289B2B9F360800465C86 /* WhiteBalanceCalculatingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADB289A2B9F360800465C86 /* WhiteBalanceCalculatingService.swift */; };
 		FADB289C2B9F360800465C86 /* WhiteBalanceCalculatingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADB289A2B9F360800465C86 /* WhiteBalanceCalculatingService.swift */; };
 		FADC11DBBE1319454713ED34 /* ManagePresetsViewInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0EF2633F531FC0881E17F4 /* ManagePresetsViewInput.swift */; };
@@ -782,6 +784,7 @@
 		FAD89ACB2BA6DB4F00F19558 /* MainCameraModulesBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainCameraModulesBuilder.swift; sourceTree = "<group>"; };
 		FAD89ACE2BA6DF8700F19558 /* ControlType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlType.swift; sourceTree = "<group>"; };
 		FADB28972B9F32DA00465C86 /* WhiteBalanceCameraControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhiteBalanceCameraControl.swift; sourceTree = "<group>"; };
+		FAAB00012D17000000465C86 /* WhiteBalancePresetCameraControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhiteBalancePresetCameraControl.swift; sourceTree = "<group>"; };
 		FADB289A2B9F360800465C86 /* WhiteBalanceCalculatingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhiteBalanceCalculatingService.swift; sourceTree = "<group>"; };
 		FADBD69E824230E4900A936F /* PresetTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetTableViewCell.swift; sourceTree = "<group>"; };
 		FADDACABB1E7562DFAB5F56A /* SavePresetCameraControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavePresetCameraControl.swift; sourceTree = "<group>"; };
@@ -995,6 +998,7 @@
 				FABBB17D2B94DCF7002336C2 /* ExposureCameraControl.swift */,
 				FA014EF72B9EF0E300DB928F /* ISOCameraControl.swift */,
 				FADB28972B9F32DA00465C86 /* WhiteBalanceCameraControl.swift */,
+				FAAB00012D17000000465C86 /* WhiteBalancePresetCameraControl.swift */,
 				FA552A1D2BAB2A6A00C55025 /* ArrangeCameraControl.swift */,
 				FA0188C42BCF952300572A9B /* FormatCameraControl.swift */,
 			);
@@ -2409,6 +2413,7 @@
 				FAEEEF322902A33B0019EE29 /* MainCameraModuleInput.swift in Sources */,
 				FAFE39E22BA7641B00DAB5A2 /* ControlContainerCollectionViewCell.swift in Sources */,
 				FADB28982B9F32DA00465C86 /* WhiteBalanceCameraControl.swift in Sources */,
+				FAAB00022D17000000465C86 /* WhiteBalancePresetCameraControl.swift in Sources */,
 				7D57C43A27F89C72007F3CC5 /* BaseRouter.swift in Sources */,
 				FAEEEF342902A33B0019EE29 /* MainCameraRouterInput.swift in Sources */,
 				FA37A71D290262AD00B9F575 /* OnboardingWireframe.swift in Sources */,
@@ -2664,6 +2669,7 @@
 				FAEEEF332902A33B0019EE29 /* MainCameraModuleInput.swift in Sources */,
 				FAFE39E32BA7641B00DAB5A2 /* ControlContainerCollectionViewCell.swift in Sources */,
 				FADB28992B9F32DA00465C86 /* WhiteBalanceCameraControl.swift in Sources */,
+				FAAB00032D17000000465C86 /* WhiteBalancePresetCameraControl.swift in Sources */,
 				7D92BEAD27F8A6240025398D /* BaseRouter.swift in Sources */,
 				FAEEEF352902A33B0019EE29 /* MainCameraRouterInput.swift in Sources */,
 				FA37A71E290262AD00B9F575 /* OnboardingWireframe.swift in Sources */,

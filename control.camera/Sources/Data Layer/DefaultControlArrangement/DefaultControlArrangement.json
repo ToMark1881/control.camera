@@ -81,6 +81,11 @@
    },
    {
       "page": 0,
+      "index": 5,
+      "control_type": "whiteBalancePreset"
+   },
+   {
+      "page": 0,
       "index": 2,
       "control_type": "ui"
    },

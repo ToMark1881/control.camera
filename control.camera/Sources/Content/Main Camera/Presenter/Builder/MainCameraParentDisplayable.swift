@@ -16,6 +16,7 @@ protocol MainCameraParentDisplayable: AnyObject {
     var exposureModuleInput: ArrayWithDefaultSwitchControlModuleInput? { get set }
     var isoModuleInput: ArrayWithDefaultSwitchControlModuleInput? { get set }
     var whiteBalanceModuleInput: RangeWithDefaultSwitchControlModuleInput? { get set }
+    var whiteBalancePresetModuleInput: ArrayWithDefaultSwitchControlModuleInput? { get set }
     var uiModuleInput: SimpleSwitchControlModuleInput? { get set }
     var libraryModuleInput: ActionSwitchControlModuleInput? { get set }
     var shutterButtonInput: ShutterButtonCellInput? { get set }

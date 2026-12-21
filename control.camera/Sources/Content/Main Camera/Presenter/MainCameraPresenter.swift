@@ -24,6 +24,7 @@ class MainCameraPresenter: BasePresenter {
     weak var exposureModuleInput: ArrayWithDefaultSwitchControlModuleInput?
     weak var isoModuleInput: ArrayWithDefaultSwitchControlModuleInput?
     weak var whiteBalanceModuleInput: RangeWithDefaultSwitchControlModuleInput?
+    weak var whiteBalancePresetModuleInput: ArrayWithDefaultSwitchControlModuleInput?
     weak var formatModuleInput: ArraySwitchControlModuleInput?
     weak var frameModuleInput: RangeWithDefaultSwitchControlModuleInput?
     weak var borderColorModuleInput: ArraySwitchControlModuleInput?
@@ -60,6 +61,10 @@ class MainCameraPresenter: BasePresenter {
     /// setupSwitch fires didChangeSwitch synchronously, so programmatic
     /// rebuilds of the select preset control must not re-apply presets
     private var isRebuildingSelectPresetControl = false
+
+    /// updateSwitch fires didChangeSwitch synchronously, so mirroring one
+    /// white balance control into the other must not re-apply it
+    private var isSyncingWhiteBalanceControls = false
     
     lazy var shutterButtonAction: (() -> Void) = {
         self.camera.capturePhoto()
@@ -75,6 +80,7 @@ class MainCameraPresenter: BasePresenter {
             exposureModuleInput,
             isoModuleInput,
             whiteBalanceModuleInput,
+            whiteBalancePresetModuleInput,
             arrangeModuleInput,
             uiModuleInput,
             libraryModuleInput,
@@ -229,11 +235,24 @@ extension MainCameraPresenter: SwitchControlModuleOutput {
             return
         }
 
+        // "Custom" is only shown as a mirror of WB Temp: when the user
+        // returns to it with a double tap, it means auto white balance
+        if let presetControl = control as? WhiteBalancePresetCameraControl,
+           presetControl.isCustom,
+           !isSyncingWhiteBalanceControls {
+            whiteBalancePresetModuleInput?.updateSwitch(for: WhiteBalancePresetCameraControl())
+            return
+        }
+
         #if !targetEnvironment(simulator)
         settingsStorage.store(control)
 
-        liveApplier.applyControlIfNeeded(control)
+        if !isSyncingWhiteBalanceControls {
+            liveApplier.applyControlIfNeeded(control)
+        }
         #endif
+
+        syncWhiteBalanceControls(with: control)
 
         // The border color only makes sense while the border itself is on
         if let frameControl = control as? FrameCameraControl {
@@ -458,11 +477,55 @@ private extension MainCameraPresenter {
         
         whiteBalanceModuleInput?.setupSwitch(for: controlValue)
         settingsStorage.store(controlValue)
+        
+        let presetControlValue = WhiteBalancePresetCameraControl()
+        
+        whiteBalancePresetModuleInput?.setupSwitch(for: presetControlValue)
+        settingsStorage.store(presetControlValue)
+    }
+    
+    /// WB Temp and White Balance show one camera state: the control the
+    /// user has just changed wins, the other one mirrors it
+    func syncWhiteBalanceControls(with control: CameraControl) {
+        guard !isSyncingWhiteBalanceControls else {
+            return
+        }
+
+        isSyncingWhiteBalanceControls = true
+        defer { isSyncingWhiteBalanceControls = false }
+
+        switch control {
+        case let temperatureControl as WhiteBalanceCameraControl:
+            var isCustom = false
+
+            if case .locked = temperatureControl.whiteBalanceType {
+                isCustom = true
+            }
+
+            // WB Temp fires on every drum tick, "Custom" is set only once
+            if isCustom, settingsStorage.whiteBalancePresetControl?.isCustom == true {
+                return
+            }
+
+            let mirror = WhiteBalancePresetCameraControl(isCustom: isCustom)
+            settingsStorage.store(mirror)
+            whiteBalancePresetModuleInput?.updateSwitch(for: mirror)
+
+        case let presetControl as WhiteBalancePresetCameraControl:
+            let type: WhiteBalanceType = presetControl.preset.map { .locked(kelvinTemp: $0.temperature) } ?? .auto
+            let mirror = WhiteBalanceCameraControl(type: type)
+            settingsStorage.store(mirror)
+            whiteBalanceModuleInput?.updateSwitch(for: mirror)
+
+        default:
+            break
+        }
     }
     
     func resetWhiteBalanceControl() {
         guard camera.settings.isLockedWhiteBalanceSupported else {
             whiteBalanceModuleInput?.setEnabled(false)
+            whiteBalancePresetModuleInput?.setEnabled(false)
             return
         }
         
@@ -470,6 +533,8 @@ private extension MainCameraPresenter {
         
         whiteBalanceModuleInput?.setEnabled(true)
         whiteBalanceModuleInput?.updateSwitch(for: controlValue)
+        whiteBalancePresetModuleInput?.setEnabled(true)
+        whiteBalancePresetModuleInput?.updateSwitch(for: WhiteBalancePresetCameraControl())
     }
     
     // MARK: - UI control
@@ -771,7 +836,11 @@ extension MainCameraPresenter: ControlsListModuleOutput {
         focusModuleInput?.setupSwitch(for: settingsStorage.focusControl)
         exposureModuleInput?.setupSwitch(for: settingsStorage.exposureControl)
         isoModuleInput?.setupSwitch(for: settingsStorage.isoControl)
+        // The camera already has this white balance: only the views are rebuilt
+        isSyncingWhiteBalanceControls = true
         whiteBalanceModuleInput?.setupSwitch(for: settingsStorage.whiteBalanceControl)
+        whiteBalancePresetModuleInput?.setupSwitch(for: settingsStorage.whiteBalancePresetControl)
+        isSyncingWhiteBalanceControls = false
         frameModuleInput?.setupSwitch(for: settingsStorage.frameControl)
         borderColorModuleInput?.setupSwitch(for: settingsStorage.borderColorControl)
         borderColorModuleInput?.setEnabled(settingsStorage.frameControl?.isActive ?? false)

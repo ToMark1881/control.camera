@@ -85,6 +85,12 @@ extension MainCameraRouter: MainCameraRouterInputProtocol {
         rangeWithDefaultWireframe.embeddedIn(self.view, view: view, moduleInput: &moduleInput, moduleOutput: moduleOutput)
     }
     
+    func setupWhiteBalancePresetControl(for view: UIView,
+                                        moduleInput: inout ArrayWithDefaultSwitchControlModuleInput?,
+                                        moduleOutput: SwitchControlModuleOutput) {
+        arrayWithDefaultWireframe.embeddedIn(self.view, view: view, moduleInput: &moduleInput, moduleOutput: moduleOutput)
+    }
+    
     func setupUIControl(for view: UIView,
                         moduleInput: inout SimpleSwitchControlModuleInput?,
                         moduleOutput: SwitchControlModuleOutput) {

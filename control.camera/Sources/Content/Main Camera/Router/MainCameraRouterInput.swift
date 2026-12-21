@@ -44,6 +44,10 @@ protocol MainCameraRouterInputProtocol: AnyObject {
                                   moduleInput: inout RangeWithDefaultSwitchControlModuleInput?,
                                   moduleOutput: SwitchControlModuleOutput)
     
+    func setupWhiteBalancePresetControl(for view: UIView,
+                                        moduleInput: inout ArrayWithDefaultSwitchControlModuleInput?,
+                                        moduleOutput: SwitchControlModuleOutput)
+    
     func setupUIControl(for view: UIView,
                         moduleInput: inout SimpleSwitchControlModuleInput?,
                         moduleOutput: SwitchControlModuleOutput)
