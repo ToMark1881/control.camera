@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7D3EF89630D900980088621A /* EZLayout in Frameworks */ = {isa = PBXBuildFile; productRef = 7D3EF89530D900980088621A /* EZLayout */; };
+		7D3EF89930D900A10088621A /* EZLayout in Frameworks */ = {isa = PBXBuildFile; productRef = 7D3EF89830D900A10088621A /* EZLayout */; };
 		7D57C3E027F898AB007F3CC5 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D57C3DF27F898AB007F3CC5 /* AppDelegate.swift */; };
 		7D57C3E927F898AD007F3CC5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7D57C3E827F898AD007F3CC5 /* Assets.xcassets */; };
 		7D57C3EC27F898AD007F3CC5 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7D57C3EA27F898AD007F3CC5 /* LaunchScreen.storyboard */; };
@@ -40,18 +42,6 @@
 		7D57C48327F8A0E8007F3CC5 /* TapticEngineGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D57C48127F8A0E8007F3CC5 /* TapticEngineGenerator.swift */; };
 		7D57C48427F8A0E8007F3CC5 /* BounceButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D57C48227F8A0E8007F3CC5 /* BounceButton.swift */; };
 		7D57C48727F8A123007F3CC5 /* AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D57C48627F8A123007F3CC5 /* AlertController.swift */; };
-		7D7AAC4130018DC100AA6E06 /* UIView+Constrainable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7AAC3F30018DC100AA6E06 /* UIView+Constrainable.swift */; };
-		7D7AAC4230018DC100AA6E06 /* UIEdgeInsets+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7AAC3E30018DC100AA6E06 /* UIEdgeInsets+Extensions.swift */; };
-		7D7AAC4330018DC100AA6E06 /* Constrainable+Superview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7AAC3C30018DC100AA6E06 /* Constrainable+Superview.swift */; };
-		7D7AAC4430018DC100AA6E06 /* Constrainable+Constraints.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7AAC3A30018DC100AA6E06 /* Constrainable+Constraints.swift */; };
-		7D7AAC4530018DC100AA6E06 /* Constraints+Activation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7AAC3D30018DC100AA6E06 /* Constraints+Activation.swift */; };
-		7D7AAC4630018DC100AA6E06 /* Constrainable+Stack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7AAC3B30018DC100AA6E06 /* Constrainable+Stack.swift */; };
-		7D7AAC4730018DC100AA6E06 /* UIView+Constrainable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7AAC3F30018DC100AA6E06 /* UIView+Constrainable.swift */; };
-		7D7AAC4830018DC100AA6E06 /* UIEdgeInsets+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7AAC3E30018DC100AA6E06 /* UIEdgeInsets+Extensions.swift */; };
-		7D7AAC4930018DC100AA6E06 /* Constrainable+Superview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7AAC3C30018DC100AA6E06 /* Constrainable+Superview.swift */; };
-		7D7AAC4A30018DC100AA6E06 /* Constrainable+Constraints.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7AAC3A30018DC100AA6E06 /* Constrainable+Constraints.swift */; };
-		7D7AAC4B30018DC100AA6E06 /* Constraints+Activation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7AAC3D30018DC100AA6E06 /* Constraints+Activation.swift */; };
-		7D7AAC4C30018DC100AA6E06 /* Constrainable+Stack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7AAC3B30018DC100AA6E06 /* Constrainable+Stack.swift */; };
 		7D92BE8627F8A4D00025398D /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D92BE8527F8A4D00025398D /* Constants.swift */; };
 		7D92BE8A27F8A6240025398D /* Sequence+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D57C44F27F89DFB007F3CC5 /* Sequence+Extensions.swift */; };
 		7D92BE8B27F8A6240025398D /* AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D57C48627F8A123007F3CC5 /* AlertController.swift */; };
@@ -598,12 +588,6 @@
 		7D57C48127F8A0E8007F3CC5 /* TapticEngineGenerator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TapticEngineGenerator.swift; sourceTree = "<group>"; };
 		7D57C48227F8A0E8007F3CC5 /* BounceButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BounceButton.swift; sourceTree = "<group>"; };
 		7D57C48627F8A123007F3CC5 /* AlertController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AlertController.swift; sourceTree = "<group>"; };
-		7D7AAC3A30018DC100AA6E06 /* Constrainable+Constraints.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Constrainable+Constraints.swift"; sourceTree = "<group>"; };
-		7D7AAC3B30018DC100AA6E06 /* Constrainable+Stack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Constrainable+Stack.swift"; sourceTree = "<group>"; };
-		7D7AAC3C30018DC100AA6E06 /* Constrainable+Superview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Constrainable+Superview.swift"; sourceTree = "<group>"; };
-		7D7AAC3D30018DC100AA6E06 /* Constraints+Activation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Constraints+Activation.swift"; sourceTree = "<group>"; };
-		7D7AAC3E30018DC100AA6E06 /* UIEdgeInsets+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIEdgeInsets+Extensions.swift"; sourceTree = "<group>"; };
-		7D7AAC3F30018DC100AA6E06 /* UIView+Constrainable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Constrainable.swift"; sourceTree = "<group>"; };
 		7D92BE8527F8A4D00025398D /* Constants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		7D92BEC627F8A6240025398D /* Staging.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Staging.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7D92BEC827F8AAB50025398D /* StagingInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = StagingInfo.plist; sourceTree = "<group>"; };
@@ -842,6 +826,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D3EF89630D900980088621A /* EZLayout in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -863,16 +848,25 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D3EF89930D900A10088621A /* EZLayout in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		7D3EF89730D900A10088621A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		7D57C3D327F898AB007F3CC5 = {
 			isa = PBXGroup;
 			children = (
 				7D57C3DE27F898AB007F3CC5 /* control.camera */,
+				7D3EF89730D900A10088621A /* Frameworks */,
 				7D57C3DD27F898AB007F3CC5 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -939,7 +933,6 @@
 			isa = PBXGroup;
 			children = (
 				7D92BE8527F8A4D00025398D /* Constants.swift */,
-				7D7AAC4030018DC100AA6E06 /* Layout */,
 				FAD89AA92BA6D9D400F19558 /* Data Source */,
 				7D57C43127F89C68007F3CC5 /* Base Classes */,
 				7D57C44B27F89DD2007F3CC5 /* Entity */,
@@ -1125,19 +1118,6 @@
 				7D57C48627F8A123007F3CC5 /* AlertController.swift */,
 			);
 			path = "Alert Controller";
-			sourceTree = "<group>";
-		};
-		7D7AAC4030018DC100AA6E06 /* Layout */ = {
-			isa = PBXGroup;
-			children = (
-				7D7AAC3A30018DC100AA6E06 /* Constrainable+Constraints.swift */,
-				7D7AAC3B30018DC100AA6E06 /* Constrainable+Stack.swift */,
-				7D7AAC3C30018DC100AA6E06 /* Constrainable+Superview.swift */,
-				7D7AAC3D30018DC100AA6E06 /* Constraints+Activation.swift */,
-				7D7AAC3E30018DC100AA6E06 /* UIEdgeInsets+Extensions.swift */,
-				7D7AAC3F30018DC100AA6E06 /* UIView+Constrainable.swift */,
-			);
-			path = Layout;
 			sourceTree = "<group>";
 		};
 		7D8FB9CD30001B93007AACBB /* Presenter */ = {
@@ -2021,6 +2001,9 @@
 			dependencies = (
 			);
 			name = control.camera;
+			packageProductDependencies = (
+				7D3EF89530D900980088621A /* EZLayout */,
+			);
 			productName = TempateApplication;
 			productReference = 7D57C3DC27F898AB007F3CC5 /* control.camera.app */;
 			productType = "com.apple.product-type.application";
@@ -2074,6 +2057,9 @@
 			dependencies = (
 			);
 			name = Staging;
+			packageProductDependencies = (
+				7D3EF89830D900A10088621A /* EZLayout */,
+			);
 			productName = TempateApplication;
 			productReference = 7D92BEC627F8A6240025398D /* Staging.app */;
 			productType = "com.apple.product-type.application";
@@ -2110,6 +2096,9 @@
 				Base,
 			);
 			mainGroup = 7D57C3D327F898AB007F3CC5;
+			packageReferences = (
+				7D3EF89430D900980088621A /* XCRemoteSwiftPackageReference "EZLayout" */,
+			);
 			productRefGroup = 7D57C3DD27F898AB007F3CC5 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -2351,8 +2340,6 @@
 				FAADA0572BB76C0500D71D15 /* ControlsListViewModelBuilder.swift in Sources */,
 				FAA2601A2BB7390100E2F06E /* ControlsListWireframe.swift in Sources */,
 				FA26441B2902D3DF00655F22 /* SimpleSwitchControlRouterOutput.swift in Sources */,
-				7D7AAC4730018DC100AA6E06 /* UIView+Constrainable.swift in Sources */,
-				7D7AAC4830018DC100AA6E06 /* UIEdgeInsets+Extensions.swift in Sources */,
 				7DE8F7FC3002AB2C000CE7BF /* PaywallPresenter.swift in Sources */,
 				7DE8F7FD3002AB2C000CE7BF /* PaywallModuleOutput.swift in Sources */,
 				7DE8F7FE3002AB2C000CE7BF /* PaywallWireframe.swift in Sources */,
@@ -2360,10 +2347,6 @@
 				7DE8F8003002AB2C000CE7BF /* PaywallViewOutput.swift in Sources */,
 				7DE8F8013002AB2C000CE7BF /* PaywallViewController.swift in Sources */,
 				7DE8F8023002AB2C000CE7BF /* PaywallRouter.swift in Sources */,
-				7D7AAC4930018DC100AA6E06 /* Constrainable+Superview.swift in Sources */,
-				7D7AAC4A30018DC100AA6E06 /* Constrainable+Constraints.swift in Sources */,
-				7D7AAC4B30018DC100AA6E06 /* Constraints+Activation.swift in Sources */,
-				7D7AAC4C30018DC100AA6E06 /* Constrainable+Stack.swift in Sources */,
 				FAD89AC22BA6DA5100F19558 /* TableCellViewModel.swift in Sources */,
 				FAD89ABA2BA6DA5100F19558 /* TableSectionModel.swift in Sources */,
 				FABD87C12B9118AB00CBFA49 /* RangeWithDefaultSwitchControlViewOutputProtocol.swift in Sources */,
@@ -2611,8 +2594,6 @@
 				FAADA0582BB76C0500D71D15 /* ControlsListViewModelBuilder.swift in Sources */,
 				FAA2601B2BB7390100E2F06E /* ControlsListWireframe.swift in Sources */,
 				FA26441C2902D3DF00655F22 /* SimpleSwitchControlRouterOutput.swift in Sources */,
-				7D7AAC4130018DC100AA6E06 /* UIView+Constrainable.swift in Sources */,
-				7D7AAC4230018DC100AA6E06 /* UIEdgeInsets+Extensions.swift in Sources */,
 				7DE8F8033002AB2C000CE7BF /* PaywallPresenter.swift in Sources */,
 				7DE8F8043002AB2C000CE7BF /* PaywallModuleOutput.swift in Sources */,
 				7DE8F8053002AB2C000CE7BF /* PaywallWireframe.swift in Sources */,
@@ -2620,10 +2601,6 @@
 				7DE8F8073002AB2C000CE7BF /* PaywallViewOutput.swift in Sources */,
 				7DE8F8083002AB2C000CE7BF /* PaywallViewController.swift in Sources */,
 				7DE8F8093002AB2C000CE7BF /* PaywallRouter.swift in Sources */,
-				7D7AAC4330018DC100AA6E06 /* Constrainable+Superview.swift in Sources */,
-				7D7AAC4430018DC100AA6E06 /* Constrainable+Constraints.swift in Sources */,
-				7D7AAC4530018DC100AA6E06 /* Constraints+Activation.swift in Sources */,
-				7D7AAC4630018DC100AA6E06 /* Constrainable+Stack.swift in Sources */,
 				FAD89AC32BA6DA5100F19558 /* TableCellViewModel.swift in Sources */,
 				FAD89ABB2BA6DA5100F19558 /* TableSectionModel.swift in Sources */,
 				FABD87C22B9118AB00CBFA49 /* RangeWithDefaultSwitchControlViewOutputProtocol.swift in Sources */,
@@ -3127,6 +3104,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7D3EF89430D900980088621A /* XCRemoteSwiftPackageReference "EZLayout" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ToMark1881/EZLayout.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7D3EF89530D900980088621A /* EZLayout */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7D3EF89430D900980088621A /* XCRemoteSwiftPackageReference "EZLayout" */;
+			productName = EZLayout;
+		};
+		7D3EF89830D900A10088621A /* EZLayout */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7D3EF89430D900980088621A /* XCRemoteSwiftPackageReference "EZLayout" */;
+			productName = EZLayout;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 7D57C3D427F898AB007F3CC5 /* Project object */;
 }

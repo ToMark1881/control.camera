@@ -1,0 +1,15 @@
+{
+  "originHash" : "0b269141f6c527a48d7d04367416e6bf6d6242fb1d7b3b23a13ddc9a2fda8c1b",
+  "pins" : [
+    {
+      "identity" : "ezlayout",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ToMark1881/EZLayout.git",
+      "state" : {
+        "revision" : "7224b93bce83206cbac0acc27f487bb790fd8cec",
+        "version" : "1.1.0"
+      }
+    }
+  ],
+  "version" : 3
+}
