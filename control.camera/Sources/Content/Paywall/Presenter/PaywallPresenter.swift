@@ -12,16 +12,20 @@ final class PaywallPresenter: BasePresenter {
     weak var view: PaywallViewInput!
     var router: PaywallRouterInput!
     var proSubscriptionService: ProSubscriptionService!
+    var analyticsService: AnalyticsService!
 
     weak var moduleOutput: PaywallModuleOutput?
 
     /// Set when the module is shown as the compact sheet
     var gate: PaywallGate?
+    /// The gate of the compact sheet that the full paywall has replaced
+    var origin: PaywallGate?
 
     private var products = [ProProduct]()
     private var selectedPlan = ProProduct.Plan.yearly
     private var isPurchasing = false
     private var isFinished = false
+    private var isRedeemingCode = false
 
     private var selectedProduct: ProProduct? {
         return products.first(where: { $0.plan == selectedPlan }) ?? products.first
@@ -36,10 +40,19 @@ extension PaywallPresenter: PaywallViewOutput {
         reloadUI(statusMessage: "Loading plans...", isInteractionEnabled: false)
         loadProducts()
 
+        // "All plans" continues the visit the compact sheet has started
+        if origin == nil {
+            analyticsService.track(.paywallShown, parameters: analyticsParameters)
+        }
+
         // Covers what happens outside of this screen's own purchase call:
         // a redeemed offer code, Ask to Buy approval
         proSubscriptionService.onEntitlementChange = { [weak self] in
             guard let self = self, self.proSubscriptionService.isProUnlocked else { return }
+
+            if self.isRedeemingCode, !self.isPurchasing, !self.isFinished {
+                self.trackPurchase(plan: "code", result: "redeemed")
+            }
 
             self.finishWithUnlock()
         }
@@ -66,16 +79,18 @@ extension PaywallPresenter: PaywallViewOutput {
             guard let self = self else { return }
 
             do {
-                let isUnlocked = try await self.proSubscriptionService.purchase(product)
+                let result = try await self.proSubscriptionService.purchase(product)
                 self.isPurchasing = false
+                self.trackPurchase(of: product, result: result)
 
-                if isUnlocked {
+                if case .purchased = result, self.proSubscriptionService.isProUnlocked {
                     self.finishWithUnlock()
                 } else {
                     self.reloadUI(statusMessage: nil, isInteractionEnabled: true)
                 }
             } catch {
                 self.isPurchasing = false
+                self.trackPurchase(plan: product.plan.rawValue, result: "failed")
                 self.reloadUI(statusMessage: "Purchase failed. Try again later.",
                               isInteractionEnabled: true)
             }
@@ -85,13 +100,14 @@ extension PaywallPresenter: PaywallViewOutput {
     func onRedeemCodeTap() {
         guard !isPurchasing else { return }
 
+        isRedeemingCode = true
         router.presentOfferCodeRedemption()
     }
 
     func onAllPlansTap() {
         guard !isPurchasing else { return }
 
-        router.presentAllPlans(moduleOutput: moduleOutput)
+        router.presentAllPlans(origin: gate, moduleOutput: moduleOutput)
     }
 
     func onCloseTap() {
@@ -109,6 +125,7 @@ extension PaywallPresenter: PaywallViewOutput {
     func onRestoreTap() {
         guard !isPurchasing else { return }
 
+        isRedeemingCode = false
         reloadUI(statusMessage: "Restoring...", isInteractionEnabled: false)
 
         Task { @MainActor [weak self] in
@@ -116,7 +133,10 @@ extension PaywallPresenter: PaywallViewOutput {
 
             await self.proSubscriptionService.restorePurchases()
 
-            if self.proSubscriptionService.isProUnlocked {
+            let isUnlocked = self.proSubscriptionService.isProUnlocked
+            self.trackPurchase(plan: "restore", result: isUnlocked ? "restored" : "nothingToRestore")
+
+            if isUnlocked {
                 self.finishWithUnlock()
             } else {
                 self.reloadUI(statusMessage: "Nothing to restore.",
@@ -142,6 +162,7 @@ private extension PaywallPresenter {
                 self.products = try await self.proSubscriptionService.loadProducts()
 
                 guard !self.products.isEmpty else {
+                    self.analyticsService.track(error: .noPlans)
                     self.reloadUI(statusMessage: "Plans are unavailable. Try again later.",
                                   isInteractionEnabled: false)
                     return
@@ -149,6 +170,7 @@ private extension PaywallPresenter {
 
                 self.reloadUI(statusMessage: nil, isInteractionEnabled: true)
             } catch {
+                self.analyticsService.track(error: .noPlans)
                 self.reloadUI(statusMessage: "Plans are unavailable. Try again later.",
                               isInteractionEnabled: false)
             }
@@ -257,6 +279,47 @@ private extension PaywallPresenter {
         let percent = Int((NSDecimalNumber(decimal: saving).doubleValue * 100).rounded())
 
         return percent > 0 ? "SAVE \(percent)%" : nil
+    }
+
+    /// What led to the paywall and which of its two screens it is
+    var analyticsParameters: [String: String] {
+        var parameters = ["screen": gate == nil ? "full" : "sheet"]
+
+        switch gate ?? origin {
+        case .control(let type):
+            parameters["trigger"] = "control"
+            parameters["item"] = type.rawValue
+        case .preset(let film):
+            parameters["trigger"] = "preset"
+            parameters["item"] = film?.rawValue ?? "own"
+        case nil:
+            parameters["trigger"] = "firstPhoto"
+        }
+
+        return parameters
+    }
+
+    func trackPurchase(of product: ProProduct, result: ProPurchaseResult) {
+        let name: String
+
+        switch result {
+        case .purchased(let transaction):
+            name = "purchased"
+            analyticsService.track(purchase: transaction)
+        case .cancelled:
+            name = "cancelled"
+        case .pending:
+            name = "pending"
+        case .unverified:
+            name = "failed"
+        }
+
+        trackPurchase(plan: product.plan.rawValue, result: name)
+    }
+
+    func trackPurchase(plan: String, result: String) {
+        let parameters = analyticsParameters.merging(["plan": plan, "result": result]) { $1 }
+        analyticsService.track(.purchaseFinished, parameters: parameters)
     }
 
     func finishWithUnlock() {

@@ -54,6 +54,7 @@ class RootWireframe: BaseWireframe {
         presenter.view = view
         presenter.router = router
         presenter.onboardingService = onboardingService
+        presenter.analyticsService = AnalyticsServiceImplementation.default
         
         view.output = presenter
         router.output = presenter

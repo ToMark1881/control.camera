@@ -81,6 +81,7 @@ class MainCameraWireframe: BaseWireframe {
 
             pipelinePhotoApplier.settingsStorage = storage
             pipelinePhotoApplier.pipelineService = pipelineService
+            pipelinePhotoApplier.analyticsService = AnalyticsServiceImplementation.default
 
             liveApplier.previewEffectsService = previewService
             camera.previewFrameDelegate = previewService
@@ -107,6 +108,7 @@ class MainCameraWireframe: BaseWireframe {
         stepByStepApplier.colorCorrectionApplyingService = colorCorrectionApplyingService
         
         camera.settingsStorage = storage
+        camera.analyticsService = AnalyticsServiceImplementation.default
         camera.stepByStepApplier = photoApplier        
         
         presenter.view = view
@@ -122,6 +124,7 @@ class MainCameraWireframe: BaseWireframe {
         presenter.proSubscriptionService = ProSubscriptionServiceImplementation.default
         presenter.onboardingService = OnboardingServiceImplementation()
         presenter.captureEventService = captureEventService
+        presenter.analyticsService = AnalyticsServiceImplementation.default
 
         presenter.lastPhotoService = lastPhotoService
         lastPhotoService.output = presenter

@@ -124,6 +124,11 @@ class MainCameraViewController: BaseViewController {
         output.onViewWillDisappear()
     }
     
+    override func applicationDidEnterBackground() {
+        super.applicationDidEnterBackground()
+        output.onApplicationDidEnterBackground()
+    }
+
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         output.onViewDidDisappear()

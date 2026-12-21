@@ -67,6 +67,11 @@ class MainCameraPresenter: BasePresenter {
     var proSubscriptionService: ProSubscriptionService!
     var onboardingService: OnboardingService!
     var lastPhotoService: LastPhotoService!
+    var analyticsService: AnalyticsService!
+
+    /// The photos of the current visit, sent as one event
+    var shootSummary = ShootSummary()
+    var captureTrigger = ShootSummary.Trigger.screen
 
     /// What the user did with the frame of the Shoot page
     enum FrameFocusState {
@@ -92,6 +97,7 @@ class MainCameraPresenter: BasePresenter {
     private var isSyncingWhiteBalanceControls = false
     
     lazy var shutterButtonAction: (() -> Void) = {
+        self.captureTrigger = .screen
         self.camera.capturePhoto()
     }
     
@@ -228,6 +234,10 @@ extension MainCameraPresenter: MainCameraViewOutputProtocol {
     func onViewDidDisappear() {
         captureEventService.stop()
     }
+
+    func onApplicationDidEnterBackground() {
+        trackShootSummary()
+    }
     
 }
 
@@ -314,6 +324,7 @@ extension MainCameraPresenter: CameraConfigurationOutput {
     func didCapture() {
         view.setCaptureAnimation(active: false)
         shutterButtonInput?.setShutterButton(enabled: true)
+        addPhotoToShootSummary()
 
         presentFirstPhotoPaywallIfNeeded()
     }
@@ -872,7 +883,7 @@ private extension MainCameraPresenter {
             return
         }
 
-        router.presentPaywall(gate: .preset, moduleOutput: self)
+        router.presentPaywall(gate: .preset(film: film(in: preset.values)), moduleOutput: self)
     }
 
     /// The selected preset in full, with the PRO values that are not applied
@@ -1119,6 +1130,7 @@ extension MainCameraPresenter: ControlsListModuleOutput {
 extension MainCameraPresenter: CaptureEventListeningServiceOutput {
 
     func didReceiveCaptureEvent() {
+        captureTrigger = .button
         camera.capturePhoto()
     }
 

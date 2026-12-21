@@ -17,6 +17,7 @@ class RootPresenter: BasePresenter {
     weak var moduleOutput: RootModuleOutput?
     
     var onboardingService: OnboardingService!
+    var analyticsService: AnalyticsService!
     
 }
 
@@ -47,6 +48,7 @@ extension RootPresenter: OnboardingModuleOutput {
     
     func didFinishOnboarding() {
         onboardingService.mark()
+        analyticsService.track(.onboardingFinished)
         
         router.presentMainCamera()
     }

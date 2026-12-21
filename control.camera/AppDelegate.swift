@@ -11,6 +11,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         ProSubscriptionServiceImplementation.default.start()
+        startAnalytics()
         return true
     }
 
@@ -18,6 +19,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let configuration = UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
         configuration.delegateClass = SceneDelegate.self
         return configuration
+    }
+
+    private func startAnalytics() {
+        let analyticsService = AnalyticsServiceImplementation.default
+        let arrangeService = ControlArrangeServiceImplementation.default
+
+        analyticsService.proSubscriptionService = ProSubscriptionServiceImplementation.default
+        analyticsService.presetsStorage = PresetsStorageImplementation.default
+        analyticsService.arrangeService = arrangeService
+        arrangeService.analyticsService = analyticsService
+
+        analyticsService.start()
     }
 
 }

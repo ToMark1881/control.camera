@@ -37,6 +37,8 @@ class PipelinePhotoApplier: CameraStepByStepPostApplier {
 
     var settingsStorage: CameraSettingsStorage!
     var pipelineService: CameraPipelineService!
+    /// nil in the tests
+    var analyticsService: AnalyticsService?
 
     // MARK: - Private
 
@@ -53,6 +55,7 @@ class PipelinePhotoApplier: CameraStepByStepPostApplier {
                                didFinishProcessingPhoto photo: AVCapturePhoto) {
         guard let data = photo.fileDataRepresentation() else {
             Logger.shared.log("PipelinePhotoApplier: the photo has no file data")
+            analyticsService?.track(error: .processingFailed)
             return
         }
 
@@ -85,6 +88,7 @@ class PipelinePhotoApplier: CameraStepByStepPostApplier {
         }, completionHandler: { [weak self] success, error in
             guard success, let assetIdentifier = assetIdentifier else {
                 Logger.shared.log(error, descriptions: "PipelinePhotoApplier: cannot save the photo")
+                self?.analyticsService?.track(error: .saveFailed)
                 return
             }
 
@@ -223,6 +227,8 @@ private extension PipelinePhotoApplier {
                    settings: PipelineSettings,
                    adjustment: Adjustment) {
         guard let asset = PHAsset.fetchAssets(withLocalIdentifiers: [assetIdentifier], options: nil).firstObject else {
+            Logger.shared.log("PipelinePhotoApplier: cannot find the saved photo")
+            analyticsService?.track(error: .editFailed)
             return
         }
 
@@ -235,6 +241,7 @@ private extension PipelinePhotoApplier {
         asset.requestContentEditingInput(with: options) { [weak self] input, _ in
             guard let input = input else {
                 Logger.shared.log("PipelinePhotoApplier: no editing input for the saved photo")
+                self?.analyticsService?.track(error: .editFailed)
                 return
             }
 
@@ -257,10 +264,12 @@ private extension PipelinePhotoApplier {
                     }, completionHandler: { success, error in
                         if !success {
                             Logger.shared.log(error, descriptions: "PipelinePhotoApplier: cannot save the edit")
+                            self.analyticsService?.track(error: .editFailed)
                         }
                     })
                 } catch {
                     Logger.shared.log(error, descriptions: "PipelinePhotoApplier: cannot render the edit")
+                    self.analyticsService?.track(error: .editFailed)
                 }
             }
         }

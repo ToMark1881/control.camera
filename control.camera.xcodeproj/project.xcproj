@@ -17,6 +17,12 @@
       "version": {
         "up-to-next-major-version": "1.1.0",
       },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/TelemetryDeck/SwiftSDK.git",
+      "version": {
+        "up-to-next-major-version": "2.14.2",
+      },
     },
   ],
   "files": [
@@ -44,6 +50,27 @@
           ],
         },
         { "path": "Configuration.storekit" },
+        {
+          "kind": "folder",
+          "path": "Secrets",
+          "target-membership": [
+            "control.camera",
+            "Staging",
+          ],
+          "membership-exceptions": [
+            {
+              "target": "control.camera",
+              "exclusions": [
+                "Secrets.example.plist",
+              ],
+            }, {
+              "target": "Staging",
+              "exclusions": [
+                "Secrets.example.plist",
+              ],
+            },
+          ],
+        },
         {
           "kind": "group",
           "path": "Assets",
@@ -654,6 +681,12 @@
                     "Staging/compile-sources",
                   ],
                 }, {
+                  "path": "AnalyticsService.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
                   "path": "ProSubscriptionService.swift",
                   "target-membership": [
                     "control.camera/compile-sources",
@@ -926,6 +959,12 @@
                       "path": "Entities",
                       "children": [
                         {
+                          "path": "ShootSummary.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
                           "path": "ShootSettingViewProps.swift",
                           "target-membership": [
                             "control.camera/compile-sources",
@@ -1047,6 +1086,12 @@
                       "children": [
                         {
                           "path": "MainCameraModuleOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "MainCameraPresenter+Analytics.swift",
                           "target-membership": [
                             "control.camera/compile-sources",
                             "Staging/compile-sources",
@@ -2500,6 +2545,13 @@
           "children": [
             { "path": "StagingInfo.plist", "encoding": "utf8" },
             { "path": "Info.plist" },
+            {
+              "path": "PrivacyInfo.xcprivacy",
+              "target-membership": [
+                "control.camera/resources",
+                "Staging/resources",
+              ],
+            },
           ],
         }, {
           "kind": "variant-group",
@@ -2515,42 +2567,17 @@
           ],
         },
       ],
-    },
-    {
+    }, {
       "kind": "group",
       "path": "control.cameraTests",
       "children": [
-        {
-          "path": "CameraPipelineServiceTests.swift",
-          "target-membership": [
-            "control.cameraTests/compile-sources",
-          ],
-        }, {
-          "path": "CubeLUTTests.swift",
-          "target-membership": [
-            "control.cameraTests/compile-sources",
-          ],
-        }, {
-          "path": "PipelineKernelsTests.swift",
-          "target-membership": [
-            "control.cameraTests/compile-sources",
-          ],
-        }, {
-          "path": "PipelineTestSupport.swift",
-          "target-membership": [
-            "control.cameraTests/compile-sources",
-          ],
-        }, {
-          "path": "PresetMapperTests.swift",
-          "target-membership": [
-            "control.cameraTests/compile-sources",
-          ],
-        }, {
-          "path": "FilmPresetsTests.swift",
-          "target-membership": [
-            "control.cameraTests/compile-sources",
-          ],
-        },
+        { "path": "CameraPipelineServiceTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "CubeLUTTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "PipelineKernelsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "PipelineTestSupport.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "PresetMapperTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "AnalyticsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "FilmPresetsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
       ],
     },
     { "kind": "group", "name": "Frameworks" },
@@ -2580,6 +2607,10 @@
         {
           "package": "EZLayout",
           "product-name": "EZLayout",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "SwiftSDK",
+          "product-name": "TelemetryDeck",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],
@@ -2612,6 +2643,7 @@
         "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
         "SUPPORTS_MACCATALYST": "NO",
         "SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD": "NO",
+        "SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD": "NO",
         "SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug]": "",
         "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_VERSION": "5.0",
@@ -2631,6 +2663,10 @@
         {
           "package": "EZLayout",
           "product-name": "EZLayout",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "SwiftSDK",
+          "product-name": "TelemetryDeck",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],

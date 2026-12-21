@@ -41,6 +41,14 @@ struct ProProduct {
     let storeProduct: Product
 }
 
+enum ProPurchaseResult {
+    case purchased(Transaction)
+    case cancelled
+    /// Waits for an approval, e.g. Ask to Buy
+    case pending
+    case unverified
+}
+
 protocol ProSubscriptionService: AnyObject {
     /// Cached locally, refreshed from the current entitlements on start
     /// and after every transaction update
@@ -55,8 +63,8 @@ protocol ProSubscriptionService: AnyObject {
 
     func loadProducts() async throws -> [ProProduct]
 
-    /// Returns true when the purchase succeeded and PRO is unlocked
-    func purchase(_ product: ProProduct) async throws -> Bool
+    /// The entitlement is already refreshed when a purchase is returned
+    func purchase(_ product: ProProduct) async throws -> ProPurchaseResult
 
     func restorePurchases() async
 }
@@ -108,25 +116,28 @@ final class ProSubscriptionServiceImplementation: ProSubscriptionService {
         }
     }
 
-    func purchase(_ product: ProProduct) async throws -> Bool {
+    func purchase(_ product: ProProduct) async throws -> ProPurchaseResult {
         let result = try await product.storeProduct.purchase()
 
         switch result {
         case .success(let verification):
             guard case .verified(let transaction) = verification else {
-                return false
+                return .unverified
             }
 
             await transaction.finish()
             await refreshEntitlement()
 
-            return isProUnlocked
+            return .purchased(transaction)
 
-        case .userCancelled, .pending:
-            return false
+        case .userCancelled:
+            return .cancelled
+
+        case .pending:
+            return .pending
 
         @unknown default:
-            return false
+            return .unverified
         }
     }
 

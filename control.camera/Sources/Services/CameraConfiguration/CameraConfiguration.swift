@@ -55,6 +55,7 @@ class CameraConfigurationImplementation: NSObject, CameraConfiguration {
     var settingsStorage: CameraSettingsStorage!
     var whiteBalanceService: WhiteBalanceCalculatingService!
     var stepByStepApplier: CameraStepByStepPostApplier!
+    var analyticsService: AnalyticsService!
     
     var captureSession: AVCaptureSession!
     var wideCamera: AVCaptureDevice?
@@ -673,6 +674,8 @@ extension CameraConfigurationImplementation: AVCapturePhotoCaptureDelegate {
                      didFinishProcessingPhoto photo: AVCapturePhoto,
                      error: Error?) {
         guard error == nil else {
+            Logger.shared.log(error, descriptions: "CameraConfiguration: cannot process the photo")
+            analyticsService.track(error: .processingFailed)
             return
         }
          
@@ -683,6 +686,8 @@ extension CameraConfigurationImplementation: AVCapturePhotoCaptureDelegate {
                      didFinishCaptureFor resolvedSettings: AVCaptureResolvedPhotoSettings,
                      error: Error?) {
         guard error == nil else {
+            Logger.shared.log(error, descriptions: "CameraConfiguration: cannot finish the capture")
+            analyticsService.track(error: .captureFailed)
             return
         }
         

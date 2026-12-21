@@ -11,6 +11,8 @@ protocol ControlArrangeService {
     
     var isArrangeModeActivated: Bool { get set }
     var controlArrangement: [ControlType] { get }
+    /// The board differs from the one that comes with the app
+    var isCustomized: Bool { get }
     
     func update(control: ControlType, at index: Int)
     /// Swaps the controls of two grid slots
@@ -29,6 +31,8 @@ class ControlArrangeServiceImplementation: ControlArrangeService {
     }
     
     static let `default` = ControlArrangeServiceImplementation()
+
+    weak var analyticsService: AnalyticsService?
     
     var isArrangeModeActivated: Bool = false
     
@@ -40,6 +44,10 @@ class ControlArrangeServiceImplementation: ControlArrangeService {
         }
     }
     
+    var isCustomized: Bool {
+        return temporaryControlArrangement != defaultControlArrangement
+    }
+
     private lazy var defaultControlArrangement: [ControlType] = {
         let decoder = JSONDecoder()
         var controlArrangements = [ControlType](repeating: .empty, count: Constants.totalControlsCount)
@@ -102,6 +110,9 @@ class ControlArrangeServiceImplementation: ControlArrangeService {
             return
         }
 
+        let previousArrangement = temporaryControlArrangement
+        defer { trackChanges(since: previousArrangement) }
+
         // just clear control at index
         if control == .empty {
             temporaryControlArrangement[index] = .empty
@@ -127,6 +138,20 @@ class ControlArrangeServiceImplementation: ControlArrangeService {
 
         temporaryControlArrangement.swapAt(sourceIndex, destinationIndex)
         saveToStorage()
+    }
+
+    /// A control moved to another slot is neither added nor removed
+    private func trackChanges(since previousArrangement: [ControlType]) {
+        let previous = Set(previousArrangement).subtracting([.empty])
+        let current = Set(temporaryControlArrangement).subtracting([.empty])
+
+        for control in previous.subtracting(current) {
+            analyticsService?.track(.boardChanged, parameters: ["action": "remove", "control": control.rawValue])
+        }
+
+        for control in current.subtracting(previous) {
+            analyticsService?.track(.boardChanged, parameters: ["action": "add", "control": control.rawValue])
+        }
     }
 
     private func saveToStorage() {

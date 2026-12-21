@@ -65,3 +65,6 @@ playground.xcworkspace
 # Package.resolved
 ### Claude Code
 .claude/settings.local.json
+
+### Keys (see control.camera/Secrets/Secrets.example.plist)
+Secrets.plist

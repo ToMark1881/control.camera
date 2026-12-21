@@ -10,7 +10,7 @@ import UIKit
 
 protocol PaywallRouterInput: AnyObject {
     func presentOfferCodeRedemption()
-    func presentAllPlans(moduleOutput: PaywallModuleOutput?)
+    func presentAllPlans(origin: PaywallGate?, moduleOutput: PaywallModuleOutput?)
     func openPrivacyPolicy()
     func openTermsOfUse()
 }
@@ -31,11 +31,11 @@ extension PaywallRouter: PaywallRouterInput {
     // MARK: - Present
 
     /// Replaces the compact sheet with the full paywall
-    func presentAllPlans(moduleOutput: PaywallModuleOutput?) {
+    func presentAllPlans(origin: PaywallGate?, moduleOutput: PaywallModuleOutput?) {
         guard let parent = view.presentingViewController else { return }
 
         view.dismiss(animated: true) {
-            PaywallWireframe().presentIn(parent, moduleOutput: moduleOutput)
+            PaywallWireframe().presentIn(parent, origin: origin, moduleOutput: moduleOutput)
         }
     }
 
