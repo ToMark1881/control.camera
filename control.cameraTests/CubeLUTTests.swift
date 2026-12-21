@@ -84,27 +84,9 @@ final class CubeLUTTests: XCTestCase {
             return SIMD4(working.x, working.y, working.z, 1)
         }
 
-        let width = 256
-        let rowBytes = width * MemoryLayout<SIMD4<Float>>.stride
-        let source = CIImage(bitmapData: input.withUnsafeBufferPointer { Data(buffer: $0) },
-                             bytesPerRow: rowBytes,
-                             size: CGSize(width: width, height: input.count / width),
-                             format: .RGBAf,
-                             colorSpace: nil)
-
+        let source = TestImage.make(input, width: 256)
         let graded = lut.apply(to: PipelineKernels.appleLogCodes(source), colorSpace: workingSpace)
-        var output = [SIMD4<Float>](repeating: .zero, count: input.count)
-
-        output.withUnsafeMutableBytes { buffer in
-            guard let baseAddress = buffer.baseAddress else { return }
-
-            context.render(graded,
-                           toBitmap: baseAddress,
-                           rowBytes: rowBytes,
-                           bounds: graded.extent,
-                           format: .RGBAf,
-                           colorSpace: nil)
-        }
+        let output = TestImage.render(graded, with: context)
 
         var maxError: Float = 0
 

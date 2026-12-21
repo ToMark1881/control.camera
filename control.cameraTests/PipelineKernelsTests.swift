@@ -8,7 +8,7 @@ import CoreImage
 import simd
 @testable import control_camera
 
-private typealias Pixel = SIMD4<Float>
+private typealias Pixel = TestPixel
 
 /// Formula checks from the acceptance list of zerocam-pipeline-spec.md.
 /// The kernels are rendered without color management into float32 pixels,
@@ -165,33 +165,11 @@ private extension PipelineKernelsTests {
     }
 
     func image(_ pixels: [Pixel], width: Int? = nil) -> CIImage {
-        let width = width ?? pixels.count
-        let data = pixels.withUnsafeBufferPointer { Data(buffer: $0) }
-
-        return CIImage(bitmapData: data,
-                       bytesPerRow: width * MemoryLayout<Pixel>.stride,
-                       size: CGSize(width: width, height: pixels.count / width),
-                       format: .RGBAf,
-                       colorSpace: nil)
+        return TestImage.make(pixels, width: width ?? pixels.count)
     }
 
     func render(_ image: CIImage) -> [Pixel] {
-        let width = Int(image.extent.width)
-        let height = Int(image.extent.height)
-        var pixels = [Pixel](repeating: .zero, count: width * height)
-
-        pixels.withUnsafeMutableBytes { buffer in
-            guard let baseAddress = buffer.baseAddress else { return }
-
-            context.render(image,
-                           toBitmap: baseAddress,
-                           rowBytes: width * MemoryLayout<Pixel>.stride,
-                           bounds: image.extent,
-                           format: .RGBAf,
-                           colorSpace: nil)
-        }
-
-        return pixels
+        return TestImage.render(image, with: context)
     }
 
     func mapRGB(_ pixel: Pixel, _ transform: (Float) -> Float) -> Pixel {
@@ -199,9 +177,7 @@ private extension PipelineKernelsTests {
     }
 
     func maxDifference(_ lhs: [Pixel], _ rhs: [Pixel]) -> Float {
-        guard lhs.count == rhs.count else { return .infinity }
-
-        return zip(lhs, rhs).reduce(0) { max($0, simd_reduce_max(simd_abs($1.0 - $1.1))) }
+        return TestImage.maxDifference(lhs, rhs)
     }
 
 }
