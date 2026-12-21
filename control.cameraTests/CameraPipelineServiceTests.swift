@@ -21,9 +21,140 @@ final class CameraPipelineServiceTests: XCTestCase {
     }
 
     /// The reference side equals the test frame, so the radii are in pixels
-    private let service = CameraPipelineServiceImplementation(config: PipelineConfig(referenceShortSide: 64,
-                                                                                     bloomRadius: 4,
-                                                                                     halationRadius: 6))
+    private let service: CameraPipelineServiceImplementation = {
+        let service = CameraPipelineServiceImplementation(config: PipelineConfig(referenceShortSide: 64,
+                                                                                 bloomRadius: 4,
+                                                                                 halationRadius: 6))
+        service.croppingService = CroppingServiceImplementation()
+        service.colorCorrectionApplyingService = ColorCorrectionApplyingServiceImplementation()
+        service.frameApplyingService = FrameApplyingServiceImplementation()
+
+        return service
+    }()
+
+    // MARK: - Preview and photo
+
+    /// One frame rendered the way the preview does it (a drawable-like
+    /// BGRA texture) and the way the photo does it (an 8-bit bitmap)
+    func testPreviewAndPhotoRendersMatch() throws {
+        let width = 96
+        let height = 128
+        var input = [TestPixel]()
+
+        for y in 0..<height {
+            for x in 0..<width {
+                // No symmetry, so a flipped or mirrored render cannot pass
+                let isHighlight = (20..<36).contains(x) && (40..<60).contains(y)
+                input.append(isHighlight
+                    ? TestPixel(1, 1, 1, 1)
+                    : TestPixel(Float(x) / Float(width - 1), Float(y) / Float(height - 1), 0.25, 1))
+            }
+        }
+
+        var settings = PipelineSettings()
+        settings.recipe.exposure = 0.3
+        settings.recipe.contrast = 0.4
+        settings.recipe.chrome = 0.5
+        settings.recipe.look = .neutral
+        settings.recipe.lookStrength = 0.7
+        settings.recipe.bloomThreshold = 0.6
+        settings.recipe.bloomAmount = 0.5
+        settings.recipe.halationAmount = 0.5
+        settings.recipe.grainAmount = 0.5
+        settings.channels = CurveColorCorrection(contrast: 0, red: 0.3, green: 0, blue: -0.2)
+        settings.frameRelativeWidth = 5
+
+        let source = PipelineSource.displayReferred(TestImage.make(input, width: width), transfer: .sRGB)
+        let framed = service.makeImage(from: source, settings: settings)
+        let image = framed.transformed(by: CGAffineTransform(translationX: -framed.extent.minX,
+                                                             y: -framed.extent.minY))
+        let outputWidth = Int(image.extent.width)
+        let outputHeight = Int(image.extent.height)
+        let rowBytes = outputWidth * 4
+
+        // Photo
+        var photo = [UInt8](repeating: 0, count: rowBytes * outputHeight)
+        service.context.render(image,
+                               toBitmap: &photo,
+                               rowBytes: rowBytes,
+                               bounds: image.extent,
+                               format: .RGBA8,
+                               colorSpace: nil)
+
+        // Preview
+        let device = try XCTUnwrap(MTLCreateSystemDefaultDevice())
+        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm,
+                                                                  width: outputWidth,
+                                                                  height: outputHeight,
+                                                                  mipmapped: false)
+        descriptor.usage = [.renderTarget, .shaderRead, .shaderWrite]
+
+        let texture = try XCTUnwrap(device.makeTexture(descriptor: descriptor))
+        let commandBuffer = try XCTUnwrap(device.makeCommandQueue()?.makeCommandBuffer())
+
+        service.render(image, to: texture, commandBuffer: commandBuffer)
+        commandBuffer.commit()
+        commandBuffer.waitUntilCompleted()
+
+        var preview = [UInt8](repeating: 0, count: rowBytes * outputHeight)
+        texture.getBytes(&preview,
+                         bytesPerRow: rowBytes,
+                         from: MTLRegionMake2D(0, 0, outputWidth, outputHeight),
+                         mipmapLevel: 0)
+
+        var maxDifference = 0
+        var photoSum = 0
+
+        for row in 0..<outputHeight {
+            // Core Image fills a Metal texture bottom row first; on screen
+            // the layer still shows the frame upright (checked in the
+            // simulator), so the rows are compared mirrored
+            let photoRow = row * rowBytes
+            let previewRow = (outputHeight - 1 - row) * rowBytes
+
+            for column in stride(from: 0, to: rowBytes, by: 4) {
+                // RGBA against BGRA
+                for (photoChannel, previewChannel) in [(0, 2), (1, 1), (2, 0)] {
+                    let photoValue = Int(photo[photoRow + column + photoChannel])
+                    let previewValue = Int(preview[previewRow + column + previewChannel])
+
+                    maxDifference = max(maxDifference, abs(photoValue - previewValue))
+                    photoSum += photoValue
+                }
+            }
+        }
+
+        XCTAssertGreaterThan(photoSum, 0)
+        XCTAssertLessThanOrEqual(maxDifference, 2)
+    }
+
+    func testFrameAndBlackWhiteWorkOnCodes() throws {
+        let frameColor = try XCTUnwrap(CGColor(colorSpace: XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB)),
+                                               components: [0.5, 0.25, 0.75, 1]))
+        let input = [TestPixel](repeating: TestPixel(0.8, 0.4, 0.2, 1), count: 30 * 40)
+
+        var settings = PipelineSettings()
+        settings.isBlackWhiteActive = true
+        settings.frameRelativeWidth = 10
+        settings.frameColor = frameColor
+
+        let source = PipelineSource.displayReferred(TestImage.make(input, width: 30), transfer: .sRGB)
+        let image = service.makeImage(from: source, settings: settings)
+        let output = TestImage.render(image, with: service.context)
+        let outputWidth = Int(image.extent.width)
+
+        // 3:4 needs no crop, the frame adds 10% of the shorter side around
+        XCTAssertEqual(image.extent.size, CGSize(width: 36, height: 46))
+
+        // The frame keeps the exact sRGB codes of its color
+        XCTAssertLessThan(simd_reduce_max(simd_abs(output[0] - TestPixel(0.5, 0.25, 0.75, 1))), 1.0 / 255)
+
+        // The photo inside is monochrome
+        let inside = output[(output.count / outputWidth / 2) * outputWidth + outputWidth / 2]
+        XCTAssertEqual(inside.x, inside.y, accuracy: 1e-3)
+        XCTAssertEqual(inside.y, inside.z, accuracy: 1e-3)
+        XCTAssertGreaterThan(inside.x, 0.2)
+    }
 
     // MARK: - Whole graph
 

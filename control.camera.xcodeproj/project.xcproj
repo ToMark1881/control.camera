@@ -574,6 +574,12 @@
                         "Staging/compile-sources",
                       ],
                     }, {
+                      "path": "PipelineSettings.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
                       "path": "PipelineKernels.ci.metal",
                       "target-membership": [
                         "control.camera/compile-sources",
@@ -592,6 +598,12 @@
                         "Staging/compile-sources",
                       ],
                     },
+                  ],
+                }, {
+                  "path": "FeatureFlags.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
                   ],
                 }, {
                   "path": "CameraSettingsStorage.swift",
@@ -632,6 +644,12 @@
                       "path": "Services",
                       "children": [
                         {
+                          "path": "PipelinePreviewService.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
                           "path": "CroppingService.swift",
                           "target-membership": [
                             "control.camera/compile-sources",
@@ -891,6 +909,12 @@
                           ],
                         }, {
                           "path": "CameraContainerView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PipelinePreviewView.swift",
                           "target-membership": [
                             "control.camera/compile-sources",
                             "Staging/compile-sources",

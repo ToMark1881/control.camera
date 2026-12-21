@@ -18,6 +18,7 @@ class CameraContainerView: UIView {
 
     private var flashLayer: CALayer?
     private var createdFilteredPreviewView: FilteredPreviewView?
+    private var createdPipelinePreviewView: PipelinePreviewView?
 
     /// Metal render target for the live effects preview,
     /// created lazily above the camera layer
@@ -38,10 +39,30 @@ class CameraContainerView: UIView {
         filteredPreviewView.isHidden = !visible
     }
 
+    /// Metal surface of the new pipeline preview,
+    /// created lazily above the camera layer
+    var pipelinePreviewView: PipelinePreviewView {
+        if let existingView = createdPipelinePreviewView {
+            return existingView
+        }
+
+        let previewView = PipelinePreviewView(frame: bounds)
+        previewView.isHidden = true
+        addSubview(previewView)
+        createdPipelinePreviewView = previewView
+
+        return previewView
+    }
+
+    func setPipelinePreview(visible: Bool) {
+        pipelinePreviewView.isHidden = !visible
+    }
+
     override func layoutSubviews() {
         super.layoutSubviews()
 
         createdFilteredPreviewView?.frame = bounds
+        createdPipelinePreviewView?.frame = bounds
         layoutCaptureAnimationLayers()
 
         #if !targetEnvironment(simulator)

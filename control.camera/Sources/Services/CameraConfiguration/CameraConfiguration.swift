@@ -141,6 +141,12 @@ class CameraConfigurationImplementation: NSObject, CameraConfiguration {
         // Preset the session for taking photo in full resolution
         captureSession = AVCaptureSession()
         captureSession.sessionPreset = .photo
+
+        if FeatureFlags.isNewPipelineEnabled {
+            // The new pipeline reads frames and photos as sRGB codes,
+            // so the session must not switch the camera to Display P3
+            captureSession.automaticallyConfiguresCaptureDeviceForWideColor = false
+        }
         
         // Get the front and back-facing camera for taking photos
         let deviceDiscoverySession = AVCaptureDevice.DiscoverySession(deviceTypes: [.builtInWideAngleCamera,

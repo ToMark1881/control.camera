@@ -51,7 +51,6 @@ class MainCameraWireframe: BaseWireframe {
         let frameApplyingService = FrameApplyingServiceImplementation()
         let filmGrainApplyingService = FilmGrainApplyingServiceImplementation()
         let colorCorrectionApplyingService = ColorCorrectionApplyingServiceImplementation()
-        let previewEffectsService = LivePreviewEffectsServiceImplementation()
         let liveApplier = CameraLiveApplierImplementation()
         let whiteBalanceService = WhiteBalanceCalculatingServiceImplementation()
         let builder = MainCameraModulesBuilderImplementation()
@@ -62,17 +61,36 @@ class MainCameraWireframe: BaseWireframe {
         
         liveApplier.view = view
         liveApplier.camera = camera
-        liveApplier.previewEffectsService = previewEffectsService
 
-        previewEffectsService.view = view
-        previewEffectsService.camera = camera
-        previewEffectsService.settingsStorage = storage
-        previewEffectsService.colorCorrectionApplyingService = colorCorrectionApplyingService
-        previewEffectsService.filmGrainApplyingService = filmGrainApplyingService
-        previewEffectsService.frameApplyingService = frameApplyingService
-        previewEffectsService.croppingService = croppingService
+        if FeatureFlags.isNewPipelineEnabled {
+            let pipelineService = CameraPipelineServiceImplementation()
+            let previewService = PipelinePreviewService()
 
-        camera.previewFrameDelegate = previewEffectsService
+            pipelineService.croppingService = croppingService
+            pipelineService.colorCorrectionApplyingService = colorCorrectionApplyingService
+            pipelineService.frameApplyingService = frameApplyingService
+
+            previewService.view = view
+            previewService.camera = camera
+            previewService.settingsStorage = storage
+            previewService.pipelineService = pipelineService
+
+            liveApplier.previewEffectsService = previewService
+            camera.previewFrameDelegate = previewService
+        } else {
+            let previewEffectsService = LivePreviewEffectsServiceImplementation()
+
+            previewEffectsService.view = view
+            previewEffectsService.camera = camera
+            previewEffectsService.settingsStorage = storage
+            previewEffectsService.colorCorrectionApplyingService = colorCorrectionApplyingService
+            previewEffectsService.filmGrainApplyingService = filmGrainApplyingService
+            previewEffectsService.frameApplyingService = frameApplyingService
+            previewEffectsService.croppingService = croppingService
+
+            liveApplier.previewEffectsService = previewEffectsService
+            camera.previewFrameDelegate = previewEffectsService
+        }
         
         stepByStepApplier.settingsStorage = storage
         stepByStepApplier.croppingService = croppingService

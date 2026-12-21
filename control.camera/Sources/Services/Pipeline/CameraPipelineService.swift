@@ -14,6 +14,22 @@ enum PipelineSource {
     case displayReferred(CIImage, transfer: PipelineKernels.Transfer)
     /// Scene-linear BT.2020, e.g. RAW developed by CIRAWFilter
     case sceneLinear(CIImage)
+
+    var image: CIImage {
+        switch self {
+        case .displayReferred(let image, _), .sceneLinear(let image):
+            return image
+        }
+    }
+
+    func cropped(to rect: CGRect) -> PipelineSource {
+        switch self {
+        case .displayReferred(let image, let transfer):
+            return .displayReferred(image.cropped(to: rect), transfer: transfer)
+        case .sceneLinear(let image):
+            return .sceneLinear(image.cropped(to: rect))
+        }
+    }
 }
 
 /// Values the reference spec leaves open. All of them are assumptions
@@ -41,12 +57,26 @@ protocol CameraPipelineService {
     /// (extended linear BT.2020, half float)
     var context: CIContext { get }
 
-    /// The full graph for one frame. The result holds sRGB codes and has
+    /// One frame, the same for the preview and the photo: form crop ->
+    /// recipe graph -> channel curves and black and white -> frame.
+    /// The source must be upright. The result holds sRGB codes, so it has
     /// to be rendered without a color space
-    func makeImage(from source: PipelineSource, recipe: Recipe) -> CIImage
+    func makeImage(from source: PipelineSource, settings: PipelineSettings) -> CIImage
+
+    /// Writes the codes of a pipeline image into a Metal texture as they are
+    func render(_ image: CIImage, to texture: MTLTexture, commandBuffer: MTLCommandBuffer)
+
+    /// A solid color that Core Image writes as the sRGB codes of `color`
+    func codesColor(_ color: CGColor) -> CGColor
 }
 
 class CameraPipelineServiceImplementation: CameraPipelineService {
+
+    // MARK: - Injected
+
+    var croppingService: CroppingService!
+    var colorCorrectionApplyingService: ColorCorrectionApplyingService!
+    var frameApplyingService: FrameApplyingService!
 
     let context: CIContext
 
@@ -70,6 +100,59 @@ class CameraPipelineServiceImplementation: CameraPipelineService {
             ?? CIContext(options: options)
     }
 
+    func makeImage(from source: PipelineSource, settings: PipelineSettings) -> CIImage {
+        // The crop goes first, so the grain and the glow are scaled by the
+        // final composition and not by the full sensor frame
+        let sourceExtent = source.image.extent
+        let cropRect = croppingService.crop(size: sourceExtent.size, for: settings.aspectRatio)
+            .offsetBy(dx: sourceExtent.minX, dy: sourceExtent.minY)
+
+        var image = makeImage(from: source.cropped(to: cropRect), recipe: settings.recipe)
+
+        if !settings.channels.isNeutral || settings.isBlackWhiteActive {
+            // These effects were designed for the 0...1 range, and from
+            // here on the pixels are display codes
+            image = image.applyingFilter("CIColorClamp")
+            image = colorCorrectionApplyingService.applyCorrection(settings.channels, to: image)
+
+            if settings.isBlackWhiteActive {
+                image = colorCorrectionApplyingService.applyMonochrome(to: image)
+            }
+        }
+
+        if settings.frameRelativeWidth > 0 {
+            image = frameApplyingService.applyFrame(to: image,
+                                                    relativeWidth: settings.frameRelativeWidth,
+                                                    color: codesColor(settings.frameColor))
+        }
+
+        return image
+    }
+
+    func render(_ image: CIImage, to texture: MTLTexture, commandBuffer: MTLCommandBuffer) {
+        let destination = CIRenderDestination(mtlTexture: texture, commandBuffer: commandBuffer)
+        destination.colorSpace = nil
+
+        do {
+            try context.startTask(toRender: image, to: destination)
+        } catch {
+            Logger.shared.log(error, descriptions: "CameraPipelineService: cannot render to texture")
+        }
+    }
+
+    /// The codes are tagged with the working space, so they pass unchanged
+    func codesColor(_ color: CGColor) -> CGColor {
+        guard let sRGB = CGColorSpace(name: CGColorSpace.sRGB),
+              let converted = color.converted(to: sRGB, intent: .defaultIntent, options: nil),
+              let components = converted.components,
+              let codes = CGColor(colorSpace: workingColorSpace, components: components) else {
+            return color
+        }
+
+        return codes
+    }
+
+    /// The recipe graph alone. The result holds sRGB codes
     func makeImage(from source: PipelineSource, recipe: Recipe) -> CIImage {
         var image: CIImage
         var shoulder = recipe.shoulder
