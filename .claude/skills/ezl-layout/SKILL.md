@@ -68,8 +68,8 @@ Naming: `titleLabel`, `confirmButton`, `avatarImageView`, `headerView`, `buttons
   2. Rebuild it in the ViewController with the phases above; keep behaviour and metrics identical.
   3. Wireframe: create the VC with `ViewController()` instead of `initializeController()`, drop the
      `storyboardName()` / `identifier()` overrides (as in `PaywallWireframe`).
-  4. Delete the storyboard/XIB file and its entries in `project.pbxproj` (both app targets); check nothing else
-     references it (`grep -rn "<Name>" control.camera`).
+  4. Delete the storyboard/XIB file and its entry in `project.xcproj` (its `target-membership` covers both
+     app targets); check nothing else references it (`grep -rn "<Name>" control.camera`).
   5. Build, then run the screen and compare with the old one.
 
 ## 4. Finish

@@ -54,7 +54,13 @@ file templates: `viper-module` skill. Do not add an Interactor layer or a DI fra
 ### Project file and build
 
 - Two app targets, `control.camera` and `Staging`, compile the same sources. The project has no synchronized
-  folders: every added or removed file must be updated in `project.pbxproj` for **both** targets.
+  folders: every added or removed file must be updated in `control.camera.xcodeproj/project.xcproj` for **both**
+  targets.
+- The project file is the JSON-style `project.xcproj` (trailing commas allowed), not the old `project.pbxproj`:
+  a file is an entry in the `files` group tree with a `target-membership` list such as
+  `"control.camera/compile-sources"`, `"Staging/compile-sources"` (`/resources` for assets). There are no
+  UUIDs or separate build-file entries. `plutil -lint` cannot read it; check edits with
+  `xcodebuild -list -project control.camera.xcodeproj`.
 - Build check (run for both schemes, `control.camera` and `Staging`):
   `xcodebuild -project control.camera.xcodeproj -scheme <scheme> -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build`
 - The camera does not work in the simulator: layout and navigation can be checked there, capture needs a device.

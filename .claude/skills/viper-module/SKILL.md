@@ -84,10 +84,12 @@ The ViewController owns the module. Escaping closures and `Task`s capture `[weak
    `<M><TemplateName>.swift`, replace `{{ name }}` with `<M>`.
 2. Fill it: real `ViewProps`, `ViewOutput` events, Router methods, Wireframe presentation style, EZLayout UI.
    Remove the Wireframe method (`pushFrom` / `presentIn`) that the module does not use.
-3. Add the files to `control.camera.xcodeproj/project.pbxproj`. The project has no synchronized folders, so each
-   file needs: one `PBXFileReference`, a place in a `PBXGroup` (create groups for the new folders), and **two**
-   `PBXBuildFile` entries — one in the Sources phase of target `control.camera`, one in target `Staging`.
-   Copy the shape of the Paywall entries; run `plutil -lint` on the file afterwards.
+3. Add the files to `control.camera.xcodeproj/project.xcproj` (JSON-style, trailing commas allowed). The project
+   has no synchronized folders, so each file needs one entry in the `files` group tree (add
+   `{ "kind": "group", "path": ..., "children": [...] }` for the new folders) with a `target-membership` list
+   naming **both** app targets: `"control.camera/compile-sources"` and `"Staging/compile-sources"`.
+   Copy the shape of the Paywall entries; run `xcodebuild -list -project control.camera.xcodeproj` afterwards
+   to check the file still parses (`plutil -lint` cannot read this format).
 4. Open it from the parent module's Router; the parent Presenter conforms to `<M>ModuleOutput`.
 5. Build both schemes (command in `CLAUDE.md`).
 
