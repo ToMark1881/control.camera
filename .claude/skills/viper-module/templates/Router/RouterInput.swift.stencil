@@ -1,0 +1,11 @@
+//  VIPER Template created by Vladyslav Vdovychenko
+//
+//  {{ name }}RouterInput.swift
+//  control.camera
+//
+
+import Foundation
+
+protocol {{ name }}RouterInput: AnyObject {
+
+}

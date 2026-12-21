@@ -1,0 +1,11 @@
+//  VIPER Template created by Vladyslav Vdovychenko
+//
+//  {{ name }}ViewProps.swift
+//  control.camera
+//
+
+import Foundation
+
+struct {{ name }}ViewProps {
+
+}

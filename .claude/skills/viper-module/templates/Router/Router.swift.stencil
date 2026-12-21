@@ -1,0 +1,21 @@
+//  VIPER Template created by Vladyslav Vdovychenko
+//
+//  {{ name }}Router.swift
+//  control.camera
+//
+
+import UIKit
+
+final class {{ name }}Router: BaseRouter {
+
+    // MARK: - Injected
+
+    weak var output: {{ name }}RouterOutput!
+    weak var view: BaseViewControllerProtocol!
+
+}
+
+// MARK: - {{ name }}RouterInput
+extension {{ name }}Router: {{ name }}RouterInput {
+
+}

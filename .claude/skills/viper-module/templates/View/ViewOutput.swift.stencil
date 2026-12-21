@@ -1,0 +1,11 @@
+//  VIPER Template created by Vladyslav Vdovychenko
+//
+//  {{ name }}ViewOutput.swift
+//  control.camera
+//
+
+import Foundation
+
+protocol {{ name }}ViewOutput: AnyObject {
+    func onViewDidLoad()
+}

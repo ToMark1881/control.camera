@@ -1,0 +1,11 @@
+//  VIPER Template created by Vladyslav Vdovychenko
+//
+//  {{ name }}ModuleOutput.swift
+//  control.camera
+//
+
+import Foundation
+
+protocol {{ name }}ModuleOutput: AnyObject {
+
+}

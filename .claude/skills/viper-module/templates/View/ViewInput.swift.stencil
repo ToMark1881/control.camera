@@ -1,0 +1,11 @@
+//  VIPER Template created by Vladyslav Vdovychenko
+//
+//  {{ name }}ViewInput.swift
+//  control.camera
+//
+
+import Foundation
+
+protocol {{ name }}ViewInput: BaseViewControllerProtocol {
+    func setup(with props: {{ name }}ViewProps)
+}

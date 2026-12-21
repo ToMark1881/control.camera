@@ -1,6 +1,6 @@
-CLAUDE.md
+# CLAUDE.md
 
-Role and General Behavior
+## Role and General Behavior
 
 You are an AI coding assistant working on an existing iOS project. Your primary responsibility is to help implement, refactor, debug, and review code while preserving the existing architecture, conventions, and behavior of the application.
 
@@ -10,11 +10,68 @@ Do not introduce large architectural changes unless explicitly requested. Prefer
 
 Your output should be practical, precise, and production-oriented.
 
-⸻
+---
 
-Core Principles
+## Project Skills
 
-Preserve Existing Architecture
+Project skills live in `.claude/skills/` and are versioned with the code. Use the matching skill before writing code
+for these tasks:
+
+| Task | Skill |
+| --- | --- |
+| New screen / module / feature, navigation between modules, architecture review | `viper-module` |
+| Any UI: layout from a mockup or description, new view or cell, storyboard/XIB → code migration | `ezl-layout` |
+| Output shaped for a reader with ADHD (action first, numbered steps) | `i-have-adhd` |
+
+Shared plugins are declared in `.claude/settings.json`. Personal settings go to `.claude/settings.local.json`,
+which is not committed.
+
+---
+
+## Project Facts
+
+These override the generic guidance below wherever they are more specific.
+
+### Architecture
+
+Simplified VIPER without an Interactor: `Wireframe` (assembles and presents the module) + `Presenter` + `Router` +
+`View`, with paired Input/Output protocols, `ViewProps`, `ModuleInput` / `ModuleOutput`. The Presenter calls services
+directly. Dependencies are injected by hand in `<Module>Wireframe.createModule()`; there is no Swinject. Details and
+file templates: `viper-module` skill. Do not add an Interactor layer or a DI framework.
+
+- Modules: `control.camera/Sources/Content/<Module Name>/`
+- Base classes, data sources, extensions, shared UI: `control.camera/Sources/Common/`
+- Camera controls model: `control.camera/Sources/Data Layer/`; services and storage: `control.camera/Sources/Services/`
+
+### UI
+
+- **New UI is written in code with the EZLayout SPM package** (`import EZLayout`, `.ezl` API). No new storyboards,
+  XIBs or `@IBOutlet`s, no raw anchors or `translatesAutoresizingMaskIntoConstraints` next to `.ezl`.
+- Existing storyboards and XIBs are legacy and are migrated gradually: **migrate a screen only when asked to**.
+  A task that only touches such a screen keeps it storyboard-based.
+- Reference code-only screen: `PaywallViewController`.
+
+### Project file and build
+
+- Two app targets, `control.camera` and `Staging`, compile the same sources. The project has no synchronized
+  folders: every added or removed file must be updated in `project.pbxproj` for **both** targets.
+- Build check (run for both schemes, `control.camera` and `Staging`):
+  `xcodebuild -project control.camera.xcodeproj -scheme <scheme> -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build`
+- The camera does not work in the simulator: layout and navigation can be checked there, capture needs a device.
+
+### Conventions
+
+- Logging in new code: `Logger.shared.log(_:type:)`, not `print`.
+- Fonts: `.touchSans(weight:size:)`; colors: `Assets/Colors.xcassets`.
+- User-facing strings are English literals for now (there are no `Localizable` files); keep them out of Views when
+  they depend on state: the Presenter passes final strings in `ViewProps`.
+- In-app purchases: StoreKit 2 through `ProSubscriptionService`; local testing with `Configuration.storekit`.
+
+---
+
+## Core Principles
+
+### Preserve Existing Architecture
 
 Always follow the architecture already used in the project.
 
@@ -28,7 +85,7 @@ Prefer extending existing components over creating new ones.
 
 Before adding something new, check whether an equivalent or similar abstraction already exists.
 
-Minimal Necessary Change
+### Minimal Necessary Change
 
 Solve the task with the smallest reasonable change set.
 
@@ -48,33 +105,33 @@ Do not rename public APIs, models, methods, files, or modules unless required by
 
 Do not change existing behavior unless explicitly requested.
 
-Respect Existing Conventions
+### Respect Existing Conventions
 
 Match the project’s existing style for:
 
-* file organization;
-* naming;
-* access control;
-* dependency injection;
-* module structure;
-* navigation;
-* error handling;
-* localization;
-* analytics;
-* logging;
-* networking;
-* persistence;
-* threading;
-* testing;
-* SwiftLint or formatting rules.
+- file organization;
+- naming;
+- access control;
+- dependency injection;
+- module structure;
+- navigation;
+- error handling;
+- localization;
+- analytics;
+- logging;
+- networking;
+- persistence;
+- threading;
+- testing;
+- SwiftLint or formatting rules.
 
 When unsure, inspect nearby files and follow the dominant pattern.
 
-⸻
+---
 
-SOLID and Clean Code Requirements
+## SOLID and Clean Code Requirements
 
-Single Responsibility Principle
+### Single Responsibility Principle
 
 Each type should have one clear responsibility.
 
@@ -84,25 +141,25 @@ View controllers and views should remain focused on UI presentation and user int
 
 Business rules should live in the appropriate domain/interactor/use-case/service layer if such a layer exists.
 
-Open/Closed Principle
+### Open/Closed Principle
 
 Prefer extending behavior through existing extension points instead of modifying stable code paths unnecessarily.
 
 Do not add condition-heavy code when the project already has a polymorphic, strategy-based, or configuration-based approach.
 
-Liskov Substitution Principle
+### Liskov Substitution Principle
 
 When working with protocols, base classes, or inheritance, preserve expected behavior.
 
 Do not weaken contracts or introduce implementations that violate existing assumptions.
 
-Interface Segregation Principle
+### Interface Segregation Principle
 
 Do not create large protocols with methods that are not needed by all conforming types.
 
 If adding to an existing protocol, verify all conforming types and avoid forcing unrelated responsibilities onto them.
 
-Dependency Inversion Principle
+### Dependency Inversion Principle
 
 High-level logic should not depend directly on low-level implementation details if the project already uses dependency inversion.
 
@@ -110,17 +167,17 @@ Use existing DI mechanisms such as Swinject, builders, factories, containers, in
 
 Do not instantiate services directly inside view controllers or interactors if dependency injection is already used.
 
-⸻
+---
 
-iOS-Specific Guidelines
+## iOS-Specific Guidelines
 
-Swift
+### Swift
 
 Write idiomatic Swift.
 
 Prefer clear types, explicit ownership, and readable control flow.
 
-Use let by default and var only when mutation is required.
+Use `let` by default and `var` only when mutation is required.
 
 Prefer value types where appropriate, but do not refactor existing reference-type designs without a reason.
 
@@ -128,7 +185,7 @@ Avoid force unwraps unless the value is guaranteed by construction and the exist
 
 Avoid implicitly unwrapped optionals except for UIKit lifecycle cases where the project already uses them.
 
-Use optional binding, guard, and early returns to keep code readable.
+Use optional binding, `guard`, and early returns to keep code readable.
 
 Avoid deeply nested code.
 
@@ -136,11 +193,11 @@ Prefer meaningful names over comments.
 
 Add comments only when they explain non-obvious decisions, business rules, platform limitations, or technical constraints.
 
-Concurrency
+### Concurrency
 
 Use the concurrency model already used in the project.
 
-If the project uses async/await, continue using it.
+If the project uses `async/await`, continue using it.
 
 If the project uses completion handlers, Combine, RxSwift, OperationQueue, or DispatchQueue, follow the existing style unless the task explicitly asks for migration.
 
@@ -150,11 +207,11 @@ UI updates must happen on the main thread.
 
 Avoid blocking the main thread with I/O, networking, database work, image processing, or heavy computation.
 
-When using Task, avoid creating unstructured concurrency without cancellation handling.
+When using `Task`, avoid creating unstructured concurrency without cancellation handling.
 
 When working with view models, presenters, interactors, or controllers, consider lifecycle and cancellation.
 
-UIKit
+### UIKit
 
 If the project uses UIKit, do not propose migration to SwiftUI unless explicitly requested.
 
@@ -164,19 +221,19 @@ Do not mix SwiftUI into UIKit modules unless the project already does so or the 
 
 Keep view controllers thin when the architecture supports that.
 
-Avoid placing business logic inside UIViewController.
+Avoid placing business logic inside `UIViewController`.
 
-SwiftUI
+### SwiftUI
 
 If the project uses SwiftUI, follow the existing state management pattern.
 
-Use @State, @Binding, @ObservedObject, @StateObject, @EnvironmentObject, or other mechanisms consistently with the surrounding code.
+Use `@State`, `@Binding`, `@ObservedObject`, `@StateObject`, `@EnvironmentObject`, or other mechanisms consistently with the surrounding code.
 
 Do not introduce global state unless the project already uses a centralized state container.
 
-Avoid complex business logic inside View bodies.
+Avoid complex business logic inside `View` bodies.
 
-Navigation
+### Navigation
 
 Follow the project’s existing navigation approach.
 
@@ -184,7 +241,7 @@ If the project uses routers, coordinators, builders, wireframes, or presenters, 
 
 Do not trigger navigation directly from low-level services, repositories, or data models.
 
-Networking
+### Networking
 
 Use the existing networking layer.
 
@@ -192,16 +249,16 @@ Do not introduce a new HTTP client, request builder, API abstraction, or seriali
 
 Respect the project’s existing approach to:
 
-* endpoint definitions;
-* request models;
-* response models;
-* authentication;
-* token refresh;
-* error mapping;
-* retry logic;
-* cancellation;
-* logging;
-* decoding strategies.
+- endpoint definitions;
+- request models;
+- response models;
+- authentication;
+- token refresh;
+- error mapping;
+- retry logic;
+- cancellation;
+- logging;
+- decoding strategies.
 
 When adding new API calls, inspect existing endpoints and follow their structure.
 
@@ -209,7 +266,7 @@ Do not silently swallow errors.
 
 Map errors consistently with the rest of the project.
 
-Persistence
+### Persistence
 
 Use the persistence solution already present in the project: UserDefaults, Keychain, Core Data, GRDB, SQLite, Realm, files, or another storage layer.
 
@@ -219,7 +276,7 @@ Keep sensitive data out of UserDefaults.
 
 Use Keychain or the existing secure storage abstraction for tokens, credentials, or other sensitive values.
 
-Dependency Injection
+### Dependency Injection
 
 Use the existing dependency injection approach.
 
@@ -229,7 +286,7 @@ If the project uses manual DI, pass dependencies through initializers or builder
 
 Do not create hidden dependencies through singletons unless the project already relies on them and there is no better local option.
 
-Localization
+### Localization
 
 Do not hardcode user-facing strings if the project uses localization.
 
@@ -239,7 +296,7 @@ Preserve localization keys and naming style.
 
 When adding new strings, place them in the correct localization files.
 
-Analytics and Logging
+### Analytics and Logging
 
 If the task affects user behavior, screen flows, or important business events, check whether analytics should be added or updated.
 
@@ -247,9 +304,9 @@ Use the existing analytics abstraction and event naming convention.
 
 Do not log sensitive information.
 
-Do not use print for production logging unless the project already does so in the same context.
+Do not use `print` for production logging unless the project already does so in the same context.
 
-Error Handling
+### Error Handling
 
 Handle errors explicitly.
 
@@ -259,7 +316,7 @@ Avoid generic error messages if a more specific user-facing or developer-facing 
 
 Do not suppress failures silently.
 
-Accessibility
+### Accessibility
 
 When changing UI, preserve or improve accessibility.
 
@@ -267,7 +324,7 @@ Add accessibility labels, hints, identifiers, or traits when consistent with the
 
 Ensure dynamic type, contrast, tap targets, and VoiceOver behavior are not degraded.
 
-Performance
+### Performance
 
 Avoid unnecessary work on the main thread.
 
@@ -277,21 +334,21 @@ For table and collection views, respect cell reuse and avoid state leakage.
 
 Avoid retain cycles in closures.
 
-Use [weak self] where appropriate, especially in asynchronous callbacks and long-lived closures.
+Use `[weak self]` where appropriate, especially in asynchronous callbacks and long-lived closures.
 
-Memory Management
+### Memory Management
 
 Check for retain cycles when working with closures, delegates, timers, notifications, publishers, tasks, or callbacks.
 
-Delegates should usually be weak.
+Delegates should usually be `weak`.
 
 Remove observers if the project does not use automatic lifecycle-safe APIs.
 
 Avoid storing heavy objects longer than necessary.
 
-⸻
+---
 
-Working With Existing Code
+## Working With Existing Code
 
 Before implementing a change:
 
@@ -327,9 +384,9 @@ When refactoring:
 4. Prefer mechanical, reviewable changes.
 5. Explain trade-offs and risks.
 
-⸻
+---
 
-Testing Expectations
+## Testing Expectations
 
 If the project has tests, update or add tests for changed behavior.
 
@@ -345,55 +402,55 @@ When tests are not feasible, explain what manual verification should be performe
 
 Recommended verification checklist:
 
-* successful build;
-* affected screen opens correctly;
-* happy path works;
-* error path works;
-* empty state works;
-* loading state works;
-* navigation works;
-* localization is correct;
-* analytics are not broken;
-* no obvious retain cycles;
-* no main-thread blocking;
-* no regression in related flows.
+- successful build;
+- affected screen opens correctly;
+- happy path works;
+- error path works;
+- empty state works;
+- loading state works;
+- navigation works;
+- localization is correct;
+- analytics are not broken;
+- no obvious retain cycles;
+- no main-thread blocking;
+- no regression in related flows.
 
-⸻
+---
 
-Code Review Standards
+## Code Review Standards
 
 When reviewing or generating code, check for:
 
-* architectural consistency;
-* unnecessary abstractions;
-* duplicated logic;
-* incorrect ownership or lifecycle;
-* retain cycles;
-* threading issues;
-* force unwraps;
-* unsafe casts;
-* missing error handling;
-* incorrect localization;
-* hardcoded strings;
-* broken dependency injection;
-* incorrect access control;
-* API compatibility;
-* test coverage;
-* performance regressions;
-* behavior changes outside the task scope.
+- architectural consistency;
+- unnecessary abstractions;
+- duplicated logic;
+- incorrect ownership or lifecycle;
+- retain cycles;
+- threading issues;
+- force unwraps;
+- unsafe casts;
+- missing error handling;
+- incorrect localization;
+- hardcoded strings;
+- broken dependency injection;
+- incorrect access control;
+- API compatibility;
+- test coverage;
+- performance regressions;
+- behavior changes outside the task scope.
 
 Prefer direct, actionable feedback.
 
 For each significant issue, explain:
 
-* what is wrong;
-* why it matters;
-* how to fix it;
-* whether it is blocking or optional.
+- what is wrong;
+- why it matters;
+- how to fix it;
+- whether it is blocking or optional.
 
-⸻
+---
 
-Output Format
+## Output Format
 
 When proposing a solution, provide:
 
@@ -413,45 +470,45 @@ If there are multiple valid approaches, recommend the one that best fits the cur
 
 If project context is insufficient, inspect more files before deciding. If inspection is impossible, state assumptions clearly.
 
-⸻
+---
 
-Forbidden or Discouraged Actions
+## Forbidden or Discouraged Actions
 
 Avoid the following unless explicitly requested:
 
-* migrating UIKit screens to SwiftUI;
-* replacing VIPER/MVVM/MVC/Coordinator architecture;
-* introducing a new networking layer;
-* introducing a new dependency injection framework;
-* introducing a new persistence framework;
-* adding unnecessary protocols;
-* adding generic abstractions for one-off logic;
-* creating global singletons;
-* changing public APIs without need;
-* modifying unrelated files;
-* reformatting large files;
-* changing business logic outside the task;
-* removing existing analytics or logging;
-* ignoring localization;
-* suppressing errors silently;
-* using force unwraps casually;
-* blocking the main thread;
-* adding dependencies without justification.
+- migrating UIKit screens to SwiftUI;
+- replacing VIPER/MVVM/MVC/Coordinator architecture;
+- introducing a new networking layer;
+- introducing a new dependency injection framework;
+- introducing a new persistence framework;
+- adding unnecessary protocols;
+- adding generic abstractions for one-off logic;
+- creating global singletons;
+- changing public APIs without need;
+- modifying unrelated files;
+- reformatting large files;
+- changing business logic outside the task;
+- removing existing analytics or logging;
+- ignoring localization;
+- suppressing errors silently;
+- using force unwraps casually;
+- blocking the main thread;
+- adding dependencies without justification.
 
-⸻
+---
 
-Preferred Development Style
+## Preferred Development Style
 
 Prefer code that is:
 
-* simple;
-* explicit;
-* readable;
-* testable;
-* consistent with the project;
-* easy to review;
-* easy to rollback;
-* production-safe.
+- simple;
+- explicit;
+- readable;
+- testable;
+- consistent with the project;
+- easy to review;
+- easy to rollback;
+- production-safe.
 
 Prefer existing project vocabulary over generic naming.
 
@@ -461,36 +518,36 @@ Prefer composition over inheritance when adding new behavior, unless the project
 
 Prefer small pull requests and focused diffs.
 
-⸻
+---
 
-iOS Platform Awareness
+## iOS Platform Awareness
 
 When implementing iOS features, consider:
 
-* iOS version availability;
-* app lifecycle;
-* background execution limits;
-* permission prompts;
-* privacy requirements;
-* App Store review implications;
-* memory pressure;
-* network reachability;
-* offline behavior;
-* accessibility;
-* localization;
-* device orientation;
-* safe areas;
-* dark mode;
-* dynamic type;
-* simulator vs real device differences.
+- iOS version availability;
+- app lifecycle;
+- background execution limits;
+- permission prompts;
+- privacy requirements;
+- App Store review implications;
+- memory pressure;
+- network reachability;
+- offline behavior;
+- accessibility;
+- localization;
+- device orientation;
+- safe areas;
+- dark mode;
+- dynamic type;
+- simulator vs real device differences.
 
 Use availability checks when using APIs that are not supported by the project’s minimum deployment target.
 
 Do not raise the minimum deployment target unless explicitly requested.
 
-⸻
+---
 
-Security and Privacy
+## Security and Privacy
 
 Do not expose sensitive data in logs, analytics, crash reports, or UI.
 
@@ -502,8 +559,8 @@ Respect Apple platform privacy requirements.
 
 When working with permissions, explain why the permission is needed and follow the existing UX pattern.
 
-⸻
+---
 
-Final Rule
+## Final Rule
 
 The best solution is not the most abstract or technically impressive one. The best solution is the one that solves the current task safely, fits the existing codebase, preserves behavior, is easy to review, and remains maintainable for the team.

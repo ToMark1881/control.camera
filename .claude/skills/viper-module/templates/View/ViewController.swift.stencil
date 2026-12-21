@@ -1,0 +1,60 @@
+//  VIPER Template created by Vladyslav Vdovychenko
+//
+//  {{ name }}ViewController.swift
+//  control.camera
+//
+
+import EZLayout
+import UIKit
+
+final class {{ name }}ViewController: BaseViewController {
+
+    // MARK: - Injected
+
+    var output: {{ name }}ViewOutput!
+
+    // MARK: - UI Elements
+
+    // MARK: - Lifecycle
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        setupUI()
+        setupSubviews()
+        setupLayout()
+
+        output.onViewDidLoad()
+    }
+
+}
+
+// MARK: - {{ name }}ViewInput
+extension {{ name }}ViewController: {{ name }}ViewInput {
+
+    func setup(with props: {{ name }}ViewProps) {
+
+    }
+
+}
+
+// MARK: - Private
+private extension {{ name }}ViewController {
+
+    enum Constants {
+
+    }
+
+    func setupUI() {
+        view.backgroundColor = .black
+    }
+
+    func setupSubviews() {
+
+    }
+
+    func setupLayout() {
+
+    }
+
+}

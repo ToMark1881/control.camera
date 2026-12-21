@@ -1,0 +1,53 @@
+//  VIPER Template created by Vladyslav Vdovychenko
+//
+//  {{ name }}Wireframe.swift
+//  control.camera
+//
+
+import UIKit
+
+final class {{ name }}Wireframe: BaseWireframe {
+
+    // The screen is built in code with EZLayout,
+    // so the storyboard overrides are intentionally not provided
+
+    func pushFrom(_ parent: UINavigationController?,
+                  moduleOutput: {{ name }}ModuleOutput? = nil) {
+        guard let parent = parent else { return }
+
+        let viewController = createModule(moduleOutput: moduleOutput)
+        presentedViewController = viewController
+
+        parent.pushViewController(viewController, animated: true)
+    }
+
+    func presentIn(_ parent: UIViewController?,
+                   moduleOutput: {{ name }}ModuleOutput? = nil) {
+        guard let parent = parent else { return }
+
+        let viewController = createModule(moduleOutput: moduleOutput)
+        let navigationController = UINavigationController(rootViewController: viewController)
+        presentedViewController = viewController
+
+        navigationController.modalPresentationStyle = .fullScreen
+        parent.present(navigationController, animated: true, completion: nil)
+    }
+
+    func createModule(moduleOutput: {{ name }}ModuleOutput?) -> {{ name }}ViewController {
+        let view = {{ name }}ViewController()
+        let presenter = {{ name }}Presenter()
+        let router = {{ name }}Router()
+
+        presenter.view = view
+        presenter.router = router
+        presenter.moduleOutput = moduleOutput
+
+        view.output = presenter
+
+        router.output = presenter
+        router.view = view
+
+        return view
+    }
+
+}

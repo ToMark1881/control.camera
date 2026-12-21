@@ -1,0 +1,47 @@
+//  VIPER Template created by Vladyslav Vdovychenko
+//
+//  {{ name }}Presenter.swift
+//  control.camera
+//
+
+import Foundation
+
+final class {{ name }}Presenter: BasePresenter {
+
+    // MARK: - Injected
+
+    weak var view: {{ name }}ViewInput!
+    var router: {{ name }}RouterInput!
+
+    weak var moduleOutput: {{ name }}ModuleOutput?
+
+}
+
+// MARK: - {{ name }}ViewOutput
+extension {{ name }}Presenter: {{ name }}ViewOutput {
+
+    func onViewDidLoad() {
+        reloadUI()
+    }
+
+}
+
+// MARK: - {{ name }}ModuleInput
+extension {{ name }}Presenter: {{ name }}ModuleInput {
+
+}
+
+// MARK: - {{ name }}RouterOutput
+extension {{ name }}Presenter: {{ name }}RouterOutput {
+
+}
+
+// MARK: - Private
+private extension {{ name }}Presenter {
+
+    func reloadUI() {
+        let props = {{ name }}ViewProps()
+        view.setup(with: props)
+    }
+
+}
