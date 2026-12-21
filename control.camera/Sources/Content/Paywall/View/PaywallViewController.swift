@@ -4,6 +4,7 @@
 //  control.camera
 //
 
+import EZLayout
 import UIKit
 
 final class PaywallViewController: BaseViewController {
@@ -12,7 +13,7 @@ final class PaywallViewController: BaseViewController {
 
     var output: PaywallViewOutput!
 
-    // MARK: - UI
+    // MARK: - UI Elements
 
     private let titleLabel = UILabel()
     private let subtitleLabel = UILabel()
@@ -20,15 +21,21 @@ final class PaywallViewController: BaseViewController {
     private let statusLabel = UILabel()
     private let restoreButton = UIButton(type: .system)
 
+    // MARK: - Lifecycle
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
         setupUI()
+        setupSubviews()
+        setupLayout()
+
         output.onViewDidLoad()
     }
 
 }
 
+// MARK: - PaywallViewInput
 extension PaywallViewController: PaywallViewInput {
 
     func update(with properties: PaywallViewProperties) {
@@ -44,66 +51,75 @@ extension PaywallViewController: PaywallViewInput {
 
 }
 
+// MARK: - Private
 private extension PaywallViewController {
+
+    enum Constants {
+        static let horizontalInset: CGFloat = 24.0
+        static let titleTopOffset: CGFloat = 64.0
+        static let subtitleTopOffset: CGFloat = 12.0
+        static let plansTopOffset: CGFloat = 32.0
+        static let plansSpacing: CGFloat = 12.0
+        static let statusTopOffset: CGFloat = 16.0
+        static let restoreBottomOffset: CGFloat = -16.0
+        static let planButtonHeight: CGFloat = 50.0
+        static let yieldingPriority = UILayoutPriority(999)
+    }
 
     func setupUI() {
         view.backgroundColor = .black
 
-        titleLabel.translatesAutoresizingMaskIntoConstraints = false
         titleLabel.text = "control.camera"
         titleLabel.textColor = .white
         titleLabel.font = .touchSans(weight: .bold, size: 28.0)
         titleLabel.textAlignment = .center
-        view.addSubview(titleLabel)
 
-        subtitleLabel.translatesAutoresizingMaskIntoConstraints = false
         subtitleLabel.text = "Unlock the PRO controls"
         subtitleLabel.textColor = .lightGray
         subtitleLabel.font = .touchSans(weight: .regular, size: 16.0)
         subtitleLabel.textAlignment = .center
         subtitleLabel.numberOfLines = 0
-        view.addSubview(subtitleLabel)
 
-        plansStackView.translatesAutoresizingMaskIntoConstraints = false
         plansStackView.axis = .vertical
-        plansStackView.spacing = 12.0
+        plansStackView.spacing = Constants.plansSpacing
         plansStackView.distribution = .fillEqually
-        view.addSubview(plansStackView)
 
-        statusLabel.translatesAutoresizingMaskIntoConstraints = false
         statusLabel.textColor = .lightGray
         statusLabel.font = .touchSans(weight: .regular, size: 14)
         statusLabel.textAlignment = .center
         statusLabel.numberOfLines = 0
-        view.addSubview(statusLabel)
 
-        restoreButton.translatesAutoresizingMaskIntoConstraints = false
         restoreButton.setTitle("Restore Purchases", for: .normal)
         restoreButton.setTitleColor(.lightGray, for: .normal)
         restoreButton.titleLabel?.font = .touchSans(weight: .semiBold, size: 15.0)
-        restoreButton.addTarget(self, action: #selector(didTapRestore), for: .touchUpInside)
+        restoreButton.addAction(UIAction { [weak self] _ in
+            self?.output.onRestoreTap()
+        }, for: .touchUpInside)
+    }
+
+    func setupSubviews() {
+        view.addSubview(titleLabel)
+        view.addSubview(subtitleLabel)
+        view.addSubview(plansStackView)
+        view.addSubview(statusLabel)
         view.addSubview(restoreButton)
+    }
 
-        NSLayoutConstraint.activate([
-            titleLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 64.0),
-            titleLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24.0),
-            titleLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24.0),
+    func setupLayout() {
+        titleLabel.ezl.topToSuperview(offset: Constants.titleTopOffset, usingSafeArea: true)
+        titleLabel.ezl.horizontalToSuperview(insets: .horizontal(Constants.horizontalInset))
 
-            subtitleLabel.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 12.0),
-            subtitleLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24.0),
-            subtitleLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24.0),
+        subtitleLabel.ezl.topToBottom(of: titleLabel, offset: Constants.subtitleTopOffset)
+        subtitleLabel.ezl.horizontalToSuperview(insets: .horizontal(Constants.horizontalInset))
 
-            plansStackView.topAnchor.constraint(equalTo: subtitleLabel.bottomAnchor, constant: 32.0),
-            plansStackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24.0),
-            plansStackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24.0),
+        plansStackView.ezl.topToBottom(of: subtitleLabel, offset: Constants.plansTopOffset)
+        plansStackView.ezl.horizontalToSuperview(insets: .horizontal(Constants.horizontalInset))
 
-            statusLabel.topAnchor.constraint(equalTo: plansStackView.bottomAnchor, constant: 16.0),
-            statusLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24.0),
-            statusLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24.0),
+        statusLabel.ezl.topToBottom(of: plansStackView, offset: Constants.statusTopOffset)
+        statusLabel.ezl.horizontalToSuperview(insets: .horizontal(Constants.horizontalInset))
 
-            restoreButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -16.0),
-            restoreButton.centerXAnchor.constraint(equalTo: view.centerXAnchor)
-        ])
+        restoreButton.ezl.bottomToSuperview(offset: Constants.restoreBottomOffset, usingSafeArea: true)
+        restoreButton.ezl.centerXToSuperview()
     }
 
     func rebuildPlanButtons(with plans: [PaywallPlanViewProperties]) {
@@ -112,21 +128,17 @@ private extension PaywallViewController {
         for (index, plan) in plans.enumerated() {
             let button = ControlCameraButton()
             button.setup(with: .accentYellow)
-            
+
             button.setTitle("\(plan.title) — \(plan.price)", for: .normal)
             button.titleLabel?.font = .touchSans(weight: .semiBold, size: 18)
-            button.heightAnchor.constraint(equalToConstant: 50.0).isActive = true
-            
+
             button.addAction(.init(handler: { [weak self] _ in
                 self?.output.didSelectPlan(at: index)
             }), for: .touchUpInside)
 
             plansStackView.addArrangedSubview(button)
+            button.ezl.height(Constants.planButtonHeight, priority: Constants.yieldingPriority)
         }
-    }
-
-    @objc func didTapRestore() {
-        output.onRestoreTap()
     }
 
 }
