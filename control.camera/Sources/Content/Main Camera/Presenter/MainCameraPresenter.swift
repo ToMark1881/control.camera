@@ -66,6 +66,19 @@ class MainCameraPresenter: BasePresenter {
     var presetMapper: PresetMapper!
     var proSubscriptionService: ProSubscriptionService!
     var onboardingService: OnboardingService!
+    var lastPhotoService: LastPhotoService!
+
+    /// What the user did with the frame of the Shoot page
+    enum FrameFocusState {
+        case none
+        case point
+        case locked
+    }
+
+    var frameFocusState = FrameFocusState.none
+
+    /// Texts of what the camera currently chooses for the controls left in auto
+    var liveValueTitles = [ControlType: String]()
 
     /// setupSwitch fires didChangeSwitch synchronously, so programmatic
     /// rebuilds of the select preset control must not re-apply presets
@@ -131,6 +144,7 @@ extension MainCameraPresenter: MainCameraViewOutputProtocol {
         camera.configure()
         camera.settings.logSettings()
         soundService.prepare()
+        lastPhotoService.start()
     }
     
     func didSetupCameraLayer() {
@@ -176,6 +190,29 @@ extension MainCameraPresenter: MainCameraViewOutputProtocol {
         selectPresetModuleInput?.setupSwitch(for: control)
     }
 
+    func didTapShootSetting(_ type: ControlType) {
+        openControl(of: type)
+    }
+
+    func didTapFrame(at point: CGPoint) {
+        // A tap on a locked frame only unlocks it
+        if frameFocusState == .locked {
+            resetFrameFocus()
+            camera.resetFocusPoint()
+            return
+        }
+
+        focusFrame(at: point, isLocked: false)
+    }
+
+    func didHoldFrame(at point: CGPoint) {
+        focusFrame(at: point, isLocked: true)
+    }
+
+    func didTapLastPhoto() {
+        openLibrary()
+    }
+
     func onViewDidDisappear() {
         captureEventService.stop()
     }
@@ -190,7 +227,16 @@ extension MainCameraPresenter: MainCameraRouterOutputProtocol {
 // MARK: - Camera - Presenter
 extension MainCameraPresenter: CameraConfigurationOutput {
     
+    func didLoseFocusPoint() {
+        resetFrameFocus()
+    }
+
+    func didChangeLiveValues(_ values: CameraLiveValues) {
+        updateLiveValueTitles(with: values)
+    }
+
     func didChangeInputDevice() {
+        resetFrameFocus()
         resetZoomControl()
         resetFocusControl()
         resetISOControl()
@@ -321,6 +367,13 @@ extension MainCameraPresenter: SwitchControlModuleOutput {
         if let selectPresetControl = control as? SelectPresetCameraControl {
             handlePresetSelection(named: selectPresetControl.selectedPresetName)
         }
+
+        // The lens position set by hand replaces the tapped point
+        if let focusControl = control as? FocusCameraControl, case .locked = focusControl.focusType {
+            resetFrameFocus()
+        }
+
+        reloadShootSettings()
     }
     
     func onArrangeButtonTap(on index: Int) {
@@ -381,6 +434,9 @@ private extension MainCameraPresenter {
         // The selection is persisted, but the effect controls start with the
         // base values, so the last selected preset is re-applied explicitly
         applySelectedPresetIfNeeded()
+
+        applyLiveValueTitles()
+        reloadShootSettings()
     }
 
     func applySelectedPresetIfNeeded() {
@@ -846,6 +902,9 @@ private extension MainCameraPresenter {
             settingsStorage.store(control)
             updateModuleInput(for: type, with: control)
         }
+
+        // Controls that are not on the grid have no module to report the change
+        reloadShootSettings()
     }
 
     func containsLockedProValues(_ values: [String: PresetValue]) -> Bool {
@@ -1000,6 +1059,9 @@ extension MainCameraPresenter: ControlsListModuleOutput {
         setupUIControl()
         
         updateArrangeModeAppearance()
+
+        // The rebuilt control modules know nothing of the live values yet
+        applyLiveValueTitles()
     }
     
 }

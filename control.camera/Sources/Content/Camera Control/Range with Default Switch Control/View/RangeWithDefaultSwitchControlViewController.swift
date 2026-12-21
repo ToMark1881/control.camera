@@ -112,6 +112,10 @@ extension RangeWithDefaultSwitchControlViewController: RangeWithDefaultSwitchCon
     func updateTitle(_ title: String) {
         switchNameLabel.text = title
     }
+
+    func updateDefaultValue(_ value: String) {
+        switchDefaultValueLabel.text = value
+    }
     
 }
 

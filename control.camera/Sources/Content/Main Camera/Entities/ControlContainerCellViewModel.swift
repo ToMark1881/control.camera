@@ -10,9 +10,11 @@ import UIKit
 class ControlContainerCellViewModel: BaseCollectionCellViewModel<ControlContainerCollectionViewCell> {
     
     var embeddedView: UIView
+    private let inset: CGFloat
     
-    init(embeddedView: UIView) {
+    init(embeddedView: UIView, inset: CGFloat = 5) {
         self.embeddedView = embeddedView
+        self.inset = inset
     }
     
     override func setup(on cell: CellType) {
@@ -20,10 +22,10 @@ class ControlContainerCellViewModel: BaseCollectionCellViewModel<ControlContaine
         
         cell.contentView.backgroundColor = .clear
         cell.contentView.addSubview(embeddedView)
-        embeddedView.pinViewToEdgesOfSuperview(leftOffset: 5,
-                                               rightOffset: 5,
-                                               topOffset: 5,
-                                               bottomOffset: 5)
+        embeddedView.pinViewToEdgesOfSuperview(leftOffset: inset,
+                                               rightOffset: inset,
+                                               topOffset: inset,
+                                               bottomOffset: inset)
     }
     
 }

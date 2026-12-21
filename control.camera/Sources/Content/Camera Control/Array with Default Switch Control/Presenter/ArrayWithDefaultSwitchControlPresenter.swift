@@ -27,6 +27,9 @@ class ArrayWithDefaultSwitchControlPresenter: BasePresenter {
     }
     
     private var controlIndex: Int!
+
+    /// Shown instead of the default value of the control
+    private var liveDefaultValue: String?
 }
 
 // MARK: - Module Input
@@ -78,6 +81,11 @@ extension ArrayWithDefaultSwitchControlPresenter: ArrayWithDefaultSwitchControlM
     
     func updateTitle(_ title: String) {
         view.updateTitle(title)
+    }
+
+    func updateDefaultValue(_ value: String) {
+        liveDefaultValue = value
+        view?.updateDefaultValue(value)
     }
     
 }
@@ -152,7 +160,7 @@ private extension ArrayWithDefaultSwitchControlPresenter {
                                                            selectedIndex: selectedIndex,
                                                            elementHeight: switchControl.elementHeight,
                                                            isDefaultValuePresented: controlValue.isDefaultSelected,
-                                                           defaultValue: controlValue.defaultValue,
+                                                           defaultValue: liveDefaultValue ?? controlValue.defaultValue,
                                                            isPanDirectionInverted: switchControl.isPanDirectionInverted)
         view?.update(with: props)
     }

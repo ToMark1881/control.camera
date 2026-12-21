@@ -9,4 +9,7 @@
 import Foundation
 
 protocol RangeWithDefaultSwitchControlModuleInput: BasePresenter, SwitchControlModuleInput {
+    /// Replaces the text of the default value, e.g. with what the camera
+    /// currently chooses by itself
+    func updateDefaultValue(_ value: String)
 }

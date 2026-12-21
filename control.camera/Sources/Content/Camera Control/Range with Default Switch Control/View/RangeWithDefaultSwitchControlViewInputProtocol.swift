@@ -11,4 +11,5 @@ import UIKit
 protocol RangeWithDefaultSwitchControlViewInputProtocol: BaseViewControllerProtocol, SwitchControlArrangeable, SwitchControlViewInput {
     func update(with props: RangeWithDefaultSwitchViewProps)
     func preselect(index: Range<Int>.Index)
+    func updateDefaultValue(_ value: String)
 }

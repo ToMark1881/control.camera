@@ -58,6 +58,7 @@ class MainCameraWireframe: BaseWireframe {
         let arrangeService = ControlArrangeServiceImplementation.default
         let soundService = ShutterSoundServiceImplementation()
         let captureEventService = CaptureEventListeningServiceImplementation()
+        let lastPhotoService = LastPhotoServiceImplementation()
         
         liveApplier.view = view
         liveApplier.camera = camera
@@ -121,6 +122,9 @@ class MainCameraWireframe: BaseWireframe {
         presenter.proSubscriptionService = ProSubscriptionServiceImplementation.default
         presenter.onboardingService = OnboardingServiceImplementation()
         presenter.captureEventService = captureEventService
+
+        presenter.lastPhotoService = lastPhotoService
+        lastPhotoService.output = presenter
 
         captureEventService.output = presenter
         captureEventService.viewController = view

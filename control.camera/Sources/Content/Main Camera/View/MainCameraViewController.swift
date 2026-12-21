@@ -26,6 +26,37 @@ class MainCameraViewController: BaseViewController {
                                               collectionViewLayout: AlignedCollectionViewFlowLayout())
     
     private let presetWheelView = PresetWheelView()
+    private let shootPageView = ShootPageView()
+    private let lastPhotoContainerView = UIView()
+    private let lastPhotoButton = UIButton()
+
+    private enum LastPhotoConstants {
+        static let verticalInset: CGFloat = 14.0
+        static let cornerRadius: CGFloat = 10.0
+        static let borderWidth: CGFloat = 1.0
+        static let borderAlpha: CGFloat = 0.2
+        static let fadeDuration: TimeInterval = 0.2
+    }
+
+    /// The last photo is in the dock instead of the arrange control
+    private var isShootDockVisible = true
+    private var isArrangeModeActive = false
+
+    /// The Shoot page is the first page of the pager, the arranged
+    /// controls follow it
+    private enum PagerConstants {
+        static let shootSection = 0
+        static let controlsSection = 1
+        static let controlPagesCount = 3
+        static let controlsPerPage = 3 * 5
+        static let highlightDuration: TimeInterval = 1.5
+        static let highlightBorderWidth: CGFloat = 2.0
+        /// The corner radius drawn in the control background image, at its original size
+        static let controlImageCornerRadius: CGFloat = 10.0
+    }
+
+    /// The grid slot to highlight once the pager has scrolled to its page
+    private var pendingHighlightIndex: Int?
 
     var cameraContainerAspectRatioConstraint: NSLayoutConstraint!
 
@@ -97,6 +128,13 @@ extension MainCameraViewController: UICollectionViewDelegate {
         let horizontalCenter = width / 2
 
         pageControl.currentPage = Int(offSet + horizontalCenter) / Int(width)
+        updateShootDock(animated: true)
+    }
+
+    func scrollViewDidEndScrollingAnimation(_ scrollView: UIScrollView) {
+        guard scrollView === collectionView else { return }
+
+        highlightPendingControl()
     }
     
 }
@@ -112,6 +150,10 @@ extension MainCameraViewController: UICollectionViewDelegateFlowLayout {
             return .init(width: sizeByWidth, height: collectionView.frame.size.height)
         }
 
+        if indexPath.section == PagerConstants.shootSection {
+            return collectionView.frame.size
+        }
+
         let sizeByHeight = collectionView.frame.size.height / 5.0
 
         return .init(width: sizeByWidth, height: sizeByHeight)
@@ -122,7 +164,10 @@ extension MainCameraViewController: UICollectionViewDelegateFlowLayout {
 extension MainCameraViewController: MainCameraViewInputProtocol {
 
     func setup(with sections: [CollectionSectionModel]) {
-        dataSource.update(with: sections)
+        // The cell clips its content: without the inset the scrim of the page
+        // reaches the top of the tallest camera frame
+        let shootViewModel = ControlContainerCellViewModel(embeddedView: shootPageView, inset: 0.0)
+        dataSource.update(with: [CollectionSectionModel(with: [shootViewModel])] + sections)
 
         collectionView.reloadData()
     }
@@ -131,6 +176,9 @@ extension MainCameraViewController: MainCameraViewInputProtocol {
         dockDataSource.update(with: sections)
 
         dockCollectionView.reloadData()
+        // The fresh arrange cell has to give its place to the last photo again
+        dockCollectionView.layoutIfNeeded()
+        updateShootDock(animated: false)
     }
     
     func setCaptureAnimation(active: Bool) {
@@ -141,7 +189,35 @@ extension MainCameraViewController: MainCameraViewInputProtocol {
         presetWheelView.setup(with: props)
     }
 
+    func setupShootSettings(with props: [ShootSettingViewProps]) {
+        shootPageView.setup(with: props)
+    }
+
+    func showControl(at index: Int) {
+        let page = index / PagerConstants.controlsPerPage + 1
+        let offset = CGPoint(x: CGFloat(page) * collectionView.frame.width, y: 0)
+
+        pendingHighlightIndex = index
+
+        if collectionView.contentOffset == offset {
+            highlightPendingControl()
+        } else {
+            collectionView.setContentOffset(offset, animated: true)
+        }
+    }
+
+    func setFocusIndicator(at point: CGPoint?, isLocked: Bool) {
+        let pagePoint = point.map({ cameraContainerView.convert($0, to: shootPageView) })
+        shootPageView.setFocusIndicator(at: pagePoint, isLocked: isLocked)
+    }
+
+    func setLastPhoto(_ image: UIImage?) {
+        lastPhotoButton.setImage(image, for: .normal)
+    }
+
     func setArrangeMode(active: Bool) {
+        isArrangeModeActive = active
+        updateShootDock(animated: true)
         arrangeTapRecognizer.isEnabled = active
         arrangeDragRecognizer.isEnabled = active
         shutterCell?.setTrashMode(active: active)
@@ -205,6 +281,18 @@ private extension MainCameraViewController {
         // The dock is one row of the same height as the five grid rows
         dockCollectionView.ezl.height(to: collectionView, multiplier: 0.2)
 
+        // Over the arrange cell of the dock, shown on the Shoot page only
+        view.addSubview(lastPhotoContainerView)
+        lastPhotoContainerView.ezl.top(to: dockCollectionView)
+        lastPhotoContainerView.ezl.bottom(to: dockCollectionView)
+        lastPhotoContainerView.ezl.leading(to: dockCollectionView)
+        lastPhotoContainerView.ezl.width(to: dockCollectionView, multiplier: 1.0 / 3.0)
+
+        lastPhotoContainerView.addSubview(lastPhotoButton)
+        lastPhotoButton.ezl.centerInSuperview()
+        lastPhotoButton.ezl.heightToSuperview(offset: -LastPhotoConstants.verticalInset)
+        lastPhotoButton.ezl.aspectRatio(1.0)
+
         // Over the dock: it takes the touches of the preset cell
         view.addSubview(presetWheelView)
         presetWheelView.ezl.edges(to: dockCollectionView)
@@ -217,7 +305,7 @@ private extension MainCameraViewController {
         cameraContainerView.clipsToBounds = true
         cameraContainerView.layer.cornerRadius = 10.0
 
-        pageControl.numberOfPages = 3
+        pageControl.numberOfPages = PagerConstants.controlPagesCount + 1
 
         collectionView.backgroundColor = .clear
         collectionView.isPagingEnabled = true
@@ -248,6 +336,27 @@ private extension MainCameraViewController {
         presetWheelView.onSelect = { [weak self] index in
             self?.output.didSelectPreset(at: index)
         }
+        shootPageView.onSelect = { [weak self] type in
+            self?.output.didTapShootSetting(type)
+        }
+        lastPhotoButton.clipsToBounds = true
+        lastPhotoButton.imageView?.contentMode = .scaleAspectFill
+        lastPhotoButton.contentHorizontalAlignment = .fill
+        lastPhotoButton.contentVerticalAlignment = .fill
+        lastPhotoButton.layer.cornerRadius = LastPhotoConstants.cornerRadius
+        lastPhotoButton.layer.borderWidth = LastPhotoConstants.borderWidth
+        lastPhotoButton.layer.borderColor = UIColor.white.withAlphaComponent(LastPhotoConstants.borderAlpha).cgColor
+        lastPhotoButton.accessibilityLabel = "Library"
+        lastPhotoButton.addAction(UIAction { [weak self] _ in
+            self?.output.didTapLastPhoto()
+        }, for: .touchUpInside)
+
+        shootPageView.onFrameTap = { [weak self] point in
+            self?.reportFramePoint(point, to: { $0.didTapFrame(at: $1) })
+        }
+        shootPageView.onFrameHold = { [weak self] point in
+            self?.reportFramePoint(point, to: { $0.didHoldFrame(at: $1) })
+        }
         presetWheelView.onExpandedChange = { [weak self] isExpanded in
             self?.setDock(hidden: isExpanded)
         }
@@ -267,6 +376,70 @@ private extension MainCameraViewController {
     
 }
 
+// MARK: - Shoot page
+private extension MainCameraViewController {
+
+    /// On the Shoot page the dock shows the last photo where the arrange
+    /// control is. An active arrange mode keeps its control: it is the
+    /// only way out of the mode
+    func updateShootDock(animated: Bool) {
+        let isVisible = pageControl.currentPage == PagerConstants.shootSection && !isArrangeModeActive
+        let arrangeCell = dockCollectionView.cellForItem(at: IndexPath(item: 0, section: 0))
+
+        // A reloaded dock comes with a fresh arrange cell, so its state is checked as well
+        guard isVisible != isShootDockVisible || arrangeCell?.isHidden != isVisible else { return }
+
+        isShootDockVisible = isVisible
+        arrangeCell?.isHidden = isVisible
+
+        UIView.animate(withDuration: animated ? LastPhotoConstants.fadeDuration : 0.0) {
+            self.lastPhotoContainerView.alpha = isVisible && !self.presetWheelView.isExpanded ? 1.0 : 0.0
+        }
+    }
+
+    /// Touches outside the camera frame do not focus anything
+    func reportFramePoint(_ point: CGPoint, to report: (MainCameraViewOutputProtocol, CGPoint) -> Void) {
+        let framePoint = shootPageView.convert(point, to: cameraContainerView)
+
+        guard cameraContainerView.bounds.contains(framePoint) else { return }
+
+        report(output, framePoint)
+    }
+
+    /// Shows where the control of the tapped setting is
+    func highlightPendingControl() {
+        guard let index = pendingHighlightIndex else { return }
+
+        pendingHighlightIndex = nil
+
+        let indexPath = IndexPath(item: index, section: PagerConstants.controlsSection)
+
+        // The grey frame is a part of the square background image, which is the
+        // first image of every control, so the border goes right on it
+        guard let embeddedView = collectionView.cellForItem(at: indexPath)?.contentView.subviews.first,
+              let controlView = embeddedView.subviews.first,
+              let frameView = controlView.subviews.lazy.compactMap({ $0 as? UIImageView }).first,
+              let imageWidth = frameView.image?.size.width else {
+            return
+        }
+
+        embeddedView.layoutIfNeeded()
+
+        let imageScale = frameView.bounds.width / imageWidth
+        frameView.layer.cornerRadius = PagerConstants.controlImageCornerRadius * imageScale
+        frameView.layer.borderColor = UIColor.Control.yellow.cgColor
+
+        let fade = CABasicAnimation(keyPath: "borderWidth")
+        fade.fromValue = PagerConstants.highlightBorderWidth
+        fade.toValue = 0.0
+        fade.duration = PagerConstants.highlightDuration
+        fade.timingFunction = CAMediaTimingFunction(name: .easeIn)
+
+        frameView.layer.add(fade, forKey: "highlight")
+    }
+
+}
+
 // MARK: - Preset wheel
 private extension MainCameraViewController {
 
@@ -276,6 +449,7 @@ private extension MainCameraViewController {
 
         UIView.animate(withDuration: 0.25, delay: 0.0, options: [.beginFromCurrentState, .curveEaseOut]) {
             self.dockCollectionView.alpha = hidden ? 0.0 : 1.0
+            self.lastPhotoContainerView.alpha = hidden || !self.isShootDockVisible ? 0.0 : 1.0
             self.dockCollectionView.transform = hidden ? CGAffineTransform(scaleX: 0.85, y: 0.85) : .identity
         }
     }
@@ -289,7 +463,8 @@ private extension MainCameraViewController {
     /// arrange button included, so its taps fall through to the grid.
     /// Enabled controls keep handling the tap with their own button
     @objc func didTapInArrangeMode(_ recognizer: UITapGestureRecognizer) {
-        guard let indexPath = collectionView.indexPathForItem(at: recognizer.location(in: collectionView)) else {
+        guard let indexPath = collectionView.indexPathForItem(at: recognizer.location(in: collectionView)),
+              indexPath.section == PagerConstants.controlsSection else {
             return
         }
 
@@ -318,6 +493,7 @@ private extension MainCameraViewController {
 
     func beginDrag(at location: CGPoint) {
         guard let indexPath = collectionView.indexPathForItem(at: view.convert(location, to: collectionView)),
+              indexPath.section == PagerConstants.controlsSection,
               let cell = collectionView.cellForItem(at: indexPath),
               let snapshotView = cell.snapshotView(afterScreenUpdates: false) else {
             return
@@ -366,6 +542,7 @@ private extension MainCameraViewController {
             TapticEngineGenerator.generateFeedback(.medium)
             output.didDropControlToTrash(at: sourceIndexPath.item)
         } else if let indexPath = collectionView.indexPathForItem(at: view.convert(location, to: collectionView)),
+                  indexPath.section == PagerConstants.controlsSection,
                   indexPath != sourceIndexPath {
             TapticEngineGenerator.generateFeedback(.light)
             output.didMoveControl(from: sourceIndexPath.item, to: indexPath.item)
@@ -407,7 +584,8 @@ private extension MainCameraViewController {
     func flipPage(by direction: Int) {
         let page = pageControl.currentPage + direction
 
-        guard (0..<pageControl.numberOfPages).contains(page) else { return }
+        // The Shoot page has no slots to drop a control into
+        guard (1..<pageControl.numberOfPages).contains(page) else { return }
 
         TapticEngineGenerator.generateFeedback(.light)
         collectionView.setContentOffset(CGPoint(x: CGFloat(page) * collectionView.frame.width, y: 0),

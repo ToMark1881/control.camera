@@ -21,6 +21,13 @@ protocol CameraConfiguration: AnyObject {
     
     func setAutoFocus()
     func setLockedFocus(with lensPosition: CGFloat)
+
+    /// Focuses and exposes for a point of the preview layer. Locked, the
+    /// result stays until the next call; otherwise the camera returns to
+    /// its own choice when the scene changes
+    func focus(atLayerPoint layerPoint: CGPoint, isLocked: Bool)
+    /// Returns focus and exposure to the center of the frame
+    func resetFocusPoint()
     
     func setAutoExposure()
     func setCustomExposure(_ duration: CMTime)
@@ -65,6 +72,14 @@ class CameraConfigurationImplementation: NSObject, CameraConfiguration {
 
     private var videoDataOutput: AVCaptureVideoDataOutput?
     private var isLivePreviewEffectsActive = false
+
+    private enum LiveValuesConstants {
+        static let reportInterval: TimeInterval = 0.25
+    }
+
+    private var liveValueObservations = [NSKeyValueObservation]()
+    private var isLiveValuesReportScheduled = false
+    private var reportedLiveValues: CameraLiveValues?
     private let previewEffectsQueue = DispatchQueue(label: "preview-effects", qos: .userInteractive)
     
     var settings: CameraSettings {
@@ -206,6 +221,13 @@ class CameraConfigurationImplementation: NSObject, CameraConfiguration {
         cameraPreviewLayer = AVCaptureVideoPreviewLayer(session: captureSession)
         cameraPreviewLayer?.videoGravity = AVLayerVideoGravity.resizeAspectFill
         view.setupCameraLayer(cameraPreviewLayer!)
+
+        observeLiveValues()
+
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(subjectAreaDidChange),
+                                               name: .AVCaptureDeviceSubjectAreaDidChange,
+                                               object: nil)
         #endif
     }
     
@@ -262,7 +284,63 @@ class CameraConfigurationImplementation: NSObject, CameraConfiguration {
         // so its state must be applied again
         applyPreviewEffectsConnectionState()
 
+        observeLiveValues()
+
         output.didChangeInputDevice()
+    }
+
+    /// Auto exposure and white balance change all the time: the output
+    /// gets the current values, but not on every frame
+    private func observeLiveValues() {
+        guard let device = currentDevice else {
+            return
+        }
+
+        let handler: () -> Void = { [weak self] in
+            DispatchQueue.main.async {
+                self?.scheduleLiveValuesReport()
+            }
+        }
+
+        liveValueObservations = [
+            device.observe(\.iso) { _, _ in handler() },
+            device.observe(\.exposureDuration) { _, _ in handler() },
+            device.observe(\.deviceWhiteBalanceGains) { _, _ in handler() }
+        ]
+
+        scheduleLiveValuesReport()
+    }
+
+    private func scheduleLiveValuesReport() {
+        guard !isLiveValuesReportScheduled else {
+            return
+        }
+
+        isLiveValuesReportScheduled = true
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + LiveValuesConstants.reportInterval) { [weak self] in
+            self?.isLiveValuesReportScheduled = false
+            self?.reportLiveValues()
+        }
+    }
+
+    private func reportLiveValues() {
+        guard let device = currentDevice else {
+            return
+        }
+
+        // Gains outside the valid range can not be converted to a temperature
+        let gains = whiteBalanceService.normalize(gains: device.deviceWhiteBalanceGains, for: device)
+        let values = CameraLiveValues(iso: device.iso,
+                                      exposureDuration: device.exposureDuration.seconds,
+                                      whiteBalanceTemperature: device.temperatureAndTintValues(for: gains).temperature)
+
+        guard values != reportedLiveValues else {
+            return
+        }
+
+        reportedLiveValues = values
+        output.didChangeLiveValues(values)
     }
 
     func setLivePreviewEffects(active: Bool) {
@@ -319,6 +397,82 @@ class CameraConfigurationImplementation: NSObject, CameraConfiguration {
         }
     }
     
+    func focus(atLayerPoint layerPoint: CGPoint, isLocked: Bool) {
+        guard let device = currentDevice, let previewLayer = cameraPreviewLayer else {
+            return
+        }
+
+        let devicePoint = previewLayer.captureDevicePointConverted(fromLayerPoint: layerPoint)
+
+        do {
+            try device.lockForConfiguration()
+
+            if device.isFocusPointOfInterestSupported, device.isFocusModeSupported(.autoFocus) {
+                device.focusPointOfInterest = devicePoint
+                device.focusMode = .autoFocus
+            }
+
+            // Manual shutter speed and ISO stay as the user set them
+            if device.exposureMode != .custom, device.isExposurePointOfInterestSupported {
+                // Locked, the exposure is measured once and then kept
+                let lockedMode: AVCaptureDevice.ExposureMode = device.isExposureModeSupported(.autoExpose) ? .autoExpose : .locked
+
+                device.exposurePointOfInterest = devicePoint
+                device.exposureMode = isLocked ? lockedMode : .continuousAutoExposure
+            }
+
+            device.isSubjectAreaChangeMonitoringEnabled = !isLocked
+            device.unlockForConfiguration()
+        } catch let error {
+            Logger.shared.log(error)
+        }
+    }
+
+    func resetFocusPoint() {
+        guard let device = currentDevice else {
+            return
+        }
+
+        let center = CGPoint(x: 0.5, y: 0.5)
+
+        do {
+            try device.lockForConfiguration()
+
+            if device.isFocusPointOfInterestSupported {
+                device.focusPointOfInterest = center
+            }
+
+            if device.isFocusModeSupported(.continuousAutoFocus) {
+                device.focusMode = .continuousAutoFocus
+            }
+
+            if device.exposureMode != .custom {
+                if device.isExposurePointOfInterestSupported {
+                    device.exposurePointOfInterest = center
+                }
+
+                device.exposureMode = .continuousAutoExposure
+            }
+
+            device.isSubjectAreaChangeMonitoringEnabled = false
+            device.unlockForConfiguration()
+        } catch let error {
+            Logger.shared.log(error)
+        }
+    }
+
+    /// The scene has changed since the tap: the tapped point means nothing now
+    @objc private func subjectAreaDidChange(_ notification: Notification) {
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self, notification.object as? AVCaptureDevice === self.currentDevice else {
+                return
+            }
+
+            self.resetFocusPoint()
+            self.output.didLoseFocusPoint()
+        }
+    }
+
     func setAutoExposure() {
         guard currentDevice.exposureMode != .continuousAutoExposure else {
             return

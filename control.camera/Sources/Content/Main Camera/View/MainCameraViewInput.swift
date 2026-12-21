@@ -15,4 +15,11 @@ protocol MainCameraViewInputProtocol: BaseViewControllerProtocol {
     func setCaptureAnimation(active: Bool)
     func setArrangeMode(active: Bool)
     func setupPresetWheel(with props: PresetWheelViewProps)
+    func setupShootSettings(with props: [ShootSettingViewProps])
+    /// Scrolls to the page of the grid slot and highlights the slot
+    func showControl(at index: Int)
+    /// - Parameter point: in the coordinates of the camera frame, nil hides the indicator
+    func setFocusIndicator(at point: CGPoint?, isLocked: Bool)
+    /// The newest photo takes the place of the arrange control on the Shoot page
+    func setLastPhoto(_ image: UIImage?)
 }

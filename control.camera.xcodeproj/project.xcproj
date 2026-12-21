@@ -672,6 +672,12 @@
                     "Staging/compile-sources",
                   ],
                 }, {
+                  "path": "LastPhotoService.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
                   "path": "OnboardingService.swift",
                   "target-membership": [
                     "control.camera/compile-sources",
@@ -773,6 +779,12 @@
                   "children": [
                     {
                       "path": "CameraConfiguration.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "CameraLiveValues.swift",
                       "target-membership": [
                         "control.camera/compile-sources",
                         "Staging/compile-sources",
@@ -914,6 +926,12 @@
                       "path": "Entities",
                       "children": [
                         {
+                          "path": "ShootSettingViewProps.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
                           "path": "CameraSettings.swift",
                           "target-membership": [
                             "control.camera/compile-sources",
@@ -957,6 +975,12 @@
                           ],
                         }, {
                           "path": "CameraContainerView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ShootPageView.swift",
                           "target-membership": [
                             "control.camera/compile-sources",
                             "Staging/compile-sources",
@@ -1023,6 +1047,12 @@
                       "children": [
                         {
                           "path": "MainCameraModuleOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "MainCameraPresenter+ShootSettings.swift",
                           "target-membership": [
                             "control.camera/compile-sources",
                             "Staging/compile-sources",

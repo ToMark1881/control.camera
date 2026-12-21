@@ -1,0 +1,15 @@
+//
+//  ShootSettingViewProps.swift
+//  control.camera
+//
+
+import Foundation
+
+/// One setting of the Shoot page strip
+struct ShootSettingViewProps: Equatable {
+    let type: ControlType
+    let title: String
+    let value: String
+    /// Auto and base values are shown dimmed
+    let isDefault: Bool
+}

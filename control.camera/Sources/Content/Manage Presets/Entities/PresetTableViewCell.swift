@@ -129,7 +129,7 @@ private extension PresetTableViewCell {
         cardView.layer.borderWidth = Constants.cardBorderWidth
 
         nameTextField.textColor = .white
-        nameTextField.tintColor = UIColor.Control.orange
+        nameTextField.tintColor = UIColor.Control.yellow
         nameTextField.font = .touchSans(weight: .bold, size: 20.0)
         nameTextField.returnKeyType = .done
         nameTextField.autocorrectionType = .no
@@ -179,9 +179,9 @@ private extension PresetTableViewCell {
     func updateEditingState() {
         let isEditing = nameTextField.isFirstResponder
 
-        cardView.layer.borderColor = (isEditing ? UIColor.Control.orange : Constants.cardBorderColor).cgColor
+        cardView.layer.borderColor = (isEditing ? UIColor.Control.yellow : Constants.cardBorderColor).cgColor
 
-        detailLabel.textColor = isEditing ? UIColor.Control.orange : Constants.secondaryTextColor
+        detailLabel.textColor = isEditing ? UIColor.Control.yellow : Constants.secondaryTextColor
         detailLabel.text = isEditing
             ? "\(nameTextField.text?.count ?? 0)/\(maxNameLength)"
             : settingsCountText

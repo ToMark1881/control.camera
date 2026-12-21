@@ -388,7 +388,7 @@ private extension PresetWheelView {
         titleLabel.font = .touchSans(weight: .bold, size: 12.0)
         titleLabel.textColor = .gray
 
-        markerView.backgroundColor = UIColor.Control.orange
+        markerView.backgroundColor = UIColor.Control.yellow
         markerView.layer.cornerRadius = Constants.markerSize.height / 2.0
 
         listMaskLayer.colors = [UIColor.clear, UIColor.black, UIColor.black, UIColor.clear].map({ $0.cgColor })
