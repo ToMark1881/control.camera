@@ -9,6 +9,9 @@ import UIKit
 
 protocol CameraLiveApplier {
     func applyControlIfNeeded(_ control: CameraControl)
+    /// Shows the effects of the storage in the live preview only.
+    /// nil returns the preview to the applied settings
+    func previewEffects(of storage: CameraSettingsStorage?)
 }
 
 class CameraLiveApplierImplementation: CameraLiveApplier {
@@ -48,6 +51,14 @@ class CameraLiveApplierImplementation: CameraLiveApplier {
             previewEffectsService.refresh()
         default:
             break
+        }
+    }
+
+    func previewEffects(of storage: CameraSettingsStorage?) {
+        if let storage = storage {
+            previewEffectsService.preview(storage)
+        } else {
+            previewEffectsService.refresh()
         }
     }
     

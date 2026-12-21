@@ -11,6 +11,9 @@ protocol LivePreviewEffectsService: AnyObject {
     /// Re-reads the effects state from the settings storage and
     /// enables/disables the filtered preview pipeline. Main thread only
     func refresh()
+    /// Shows the effects of another storage until the next `refresh()`.
+    /// Photos still take theirs from the settings storage. Main thread only
+    func preview(_ storage: CameraSettingsStorage)
 }
 
 class LivePreviewEffectsServiceImplementation: NSObject, LivePreviewEffectsService {
@@ -59,7 +62,11 @@ class LivePreviewEffectsServiceImplementation: NSObject, LivePreviewEffectsServi
     private weak var renderView: FilteredPreviewView?
 
     func refresh() {
-        let newState = currentState()
+        preview(settingsStorage)
+    }
+
+    func preview(_ storage: CameraSettingsStorage) {
+        let newState = state(of: storage)
 
         renderView = view?.cameraContainerView.filteredPreviewView
 
@@ -151,7 +158,7 @@ extension LivePreviewEffectsServiceImplementation {
         }
     }
 
-    private func currentState() -> EffectsState {
+    private func state(of settingsStorage: CameraSettingsStorage) -> EffectsState {
         // RAW is saved untouched, so effects are not previewed
         // in this format either
         guard settingsStorage.formatControl?.photoFormat != .raw else {

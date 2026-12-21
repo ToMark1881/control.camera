@@ -33,7 +33,11 @@ class PipelinePreviewService: NSObject, LivePreviewEffectsService {
                                           category: "Preview")
 
     func refresh() {
-        let newSettings = PipelineSettings(storage: settingsStorage)
+        preview(settingsStorage)
+    }
+
+    func preview(_ storage: CameraSettingsStorage) {
+        let newSettings = PipelineSettings(storage: storage)
 
         renderView = view?.cameraContainerView.pipelinePreviewView
 

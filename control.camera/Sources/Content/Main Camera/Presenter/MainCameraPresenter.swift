@@ -83,6 +83,9 @@ class MainCameraPresenter: BasePresenter {
     /// setupSwitch fires didChangeSwitch synchronously, so programmatic
     /// rebuilds of the select preset control must not re-apply presets
     private var isRebuildingSelectPresetControl = false
+    /// The preset wheel applies presets while it moves, and the paywall
+    /// has to wait until it stops
+    private var isSelectingWithPresetWheel = false
 
     /// updateSwitch fires didChangeSwitch synchronously, so mirroring one
     /// white balance control into the other must not re-apply it
@@ -187,7 +190,16 @@ extension MainCameraPresenter: MainCameraViewOutputProtocol {
         // Row 0 is the virtual "Off" preset. The control module applies the
         // selection the same way as its own picker does
         let control = SelectPresetCameraControl(presetNames: names, selected: names[safe: index - 1])
+        isSelectingWithPresetWheel = true
         selectPresetModuleInput?.setupSwitch(for: control)
+        isSelectingWithPresetWheel = false
+
+        liveApplier.previewEffects(of: lockedPresetPreviewStorage())
+    }
+
+    func didEndPresetSelection() {
+        liveApplier.previewEffects(of: nil)
+        presentPresetPaywallIfNeeded()
     }
 
     func didTapShootSetting(_ type: ControlType) {
@@ -847,11 +859,53 @@ private extension MainCameraPresenter {
         presetsStorage.selectedPresetId = preset.id
         apply(values: preset.values)
 
-        // The preset is applied without its PRO values, and the paywall
-        // explains why. After the unlock it is re-applied in full
-        if containsLockedProValues(preset.values) {
-            router.presentPaywall(gate: .preset, moduleOutput: self)
+        if !isSelectingWithPresetWheel {
+            presentPresetPaywallIfNeeded()
         }
+    }
+
+    /// The preset is applied without its PRO values, and the paywall
+    /// explains why. After the unlock it is re-applied in full
+    func presentPresetPaywallIfNeeded() {
+        guard let preset = presetsStorage.selectedPreset,
+              containsLockedProValues(preset.values) else {
+            return
+        }
+
+        router.presentPaywall(gate: .preset, moduleOutput: self)
+    }
+
+    /// The selected preset in full, with the PRO values that are not applied
+    /// without the subscription: the moving wheel shows them in the live
+    /// preview. The settings storage must not get them, photos read from it
+    func lockedPresetPreviewStorage() -> CameraSettingsStorage? {
+        guard let values = presetsStorage.selectedPreset?.values, containsLockedProValues(values) else {
+            return nil
+        }
+
+        let storage = CameraSettingsStorageImplementation()
+        storage.film = film(in: values)
+
+        // The format is not a part of a preset, and the white balance
+        // is never locked: the camera already shows it
+        let currentControls: [CameraControl?] = [settingsStorage.formatControl,
+                                                 settingsStorage.whiteBalanceControl,
+                                                 settingsStorage.whiteBalancePresetControl]
+        currentControls.compactMap({ $0 }).forEach(storage.store)
+
+        for type in presetMapper.presetableControlTypes where type != .whiteBalance && type != .whiteBalancePreset {
+            presetMapper.makeControl(for: type, from: values[type.rawValue]).map(storage.store)
+        }
+
+        return storage
+    }
+
+    func film(in values: [String: PresetValue]) -> PipelineLook? {
+        guard case .string(let name)? = values[PresetConstants.filmKey] else {
+            return nil
+        }
+
+        return PipelineLook(rawValue: name)
     }
 
     /// Restores every preset-able control: values from the preset,
@@ -862,11 +916,7 @@ private extension MainCameraPresenter {
         let isFilmLocked = values[PresetConstants.filmKey] != nil && !proSubscriptionService.isProUnlocked
         let values = isFilmLocked ? [:] : values
 
-        if case .string(let filmName)? = values[PresetConstants.filmKey] {
-            settingsStorage.film = PipelineLook(rawValue: filmName)
-        } else {
-            settingsStorage.film = nil
-        }
+        settingsStorage.film = film(in: values)
 
         let namesWhiteBalancePreset = values[ControlType.whiteBalancePreset.rawValue] != nil
 

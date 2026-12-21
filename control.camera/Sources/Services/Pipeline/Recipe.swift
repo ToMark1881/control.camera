@@ -122,27 +122,28 @@ enum PipelineLook: String, Codable, CaseIterable {
         PipelineLook.filmLock.lock()
         defer { PipelineLook.filmLock.unlock() }
 
-        if let loaded = PipelineLook.loadedFilm, loaded.look == self {
-            return loaded.lut
+        if let loaded = PipelineLook.loadedFilms[self] {
+            return loaded
         }
 
-        // ponytail: the cube text is parsed on the first frame of a newly
-        // selected film; ship the cubes as binary if that hitch gets visible
+        // ponytail: the cube text is parsed on the first frame of every film,
+        // about 50 ms; ship the cubes as binary if that hitch gets visible
         guard let url = Bundle.main.url(forResource: rawValue, withExtension: "cube"),
               let lut = try? CubeLUT(contentsOf: url) else {
             Logger.shared.log("PipelineLook: cannot load the \(rawValue) cube")
             return PipelineLook.neutralLUT
         }
 
-        PipelineLook.loadedFilm = (self, lut)
+        PipelineLook.loadedFilms[self] = lut
 
         return lut
     }
 
     private static let neutralLUT = CubeLUT.neutral()
 
-    /// Only the film in use stays in memory. The preview and the photo
-    /// read it from different queues
-    private static var loadedFilm: (look: PipelineLook, lut: CubeLUT)?
+    /// The preset wheel previews the films while it scrolls, so the parsed
+    /// ones stay in memory, about 0.5 MB each. The preview and the photo
+    /// read them from different queues
+    private static var loadedFilms = [PipelineLook: CubeLUT]()
     private static let filmLock = NSLock()
 }

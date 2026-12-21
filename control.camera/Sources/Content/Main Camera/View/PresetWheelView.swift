@@ -38,12 +38,18 @@ final class PresetWheelView: UIView {
         static let settleTimeConstant: CFTimeInterval = 0.085
         static let settleThreshold: CGFloat = 0.004
 
+        /// A row has to stay under the marker this long to be selected, so
+        /// a flick does not apply every preset it passes
+        static let selectionDelay: TimeInterval = 0.06
         static let collapseDelay: TimeInterval = 0.5
         /// A tap without a drag keeps the wheel open long enough to use it
         static let tapCollapseDelay: TimeInterval = 1.4
     }
 
+    /// Fires while the wheel still moves, for every row it stays on
     var onSelect: ((Int) -> Void)?
+    /// The wheel has stopped after at least one `onSelect`
+    var onSelectionEnd: (() -> Void)?
     var onExpandedChange: ((Bool) -> Void)?
 
     private(set) var isExpanded = false
@@ -66,6 +72,8 @@ final class PresetWheelView: UIView {
     private var highlightedIndex = 0
     /// The row that was reported with `onSelect`
     private var selectedIndex = 0
+    /// `onSelect` was called, and the wheel has not stopped since
+    private var isSelecting = false
 
     private var dragStartY: CGFloat = 0.0
     private var dragStartPosition: CGFloat = 0.0
@@ -77,6 +85,7 @@ final class PresetWheelView: UIView {
     private var collapseDelay = Constants.collapseDelay
     private var displayLink: CADisplayLink?
     private var collapseWorkItem: DispatchWorkItem?
+    private var selectionWorkItem: DispatchWorkItem?
 
     private var lastRow: Int {
         return max(rowLabels.count - 1, 0)
@@ -124,6 +133,7 @@ final class PresetWheelView: UIView {
         self.props = props
 
         titleLabel.text = props.title.uppercased()
+        selectionWorkItem?.cancel()
         selectedIndex = props.selectedIndex
 
         if didChangeNames {
@@ -268,9 +278,11 @@ private extension PresetWheelView {
     }
 
     func didSettle() {
-        if highlightedIndex != selectedIndex {
-            selectedIndex = highlightedIndex
-            onSelect?(selectedIndex)
+        selectHighlightedRow()
+
+        if isSelecting {
+            isSelecting = false
+            onSelectionEnd?()
         }
 
         let workItem = DispatchWorkItem { [weak self] in
@@ -279,6 +291,27 @@ private extension PresetWheelView {
 
         collapseWorkItem = workItem
         DispatchQueue.main.asyncAfter(deadline: .now() + collapseDelay, execute: workItem)
+    }
+
+    func scheduleSelection() {
+        selectionWorkItem?.cancel()
+
+        let workItem = DispatchWorkItem { [weak self] in
+            self?.selectHighlightedRow()
+        }
+
+        selectionWorkItem = workItem
+        DispatchQueue.main.asyncAfter(deadline: .now() + Constants.selectionDelay, execute: workItem)
+    }
+
+    func selectHighlightedRow() {
+        selectionWorkItem?.cancel()
+
+        guard highlightedIndex != selectedIndex else { return }
+
+        selectedIndex = highlightedIndex
+        isSelecting = true
+        onSelect?(selectedIndex)
     }
 
     func setExpanded(_ isExpanded: Bool) {
@@ -346,6 +379,7 @@ private extension PresetWheelView {
             if isExpanded {
                 TapticEngineGenerator.generateFeedback(.light)
                 pulseMarker()
+                scheduleSelection()
             }
         }
 

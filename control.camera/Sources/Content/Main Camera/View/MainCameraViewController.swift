@@ -353,6 +353,9 @@ private extension MainCameraViewController {
         presetWheelView.onSelect = { [weak self] index in
             self?.output.didSelectPreset(at: index)
         }
+        presetWheelView.onSelectionEnd = { [weak self] in
+            self?.output.didEndPresetSelection()
+        }
         shootPageView.onSelect = { [weak self] type in
             self?.output.didTapShootSetting(type)
         }
