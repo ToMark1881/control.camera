@@ -14,4 +14,5 @@ protocol MainCameraViewInputProtocol: BaseViewControllerProtocol {
 
     func setCaptureAnimation(active: Bool)
     func setArrangeMode(active: Bool)
+    func setupPresetWheel(with props: PresetWheelViewProps)
 }

@@ -168,6 +168,14 @@ extension MainCameraPresenter: MainCameraViewOutputProtocol {
         reloadArrangedControls()
     }
 
+    func didSelectPreset(at index: Int) {
+        let names = (presetsStorage.builtInPresets + presetsStorage.presets).map({ $0.name })
+        // Row 0 is the virtual "Off" preset. The control module applies the
+        // selection the same way as its own picker does
+        let control = SelectPresetCameraControl(presetNames: names, selected: names[safe: index - 1])
+        selectPresetModuleInput?.setupSwitch(for: control)
+    }
+
     func onViewDidDisappear() {
         captureEventService.stop()
     }
@@ -728,6 +736,13 @@ private extension MainCameraPresenter {
         isRebuildingSelectPresetControl = true
         selectPresetModuleInput?.setupSwitch(for: controlValue)
         isRebuildingSelectPresetControl = false
+
+        let presetNames = controlValue.controlValue.array
+        let selectedIndex = controlValue.controlValue.selected.flatMap({ presetNames.firstIndex(of: $0) })
+        let props = PresetWheelViewProps(title: controlValue.title,
+                                         names: presetNames,
+                                         selectedIndex: selectedIndex ?? 0)
+        view.setupPresetWheel(with: props)
     }
 
     func setupManagePresetsControl() {

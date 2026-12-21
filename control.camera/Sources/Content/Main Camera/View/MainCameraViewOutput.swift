@@ -18,4 +18,5 @@ protocol MainCameraViewOutputProtocol: AnyObject {
     func didTapControl(at index: Int)
     func didMoveControl(from sourceIndex: Int, to destinationIndex: Int)
     func didDropControlToTrash(at index: Int)
+    func didSelectPreset(at index: Int)
 }

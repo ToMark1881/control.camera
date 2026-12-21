@@ -962,6 +962,12 @@
                             "Staging/compile-sources",
                           ],
                         }, {
+                          "path": "PresetWheelView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
                           "path": "PipelinePreviewView.swift",
                           "target-membership": [
                             "control.camera/compile-sources",

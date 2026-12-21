@@ -25,7 +25,14 @@ class MainCameraViewController: BaseViewController {
     let dockCollectionView = UICollectionView(frame: .zero,
                                               collectionViewLayout: AlignedCollectionViewFlowLayout())
     
+    private let presetWheelView = PresetWheelView()
+
     var cameraContainerAspectRatioConstraint: NSLayoutConstraint!
+
+    /// A wheel drag at the bottom edge must not start a system gesture
+    override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge {
+        return presetWheelView.isExpanded ? .bottom : []
+    }
 
     // MARK: - Arrange mode
 
@@ -130,6 +137,10 @@ extension MainCameraViewController: MainCameraViewInputProtocol {
         cameraContainerView.setCaptureAnimation(active: active)
     }
 
+    func setupPresetWheel(with props: PresetWheelViewProps) {
+        presetWheelView.setup(with: props)
+    }
+
     func setArrangeMode(active: Bool) {
         arrangeTapRecognizer.isEnabled = active
         arrangeDragRecognizer.isEnabled = active
@@ -193,6 +204,10 @@ private extension MainCameraViewController {
         dockCollectionView.ezl.bottomToSuperview(usingSafeArea: true)
         // The dock is one row of the same height as the five grid rows
         dockCollectionView.ezl.height(to: collectionView, multiplier: 0.2)
+
+        // Over the dock: it takes the touches of the preset cell
+        view.addSubview(presetWheelView)
+        presetWheelView.ezl.edges(to: dockCollectionView)
     }
 
     func setupUI() {
@@ -230,6 +245,13 @@ private extension MainCameraViewController {
         dockFlowLayout?.minimumLineSpacing = 0.0
         dockFlowLayout?.minimumInteritemSpacing = 0.0
 
+        presetWheelView.onSelect = { [weak self] index in
+            self?.output.didSelectPreset(at: index)
+        }
+        presetWheelView.onExpandedChange = { [weak self] isExpanded in
+            self?.setDock(hidden: isExpanded)
+        }
+
         arrangeTapRecognizer.isEnabled = false
         collectionView.addGestureRecognizer(arrangeTapRecognizer)
 
@@ -243,6 +265,21 @@ private extension MainCameraViewController {
         ShutterButtonCollectionViewCell.registerFor(collectionView: dockCollectionView)
     }
     
+}
+
+// MARK: - Preset wheel
+private extension MainCameraViewController {
+
+    /// The expanded preset wheel takes the place of the dock controls
+    func setDock(hidden: Bool) {
+        setNeedsUpdateOfScreenEdgesDeferringSystemGestures()
+
+        UIView.animate(withDuration: 0.25, delay: 0.0, options: [.beginFromCurrentState, .curveEaseOut]) {
+            self.dockCollectionView.alpha = hidden ? 0.0 : 1.0
+            self.dockCollectionView.transform = hidden ? CGAffineTransform(scaleX: 0.85, y: 0.85) : .identity
+        }
+    }
+
 }
 
 // MARK: - Arrange mode gestures
