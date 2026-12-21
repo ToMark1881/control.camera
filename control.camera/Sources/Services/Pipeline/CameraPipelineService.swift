@@ -66,6 +66,9 @@ protocol CameraPipelineService {
     /// Writes the codes of a pipeline image into a Metal texture as they are
     func render(_ image: CIImage, to texture: MTLTexture, commandBuffer: MTLCommandBuffer)
 
+    /// Renders a pipeline image for a photo file: 8-bit sRGB, opaque
+    func makeCGImage(from image: CIImage) -> CGImage?
+
     /// A solid color that Core Image writes as the sRGB codes of `color`
     func codesColor(_ color: CGColor) -> CGColor
 }
@@ -140,6 +143,46 @@ class CameraPipelineServiceImplementation: CameraPipelineService {
         }
     }
 
+    func makeCGImage(from image: CIImage) -> CGImage? {
+        let extent = image.extent.integral
+        let width = Int(extent.width)
+        let height = Int(extent.height)
+        let rowBytes = width * 4
+
+        // ponytail: the whole frame sits in memory (4 bytes per pixel,
+        // 192 MB at 48 MP); render in tiles if that ever hits the limit
+        guard width > 0, height > 0,
+              let colorSpace = CGColorSpace(name: CGColorSpace.sRGB),
+              let bitmap = NSMutableData(length: rowBytes * height) else {
+            return nil
+        }
+
+        context.render(image,
+                       toBitmap: bitmap.mutableBytes,
+                       rowBytes: rowBytes,
+                       bounds: extent,
+                       format: .RGBA8,
+                       colorSpace: nil)
+
+        guard let provider = CGDataProvider(data: bitmap) else {
+            return nil
+        }
+
+        // The pipeline output is opaque, and a file without an alpha
+        // channel is smaller and cheaper to decode
+        return CGImage(width: width,
+                       height: height,
+                       bitsPerComponent: 8,
+                       bitsPerPixel: 32,
+                       bytesPerRow: rowBytes,
+                       space: colorSpace,
+                       bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue),
+                       provider: provider,
+                       decode: nil,
+                       shouldInterpolate: false,
+                       intent: .defaultIntent)
+    }
+
     /// The codes are tagged with the working space, so they pass unchanged
     func codesColor(_ color: CGColor) -> CGColor {
         guard let sRGB = CGColorSpace(name: CGColorSpace.sRGB),
@@ -164,6 +207,14 @@ class CameraPipelineServiceImplementation: CameraPipelineService {
             shoulder += config.displayReferredShoulder
         case .sceneLinear(let linear):
             image = linear
+        }
+
+        // Scene light has no white point: without a look its highlights
+        // would clip at display white, so the neutral look rolls them off
+        var recipe = recipe
+
+        if case .sceneLinear = source, recipe.look == nil {
+            recipe.look = .neutral
         }
 
         // Stage 2: scene tone

@@ -47,6 +47,18 @@ struct Recipe: Codable, Equatable {
     /// Grain cell scale, 1...4. 1 is one pixel at the reference resolution
     var grainSize: Float = 1
 
+    /// The white balance locked on the camera at capture, nil for auto.
+    /// The camera applies it itself; it is kept so a RAW photo can be
+    /// developed again with the same dials
+    var whiteBalance: WhiteBalance?
+
+    struct WhiteBalance: Codable, Equatable {
+        /// Kelvin
+        var temperature: Float
+        /// Green (-150) ... magenta (+150), nil keeps the camera's own tint
+        var tint: Float?
+    }
+
 }
 
 /// The app's own generated looks

@@ -23,6 +23,18 @@ struct PipelineSettings {
     var frameRelativeWidth: CGFloat = 0
     var frameColor: CGColor = BorderColorCameraControl.BorderColor.white.cgColor
 
+    /// Nothing would change the pixels of a 3:4 photo
+    var isNeutral: Bool {
+        var effects = recipe
+        effects.whiteBalance = nil
+
+        return effects == .neutral
+            && channels.isNeutral
+            && !isBlackWhiteActive
+            && frameRelativeWidth == 0
+            && aspectRatio == FormCameraControl.PhotoAspectRatio.threeByFour.aspectRatio
+    }
+
 }
 
 extension PipelineSettings {
@@ -36,6 +48,12 @@ extension PipelineSettings {
         if let noiseControl = storage.noiseControl, noiseControl.isActive {
             recipe.grainAmount = Float(noiseControl.grainIntensity)
             recipe.grainSize = Float(noiseControl.grainSize)
+        }
+
+        if let preset = storage.whiteBalancePresetControl?.preset {
+            recipe.whiteBalance = Recipe.WhiteBalance(temperature: Float(preset.temperature), tint: preset.tint)
+        } else if case .locked(let kelvinTemp)? = storage.whiteBalanceControl?.whiteBalanceType {
+            recipe.whiteBalance = Recipe.WhiteBalance(temperature: Float(kelvinTemp), tint: nil)
         }
 
         channels = CurveColorCorrection(contrast: 0,

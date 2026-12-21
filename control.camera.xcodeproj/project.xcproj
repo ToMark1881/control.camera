@@ -712,6 +712,12 @@
                         "Staging/compile-sources",
                       ],
                     }, {
+                      "path": "PipelinePhotoApplier.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
                       "path": "CameraStepByStepPostApplier.swift",
                       "target-membership": [
                         "control.camera/compile-sources",

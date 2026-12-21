@@ -62,9 +62,12 @@ class MainCameraWireframe: BaseWireframe {
         liveApplier.view = view
         liveApplier.camera = camera
 
+        var photoApplier: CameraStepByStepPostApplier = stepByStepApplier
+
         if FeatureFlags.isNewPipelineEnabled {
             let pipelineService = CameraPipelineServiceImplementation()
             let previewService = PipelinePreviewService()
+            let pipelinePhotoApplier = PipelinePhotoApplier()
 
             pipelineService.croppingService = croppingService
             pipelineService.colorCorrectionApplyingService = colorCorrectionApplyingService
@@ -75,8 +78,12 @@ class MainCameraWireframe: BaseWireframe {
             previewService.settingsStorage = storage
             previewService.pipelineService = pipelineService
 
+            pipelinePhotoApplier.settingsStorage = storage
+            pipelinePhotoApplier.pipelineService = pipelineService
+
             liveApplier.previewEffectsService = previewService
             camera.previewFrameDelegate = previewService
+            photoApplier = pipelinePhotoApplier
         } else {
             let previewEffectsService = LivePreviewEffectsServiceImplementation()
 
@@ -99,7 +106,7 @@ class MainCameraWireframe: BaseWireframe {
         stepByStepApplier.colorCorrectionApplyingService = colorCorrectionApplyingService
         
         camera.settingsStorage = storage
-        camera.stepByStepApplier = stepByStepApplier        
+        camera.stepByStepApplier = photoApplier        
         
         presenter.view = view
         presenter.router = router

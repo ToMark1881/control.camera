@@ -73,13 +73,11 @@ final class CameraPipelineServiceTests: XCTestCase {
         let rowBytes = outputWidth * 4
 
         // Photo
-        var photo = [UInt8](repeating: 0, count: rowBytes * outputHeight)
-        service.context.render(image,
-                               toBitmap: &photo,
-                               rowBytes: rowBytes,
-                               bounds: image.extent,
-                               format: .RGBA8,
-                               colorSpace: nil)
+        let photoImage = try XCTUnwrap(service.makeCGImage(from: image))
+        let photo = [UInt8](try XCTUnwrap(photoImage.dataProvider?.data) as Data)
+
+        XCTAssertEqual(photoImage.bytesPerRow, rowBytes)
+        XCTAssertEqual(photoImage.colorSpace?.name, CGColorSpace.sRGB)
 
         // Preview
         let device = try XCTUnwrap(MTLCreateSystemDefaultDevice())
@@ -126,6 +124,77 @@ final class CameraPipelineServiceTests: XCTestCase {
 
         XCTAssertGreaterThan(photoSum, 0)
         XCTAssertLessThanOrEqual(maxDifference, 2)
+    }
+
+    // MARK: - Photo file
+
+    /// A lossless source goes through the whole photo path: strict decode,
+    /// the graph, the 8-bit render and the file with the source metadata
+    func testRenderEditKeepsMetadataAndBakesOrientation() throws {
+        // Stored 40 x 30 with EXIF orientation "right": shown as 30 x 40,
+        // the stored left half becomes the top
+        let top: [UInt8] = [200, 100, 50, 255]
+        let bottom: [UInt8] = [20, 60, 120, 255]
+        var stored = [UInt8]()
+
+        for _ in 0..<30 {
+            for x in 0..<40 {
+                stored.append(contentsOf: x < 20 ? top : bottom)
+            }
+        }
+
+        let sRGB = try XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
+        let storedImage = try XCTUnwrap(CGImage(width: 40,
+                                                height: 30,
+                                                bitsPerComponent: 8,
+                                                bitsPerPixel: 32,
+                                                bytesPerRow: 160,
+                                                space: sRGB,
+                                                bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue),
+                                                provider: XCTUnwrap(CGDataProvider(data: Data(stored) as CFData)),
+                                                decode: nil,
+                                                shouldInterpolate: false,
+                                                intent: .defaultIntent))
+
+        let sourceData = NSMutableData()
+        let sourceFile = try XCTUnwrap(CGImageDestinationCreateWithData(sourceData, "public.tiff" as CFString, 1, nil))
+        CGImageDestinationAddImage(sourceFile, storedImage, [
+            kCGImagePropertyOrientation: CGImagePropertyOrientation.right.rawValue,
+            kCGImagePropertyExifDictionary: [kCGImagePropertyExifLensModel: "Test Lens"]
+        ] as CFDictionary)
+        XCTAssertTrue(CGImageDestinationFinalize(sourceFile))
+
+        let applier = PipelinePhotoApplier()
+        applier.pipelineService = service
+
+        let edited = try applier.renderEdit(of: PipelinePhotoApplier.Capture(processedData: sourceData as Data, rawData: nil),
+                                            settings: PipelineSettings())
+
+        let editedFile = try XCTUnwrap(CGImageSourceCreateWithData(edited as CFData, nil))
+        let properties = try XCTUnwrap(CGImageSourceCopyPropertiesAtIndex(editedFile, 0, nil) as? [CFString: Any])
+        let exif = try XCTUnwrap(properties[kCGImagePropertyExifDictionary] as? [CFString: Any])
+
+        XCTAssertEqual(CGImageSourceGetType(editedFile) as String?, "public.tiff")
+        XCTAssertEqual(properties[kCGImagePropertyPixelWidth] as? Int, 30)
+        XCTAssertEqual(properties[kCGImagePropertyPixelHeight] as? Int, 40)
+        XCTAssertEqual(properties[kCGImagePropertyOrientation] as? UInt32, 1)
+        XCTAssertEqual(exif[kCGImagePropertyExifLensModel] as? String, "Test Lens")
+
+        let editedImage = try XCTUnwrap(CGImageSourceCreateImageAtIndex(editedFile, 0, nil))
+        var pixels = [UInt8](repeating: 0, count: 30 * 40 * 4)
+        let bitmap = try XCTUnwrap(CGContext(data: &pixels,
+                                             width: 30,
+                                             height: 40,
+                                             bitsPerComponent: 8,
+                                             bytesPerRow: 120,
+                                             space: sRGB,
+                                             bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+        bitmap.draw(editedImage, in: CGRect(x: 0, y: 0, width: 30, height: 40))
+
+        for channel in 0..<3 {
+            XCTAssertEqual(Int(pixels[channel]), Int(top[channel]), accuracy: 1, "top")
+            XCTAssertEqual(Int(pixels[39 * 120 + channel]), Int(bottom[channel]), accuracy: 1, "bottom")
+        }
     }
 
     func testFrameAndBlackWhiteWorkOnCodes() throws {
