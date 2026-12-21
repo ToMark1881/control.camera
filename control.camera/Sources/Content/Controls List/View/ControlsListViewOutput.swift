@@ -12,5 +12,5 @@ protocol ControlsListViewOutput: AnyObject {
     func onViewDidLoad()
     
     func didSelect(model: TableCellViewModel)
-    func onRemoveControlTap()
+    func onActionButtonTap()
 }

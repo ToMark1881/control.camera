@@ -62,11 +62,11 @@
                                                 </constraints>
                                                 <fontDescription key="fontDescription" name="TouchSansOne-SemiBold" family="Touch Sans One" pointSize="18"/>
                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                                <state key="normal" title="Remove control">
+                                                <state key="normal" title="Remove from Board">
                                                     <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 </state>
                                                 <connections>
-                                                    <action selector="didTapOnRemoveControlButton:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="mLL-V7-tdP"/>
+                                                    <action selector="didTapOnActionButton:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="mLL-V7-tdP"/>
                                                 </connections>
                                             </button>
                                         </subviews>
@@ -99,7 +99,7 @@
                     <nil key="simulatedTopBarMetrics"/>
                     <connections>
                         <outlet property="buttonContainer" destination="POe-VK-E49" id="RBr-Fq-3Od"/>
-                        <outlet property="removeControlButton" destination="aIZ-xd-d0y" id="Qiv-mu-yBW"/>
+                        <outlet property="actionButton" destination="aIZ-xd-d0y" id="Qiv-mu-yBW"/>
                         <outlet property="tableView" destination="gGf-d5-q4s" id="X0K-td-BaJ"/>
                     </connections>
                 </viewController>

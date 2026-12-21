@@ -19,7 +19,7 @@ final class ControlsListViewController: BaseViewController {
     
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var buttonContainer: UIView!
-    @IBOutlet weak var removeControlButton: ControlCameraButton!
+    @IBOutlet weak var actionButton: ControlCameraButton!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -28,8 +28,14 @@ final class ControlsListViewController: BaseViewController {
         output.onViewDidLoad()
     }
     
-    @IBAction func didTapOnRemoveControlButton(_ sender: Any) {
-        output.onRemoveControlTap()
+    override func viewIsAppearing(_ animated: Bool) {
+        super.viewIsAppearing(animated)
+
+        scrollToSelectedControl()
+    }
+
+    @IBAction func didTapOnActionButton(_ sender: Any) {
+        output.onActionButtonTap()
     }
     
 }
@@ -40,8 +46,9 @@ extension ControlsListViewController: ControlsListViewInput {
         dataSource.update(with: properties.sections)
         tableView.reloadData()
         
-        removeControlButton.setup(with: properties.removeButtonStyle)
-        buttonContainer.isHidden = !properties.shouldShowRemoveButton
+        actionButton.setup(with: properties.actionButtonStyle)
+        actionButton.setTitle(properties.actionButtonTitle, for: .normal)
+        buttonContainer.isHidden = properties.actionButtonTitle == nil
     }
     
 }
@@ -84,6 +91,20 @@ private extension ControlsListViewController {
         ControlTableViewCell.registerFor(tableView: tableView)
         tableView.register(ControlGroupHeaderView.self,
                            forHeaderFooterViewReuseIdentifier: ControlGroupHeaderView.reuseIdentifier())
+    }
+
+    /// The selected control can be below the visible part of the list
+    func scrollToSelectedControl() {
+        let models = dataSource.sections.flatMap({ $0.items })
+
+        guard let selectedModel = models.first(where: { ($0 as? ControlCellViewModel)?.isSelected == true }),
+              let indexPath = dataSource.indexPathForObject(selectedModel) else {
+            return
+        }
+
+        // The table has its final height only after the layout
+        view.layoutIfNeeded()
+        tableView.scrollToRow(at: indexPath, at: .middle, animated: false)
     }
     
 }

@@ -26,7 +26,7 @@ class ShutterButtonCollectionViewCell: UICollectionViewCell {
         imageView.tintColor = .white
         imageView.isHidden = true
         imageView.isAccessibilityElement = true
-        imageView.accessibilityLabel = "Remove control"
+        imageView.accessibilityLabel = "Remove from Board"
 
         contentView.addSubview(imageView)
         imageView.ezl.centerXToSuperview()

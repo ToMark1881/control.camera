@@ -158,7 +158,7 @@ private extension PaywallPresenter {
                                                              isSelected: $0.plan == selected?.plan) })
 
         let proControlTitles = ControlType.proControlTypes.map({ $0.title })
-        let subtitle = "\(ListFormatter.localizedString(byJoining: proControlTitles)) dials on your grid, "
+        let subtitle = "\(ListFormatter.localizedString(byJoining: proControlTitles)) dials on your board, "
             + "plus every PRO control we add."
 
         let properties = PaywallViewProperties(gate: gateProperties(),

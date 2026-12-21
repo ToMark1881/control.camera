@@ -9,6 +9,7 @@ import Foundation
 
 struct ControlsListViewProperties {
     let sections: [TableSectionModel]
-    let shouldShowRemoveButton: Bool
-    let removeButtonStyle: ControlCameraButtonStyle = .accentYellow
+    /// The button is hidden without a title
+    let actionButtonTitle: String?
+    let actionButtonStyle: ControlCameraButtonStyle = .accentYellow
 }

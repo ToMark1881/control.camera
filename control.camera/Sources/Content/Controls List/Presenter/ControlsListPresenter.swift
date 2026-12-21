@@ -21,6 +21,10 @@ final class ControlsListPresenter: BasePresenter {
     var selectedControl: ControlType!
     var selectedIndex: Int!
 
+    /// The selected control is only offered for the empty slot
+    /// at `selectedIndex` and is not on the board yet
+    private var isAddingControl = false
+
     /// The PRO control the user tried to add: it is applied
     /// right after a successful unlock
     private var pendingProControl: ControlType?
@@ -33,6 +37,8 @@ extension ControlsListPresenter: ControlsListModuleInput {
     func setup(with selectedControl: ControlType, at index: Int) {
         self.selectedControl = selectedControl
         self.selectedIndex = index
+        self.isAddingControl = selectedControl != .empty
+            && arrangeService.controlArrangement[safe: index] == .empty
     }
     
 }
@@ -44,8 +50,12 @@ extension ControlsListPresenter: ControlsListViewOutput {
         reloadUI()
     }
     
-    func onRemoveControlTap() {
-        update(control: .empty)
+    func onActionButtonTap() {
+        if isAddingControl {
+            add(control: selectedControl)
+        } else {
+            update(control: .empty)
+        }
     }
     
     func didSelect(model: TableCellViewModel) {
@@ -53,16 +63,7 @@ extension ControlsListPresenter: ControlsListViewOutput {
             return
         }
 
-        let updatedControl = model.type
-
-        // Adding a PRO control requires the subscription
-        guard !updatedControl.isProControl || proSubscriptionService.isProUnlocked else {
-            pendingProControl = updatedControl
-            router.presentPaywall(gate: .control(updatedControl), moduleOutput: self)
-            return
-        }
-
-        update(control: updatedControl)
+        add(control: model.type)
     }
     
 }
@@ -101,10 +102,28 @@ private extension ControlsListPresenter {
                                              shouldIgnoreEmptyControl: true,
                                              isProUnlocked: proSubscriptionService.isProUnlocked)
         
-        let shouldShowRemoveButton = selectedControl != .empty
         let properties: ControlsListViewProperties = .init(sections: sections,
-                                                           shouldShowRemoveButton: shouldShowRemoveButton)
+                                                           actionButtonTitle: actionButtonTitle)
         view.update(with: properties)
+    }
+
+    var actionButtonTitle: String? {
+        guard selectedControl != .empty else {
+            return nil
+        }
+
+        return isAddingControl ? "Add to Board" : "Remove from Board"
+    }
+
+    func add(control: ControlType) {
+        // Adding a PRO control requires the subscription
+        guard !control.isProControl || proSubscriptionService.isProUnlocked else {
+            pendingProControl = control
+            router.presentPaywall(gate: .control(control), moduleOutput: self)
+            return
+        }
+
+        update(control: control)
     }
     
     func update(control: ControlType) {
