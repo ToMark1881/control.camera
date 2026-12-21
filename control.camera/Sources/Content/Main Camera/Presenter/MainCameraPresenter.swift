@@ -40,6 +40,14 @@ class MainCameraPresenter: BasePresenter {
     weak var arrangeModuleInput: ActionSwitchControlModuleInput?
     
     var emptyModuleInputMulticast: MulticastDelegate<SwitchControlModuleInput?> = MulticastDelegate<SwitchControlModuleInput?>()
+
+    /// The control modules are owned by their cells, as with the weak
+    /// properties above
+    private struct WeakRecipeModuleInput {
+        weak var value: RangeWithDefaultSwitchControlModuleInput?
+    }
+
+    private var recipeModuleInputs = [ControlType: WeakRecipeModuleInput]()
     
     weak var uiModuleInput: SimpleSwitchControlModuleInput?
     weak var libraryModuleInput: ActionSwitchControlModuleInput?
@@ -96,14 +104,18 @@ class MainCameraPresenter: BasePresenter {
             savePresetModuleInput,
             selectPresetModuleInput,
             managePresetsModuleInput
-        ]
+        ] + recipeModuleInputs.values.map({ $0.value as SwitchControlModuleInput? })
     }
     
 }
 
 // MARK: - MainCameraParentDisplayable
 extension MainCameraPresenter: MainCameraParentDisplayable {
-    
+
+    func setRecipeModuleInput(_ moduleInput: RangeWithDefaultSwitchControlModuleInput?, for type: ControlType) {
+        recipeModuleInputs[type] = WeakRecipeModuleInput(value: moduleInput)
+    }
+
 }
 
 // MARK: - Module Input
@@ -174,26 +186,26 @@ extension MainCameraPresenter: CameraConfigurationOutput {
         zoomModuleInput?.setEnabled(isZoomControlEnabled)
         
         // form
-        let isFormControlEnabled = !isInRAWFormat
+        let isFormControlEnabled = !isRAWSavedUntouched
         
-        if isInRAWFormat {
+        if isRAWSavedUntouched {
             let controlValue = FormCameraControl()
             formModuleInput?.updateSwitch(for: controlValue)
         }
         formModuleInput?.setEnabled(isFormControlEnabled)
         
         // border
-        let isBorderControlEnabled = !isInRAWFormat
+        let isBorderControlEnabled = !isRAWSavedUntouched
         
-        if isInRAWFormat {
+        if isRAWSavedUntouched {
             let controlValue = FrameCameraControl(selected: 0)
             frameModuleInput?.updateSwitch(for: controlValue)
         }
         frameModuleInput?.setEnabled(isBorderControlEnabled)
         
         // noise
-        let isNoiseControlEnabled = !isInRAWFormat
-        if isInRAWFormat {
+        let isNoiseControlEnabled = !isRAWSavedUntouched
+        if isRAWSavedUntouched {
             let controlValue = NoiseCameraControl(selected: 0)
             noiseModuleInput?.updateSwitch(for: controlValue)
         }
@@ -281,6 +293,13 @@ private extension MainCameraPresenter {
     var isInRAWFormat: Bool {
         settingsStorage.formatControl.photoFormat.isRAW
     }
+
+    /// The old saving path keeps RAW untouched, so the form, the border
+    /// and the noise are locked there. The new pipeline develops RAW
+    /// with every effect
+    var isRAWSavedUntouched: Bool {
+        return isInRAWFormat && !FeatureFlags.isNewPipelineEnabled
+    }
     
     // MARK: - Main controls function
     func setupControls() {
@@ -304,6 +323,7 @@ private extension MainCameraPresenter {
         setupBorderColorControl()
         setupNoiseControl()
         setupColorCorrectionControls()
+        setupRecipeControls()
         setupBlackWhiteControl()
         setupSavePresetControl()
         setupSelectPresetControl()
@@ -608,6 +628,18 @@ private extension MainCameraPresenter {
         }
     }
 
+    // MARK: - Recipe controls
+    func setupRecipeControls() {
+        for type in ControlType.recipeControlTypes {
+            guard let controlValue = RecipeCameraControl(type: type) else {
+                continue
+            }
+
+            recipeModuleInputs[type]?.value?.setupSwitch(for: controlValue)
+            settingsStorage.store(controlValue)
+        }
+    }
+
     // MARK: - Black and white control
     func setupBlackWhiteControl() {
         let controlValue = BlackWhiteCameraControl()
@@ -717,7 +749,7 @@ private extension MainCameraPresenter {
     func apply(values: [String: PresetValue]) {
         for type in presetMapper.presetableControlTypes {
             // RAW locks the aspect ratio to 3:4, so the form value stays intact
-            if type == .form && isInRAWFormat {
+            if type == .form && isRAWSavedUntouched {
                 continue
             }
 
@@ -765,7 +797,7 @@ private extension MainCameraPresenter {
         case .blackWhite:
             blackWhiteModuleInput?.updateSwitch(for: control)
         default:
-            break
+            recipeModuleInputs[type]?.value?.updateSwitch(for: control)
         }
     }
 
@@ -850,6 +882,11 @@ extension MainCameraPresenter: ControlsListModuleOutput {
         greenModuleInput?.setupSwitch(for: settingsStorage.greenControl)
         blueModuleInput?.setupSwitch(for: settingsStorage.blueControl)
         blackWhiteModuleInput?.setupSwitch(for: settingsStorage.blackWhiteControl)
+
+        for (type, control) in settingsStorage.recipeControls {
+            recipeModuleInputs[type]?.value?.setupSwitch(for: control)
+        }
+
         setupSavePresetControl()
         setupSelectPresetControl()
         setupManagePresetsControl()

@@ -43,7 +43,8 @@ class CameraLiveApplierImplementation: CameraLiveApplier {
              is ColorCorrectionCameraControl,
              is BlackWhiteCameraControl,
              is FrameCameraControl,
-             is BorderColorCameraControl:
+             is BorderColorCameraControl,
+             is RecipeCameraControl:
             previewEffectsService.refresh()
         default:
             break

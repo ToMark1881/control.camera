@@ -37,4 +37,15 @@ protocol MainCameraParentDisplayable: AnyObject {
     var emptyModuleInputMulticast: MulticastDelegate<SwitchControlModuleInput?> { get set }
     
     var shutterButtonAction: (() -> Void) { get set }
+
+    /// Recipe dials share one keyed slot instead of a property per control
+    func setRecipeModuleInput(_ moduleInput: RangeWithDefaultSwitchControlModuleInput?, for type: ControlType)
+}
+
+extension MainCameraParentDisplayable {
+
+    func setRecipeModuleInput(_ moduleInput: RangeWithDefaultSwitchControlModuleInput?, for type: ControlType) {
+        // Only the main camera shows recipe dials
+    }
+
 }

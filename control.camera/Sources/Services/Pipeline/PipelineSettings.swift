@@ -50,6 +50,10 @@ extension PipelineSettings {
             recipe.grainSize = Float(noiseControl.grainSize)
         }
 
+        for (type, control) in storage.recipeControls {
+            recipe.setLevel(Float(control.selectedLevel), for: type)
+        }
+
         if let preset = storage.whiteBalancePresetControl?.preset {
             recipe.whiteBalance = Recipe.WhiteBalance(temperature: Float(preset.temperature), tint: preset.tint)
         } else if case .locked(let kelvinTemp)? = storage.whiteBalanceControl?.whiteBalanceType {

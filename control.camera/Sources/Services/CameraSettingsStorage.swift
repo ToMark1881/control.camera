@@ -27,6 +27,8 @@ protocol CameraSettingsStorage {
     var greenControl: ColorCorrectionCameraControl! { get }
     var blueControl: ColorCorrectionCameraControl! { get }
     var blackWhiteControl: BlackWhiteCameraControl! { get }
+    /// Dials of the new pipeline recipe, keyed by their control type
+    var recipeControls: [ControlType: RecipeCameraControl] { get }
 
     var maxControlCount: Int { get }
     
@@ -56,6 +58,7 @@ final class CameraSettingsStorageImplementation: CameraSettingsStorage {
     var greenControl: ColorCorrectionCameraControl!
     var blueControl: ColorCorrectionCameraControl!
     var blackWhiteControl: BlackWhiteCameraControl!
+    var recipeControls = [ControlType: RecipeCameraControl]()
 
     var maxControlCount: Int {
         // The sixth row is occupied by the fixed dock
@@ -94,6 +97,8 @@ final class CameraSettingsStorageImplementation: CameraSettingsStorage {
             noiseControl = control as? NoiseCameraControl
         case is BlackWhiteCameraControl:
             blackWhiteControl = control as? BlackWhiteCameraControl
+        case let recipeControl as RecipeCameraControl:
+            recipeControls[recipeControl.controlType] = recipeControl
         case let colorCorrectionControl as ColorCorrectionCameraControl:
             switch colorCorrectionControl.channel {
             case .contrast:

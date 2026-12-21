@@ -24,7 +24,9 @@ protocol PresetMapper {
 class PresetMapperImplementation: PresetMapper {
 
     var presetableControlTypes: [ControlType] {
-        return [.form, .frame, .borderColor, .noise, .contrast, .red, .green, .blue, .blackWhite]
+        let types: [ControlType] = [.form, .frame, .borderColor, .noise, .contrast, .red, .green, .blue, .blackWhite]
+
+        return FeatureFlags.isNewPipelineEnabled ? types + ControlType.recipeControlTypes : types
     }
 
     func snapshot(from storage: CameraSettingsStorage) -> [String: PresetValue] {
@@ -44,6 +46,10 @@ class PresetMapperImplementation: PresetMapper {
 
     func makeControl(for type: ControlType, from value: PresetValue?) -> CameraControl? {
         let value = value ?? defaultValue(for: type)
+
+        if type.isRecipeControl, case .number(let level) = value {
+            return RecipeCameraControl(type: type, selected: level)
+        }
 
         switch (type, value) {
         case (.form, .string(let aspectRatio)):
@@ -117,7 +123,7 @@ private extension PresetMapperImplementation {
         case .blackWhite:
             return .bool(false)
         default:
-            return .number(0)
+            return .number(RecipeCameraControl.scale(for: type)?.neutral ?? 0)
         }
     }
 
@@ -142,7 +148,7 @@ private extension PresetMapperImplementation {
         case .blackWhite:
             return (storage.blackWhiteControl).map { .bool($0.isActive) }
         default:
-            return nil
+            return storage.recipeControls[type].map { .number($0.selectedLevel) }
         }
     }
 

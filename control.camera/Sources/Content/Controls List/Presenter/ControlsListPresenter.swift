@@ -93,6 +93,7 @@ private extension ControlsListPresenter {
         // and can not be placed into the grid
         let controls = ControlType.allCases
             .filter({ !$0.isDockControl })
+            .filter({ !$0.isRecipeControl || FeatureFlags.isNewPipelineEnabled })
             .sorted(by: { $0.title < $1.title })
         
         let sections = builder.buildSections(for: controls,

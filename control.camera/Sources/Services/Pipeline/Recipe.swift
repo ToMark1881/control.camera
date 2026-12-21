@@ -61,6 +61,47 @@ struct Recipe: Codable, Equatable {
 
 }
 
+extension Recipe {
+
+    /// Applies the level of a recipe dial (RecipeCameraControl).
+    /// The level scales are assumptions, like the ranges above
+    mutating func setLevel(_ level: Float, for type: ControlType) {
+        switch type {
+        case .exposureValue:
+            exposure = level / 5
+        case .gamma:
+            // Positive levels brighten the midtones
+            gamma = exp2f(-level / 10)
+        case .shoulder:
+            shoulder = level / 10
+        case .lift:
+            lift = exp2f(level / 10)
+        case .highlights:
+            highlights = level / 10
+        case .shadows:
+            shadows = level / 10
+        case .chrome:
+            chrome = level / 10
+        case .look:
+            // The only look so far. Level 0 switches it off and leaves
+            // the strength at its neutral value, so the recipe stays neutral
+            look = level > 0 ? .neutral : nil
+            lookStrength = level > 0 ? level / 10 : 1
+        case .bloomLevel:
+            bloomThreshold = level / 10
+        case .bloom:
+            bloomAmount = level / 10
+        case .halation:
+            halationAmount = level / 10
+        case .grainSize:
+            grainSize = level
+        default:
+            break
+        }
+    }
+
+}
+
 /// The app's own generated looks
 enum PipelineLook: String, Codable, CaseIterable {
     case neutral

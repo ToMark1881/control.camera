@@ -69,6 +69,9 @@ class MainCameraModulesBuilderImplementation: MainCameraModulesBuilder {
                 viewModel = buildColorCorrectionViewModel(for: index, moduleInput: &parent.blueModuleInput)
             case .blackWhite:
                 viewModel = buildBlackWhiteViewModel(for: index)
+            case .exposureValue, .gamma, .shoulder, .lift, .highlights, .shadows, .chrome,
+                 .look, .bloomLevel, .bloom, .halation, .grainSize:
+                viewModel = buildRecipeViewModel(for: index, type: controlType)
             case .savePreset:
                 viewModel = buildSavePresetViewModel(for: index)
             case .selectPreset:
@@ -249,6 +252,20 @@ private extension MainCameraModulesBuilderImplementation {
                                            moduleInput: &moduleInput,
                                            moduleOutput: parent)
         moduleInput?.setControl(index: index)
+
+        return ControlContainerCellViewModel(embeddedView: embeddingView)
+    }
+
+    func buildRecipeViewModel(for index: Int, type: ControlType) -> CollectionCellViewModel {
+        let embeddingView = UIView(frame: CGRect(x: 0, y: 0, width: 120, height: 120))
+        var moduleInput: RangeWithDefaultSwitchControlModuleInput?
+
+        // The same range picker module as the color correction controls
+        router.setupColorCorrectionControl(for: embeddingView,
+                                           moduleInput: &moduleInput,
+                                           moduleOutput: parent)
+        moduleInput?.setControl(index: index)
+        parent.setRecipeModuleInput(moduleInput, for: type)
 
         return ControlContainerCellViewModel(embeddedView: embeddingView)
     }

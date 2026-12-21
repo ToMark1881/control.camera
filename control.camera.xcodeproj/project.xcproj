@@ -2185,6 +2185,12 @@
                     "Staging/compile-sources",
                   ],
                 }, {
+                  "path": "RecipeCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
                   "path": "SavePresetCameraControl.swift",
                   "target-membership": [
                     "control.camera/compile-sources",

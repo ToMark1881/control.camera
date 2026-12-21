@@ -126,6 +126,33 @@ final class CameraPipelineServiceTests: XCTestCase {
         XCTAssertLessThanOrEqual(maxDifference, 2)
     }
 
+    // MARK: - Recipe dials
+
+    func testNeutralDialLevelsGiveNeutralRecipe() throws {
+        var recipe = Recipe.neutral
+
+        for type in ControlType.recipeControlTypes {
+            let control = try XCTUnwrap(RecipeCameraControl(type: type), type.rawValue)
+            recipe.setLevel(Float(control.selectedLevel), for: type)
+        }
+
+        XCTAssertEqual(recipe, .neutral)
+    }
+
+    func testDialLevelsReachTheRecipe() throws {
+        var recipe = Recipe.neutral
+        recipe.setLevel(5, for: .exposureValue)
+        recipe.setLevel(10, for: .lift)
+        recipe.setLevel(7, for: .look)
+        recipe.setLevel(3, for: .grainSize)
+
+        XCTAssertEqual(recipe.exposure, 1)
+        XCTAssertEqual(recipe.lift, 2)
+        XCTAssertEqual(recipe.look, .neutral)
+        XCTAssertEqual(recipe.lookStrength, 0.7)
+        XCTAssertEqual(recipe.grainSize, 3)
+    }
+
     // MARK: - Photo file
 
     /// A lossless source goes through the whole photo path: strict decode,

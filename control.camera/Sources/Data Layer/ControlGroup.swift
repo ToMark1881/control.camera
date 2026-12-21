@@ -38,7 +38,9 @@ extension ControlType {
             return .camera
         case .form, .format, .frame, .borderColor:
             return .composition
-        case .contrast, .red, .green, .blue, .blackWhite, .noise:
+        case .contrast, .red, .green, .blue, .blackWhite, .noise,
+             .exposureValue, .gamma, .shoulder, .lift, .highlights, .shadows, .chrome,
+             .look, .bloomLevel, .bloom, .halation, .grainSize:
             return .effects
         case .savePreset, .selectPreset, .managePresets:
             return .presets
