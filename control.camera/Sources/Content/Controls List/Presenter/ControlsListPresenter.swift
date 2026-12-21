@@ -58,7 +58,7 @@ extension ControlsListPresenter: ControlsListViewOutput {
         // Adding a PRO control requires the subscription
         guard !updatedControl.isProControl || proSubscriptionService.isProUnlocked else {
             pendingProControl = updatedControl
-            router.presentPaywall(moduleOutput: self)
+            router.presentPaywall(gate: .control(updatedControl), moduleOutput: self)
             return
         }
 

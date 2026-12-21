@@ -1,0 +1,230 @@
+//
+//  PaywallGateViewController.swift
+//  control.camera
+//
+
+import EZLayout
+import UIKit
+
+/// The compact paywall: a sheet over the camera that names
+/// the PRO feature the user has just tried to use
+final class PaywallGateViewController: BaseViewController {
+
+    // MARK: - Injected
+
+    var output: PaywallViewOutput!
+
+    // MARK: - UI Elements
+
+    private let contentScrollView = UIScrollView()
+    private let contentView = UIView()
+    private let tileView = PaywallProTileView()
+    private let headerStackView = UIStackView()
+    private let titleLabel = UILabel()
+    private let descriptionLabel = UILabel()
+    private let unlocksLabel = UILabel()
+    private let purchaseButton = ControlCameraButton()
+    private let allPlansButton = UIButton(type: .system)
+    private let closeButton = UIButton(type: .system)
+    private let footerStackView = UIStackView()
+    private let statusLabel = UILabel()
+    private let legalLabel = UILabel()
+    private let restoreButton = UIButton(type: .system)
+
+    /// The height the sheet needs to show the whole content
+    var preferredSheetHeight: CGFloat {
+        let width = view.bounds.width > 0 ? view.bounds.width : UIScreen.main.bounds.width
+        let targetSize = CGSize(width: width, height: UIView.layoutFittingCompressedSize.height)
+
+        return contentView.systemLayoutSizeFitting(targetSize,
+                                                   withHorizontalFittingPriority: .required,
+                                                   verticalFittingPriority: .fittingSizeLevel).height
+    }
+
+    // MARK: - Lifecycle
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        setupUI()
+        setupSubviews()
+        setupLayout()
+
+        output.onViewDidLoad()
+    }
+
+}
+
+// MARK: - PaywallViewInput
+extension PaywallGateViewController: PaywallViewInput {
+
+    func update(with properties: PaywallViewProperties) {
+        tileView.title = properties.gate?.tileTitle
+        titleLabel.text = properties.gate?.title
+        descriptionLabel.text = properties.gate?.description
+        unlocksLabel.text = properties.gate?.unlocksText
+        allPlansButton.setTitle(properties.gate?.allPlansTitle, for: .normal)
+
+        purchaseButton.setTitle(properties.purchaseTitle, for: .normal)
+
+        // The status of the current operation takes the place of the legal line
+        statusLabel.text = properties.statusMessage
+        statusLabel.isHidden = properties.statusMessage == nil
+        legalLabel.text = properties.legalText
+        legalLabel.isHidden = properties.legalText == nil || properties.statusMessage != nil
+
+        purchaseButton.isEnabled = properties.isInteractionEnabled
+        purchaseButton.alpha = properties.isInteractionEnabled ? 1.0 : Constants.disabledAlpha
+        allPlansButton.isEnabled = properties.isInteractionEnabled
+        restoreButton.isEnabled = properties.isInteractionEnabled
+
+        // The texts change the height of the content
+        if #available(iOS 16.0, *) {
+            sheetPresentationController?.invalidateDetents()
+        }
+    }
+
+}
+
+// MARK: - Private
+private extension PaywallGateViewController {
+
+    enum Constants {
+        static let backgroundColor = UIColor(white: 0.05, alpha: 1.0)
+        static let horizontalInset: CGFloat = 18.5
+        static let topOffset: CGFloat = 32.0
+        static let bottomOffset: CGFloat = -8.0
+        static let tapTargetSize: CGFloat = 44.0
+        static let tileSize = CGSize(width: 80.0, height: 80.0)
+        static let headerLeadingOffset: CGFloat = 16.0
+        static let headerSpacing: CGFloat = 6.0
+        static let unlocksTopOffset: CGFloat = 20.0
+        static let purchaseTopOffset: CGFloat = 20.0
+        static let purchaseHeight: CGFloat = 56.0
+        static let buttonsTopOffset: CGFloat = 4.0
+        static let footerTopOffset: CGFloat = 4.0
+        static let secondaryTextAlpha: CGFloat = 0.7
+        static let tertiaryTextAlpha: CGFloat = 0.6
+        static let disabledAlpha: CGFloat = 0.5
+    }
+
+    func setupUI() {
+        view.backgroundColor = Constants.backgroundColor
+
+        let secondaryColor = UIColor.white.withAlphaComponent(Constants.secondaryTextAlpha)
+        let tertiaryColor = UIColor.white.withAlphaComponent(Constants.tertiaryTextAlpha)
+
+        headerStackView.axis = .vertical
+        headerStackView.spacing = Constants.headerSpacing
+
+        titleLabel.textColor = .white
+        titleLabel.font = .touchSans(weight: .bold, size: 18.0)
+        titleLabel.numberOfLines = 0
+        titleLabel.accessibilityTraits = .header
+
+        [descriptionLabel, unlocksLabel].forEach {
+            $0.textColor = secondaryColor
+            $0.font = .touchSans(weight: .regular, size: 13.0)
+            $0.numberOfLines = 0
+        }
+
+        purchaseButton.setup(with: .accentYellow)
+        purchaseButton.titleLabel?.font = .touchSans(weight: .bold, size: 15.0)
+        purchaseButton.titleLabel?.adjustsFontSizeToFitWidth = true
+        purchaseButton.addAction(UIAction { [weak self] _ in
+            self?.output.onPurchaseTap()
+        }, for: .touchUpInside)
+
+        allPlansButton.setTitleColor(.white, for: .normal)
+        allPlansButton.titleLabel?.font = .touchSans(weight: .bold, size: 12.0)
+        allPlansButton.addAction(UIAction { [weak self] _ in
+            self?.output.onAllPlansTap()
+        }, for: .touchUpInside)
+
+        closeButton.setTitle("Not now", for: .normal)
+        closeButton.setTitleColor(tertiaryColor, for: .normal)
+        closeButton.titleLabel?.font = .touchSans(weight: .bold, size: 12.0)
+        closeButton.addAction(UIAction { [weak self] _ in
+            self?.output.onCloseTap()
+        }, for: .touchUpInside)
+
+        footerStackView.axis = .vertical
+
+        [statusLabel, legalLabel].forEach {
+            $0.textColor = tertiaryColor
+            $0.font = .touchSans(weight: .regular, size: 11.0)
+            $0.textAlignment = .center
+            $0.numberOfLines = 0
+        }
+
+        restoreButton.setTitle("Restore Purchases", for: .normal)
+        restoreButton.setTitleColor(tertiaryColor, for: .normal)
+        restoreButton.titleLabel?.font = .touchSans(weight: .bold, size: 12.0)
+        restoreButton.addAction(UIAction { [weak self] _ in
+            self?.output.onRestoreTap()
+        }, for: .touchUpInside)
+    }
+
+    func setupSubviews() {
+        view.addSubview(contentScrollView)
+
+        contentScrollView.addSubview(contentView)
+
+        contentView.addSubview(tileView)
+        contentView.addSubview(headerStackView)
+        contentView.addSubview(unlocksLabel)
+        contentView.addSubview(purchaseButton)
+        contentView.addSubview(allPlansButton)
+        contentView.addSubview(closeButton)
+        contentView.addSubview(footerStackView)
+        contentView.addSubview(restoreButton)
+
+        headerStackView.addArrangedSubview(titleLabel)
+        headerStackView.addArrangedSubview(descriptionLabel)
+
+        footerStackView.addArrangedSubview(statusLabel)
+        footerStackView.addArrangedSubview(legalLabel)
+    }
+
+    func setupLayout() {
+        let horizontalInsets = UIEdgeInsets.horizontal(Constants.horizontalInset)
+
+        contentScrollView.ezl.edgesToSuperview(usingSafeArea: true)
+
+        contentView.ezl.edgesToSuperview()
+        contentView.ezl.width(to: contentScrollView)
+
+        tileView.ezl.topToSuperview(offset: Constants.topOffset)
+        tileView.ezl.leadingToSuperview(offset: Constants.horizontalInset)
+        tileView.ezl.size(Constants.tileSize)
+
+        headerStackView.ezl.centerY(to: tileView)
+        headerStackView.ezl.leadingToTrailing(of: tileView, offset: Constants.headerLeadingOffset)
+        headerStackView.ezl.trailingToSuperview(offset: Constants.horizontalInset)
+
+        unlocksLabel.ezl.topToBottom(of: tileView, offset: Constants.unlocksTopOffset)
+        unlocksLabel.ezl.topToBottom(of: headerStackView, offset: Constants.unlocksTopOffset, relation: .greaterThanOrEqual)
+        unlocksLabel.ezl.horizontalToSuperview(insets: horizontalInsets)
+
+        purchaseButton.ezl.topToBottom(of: unlocksLabel, offset: Constants.purchaseTopOffset)
+        purchaseButton.ezl.horizontalToSuperview(insets: horizontalInsets)
+        purchaseButton.ezl.height(Constants.purchaseHeight)
+
+        allPlansButton.ezl.topToBottom(of: purchaseButton, offset: Constants.buttonsTopOffset)
+        allPlansButton.ezl.leadingToSuperview(offset: Constants.horizontalInset)
+        allPlansButton.ezl.height(Constants.tapTargetSize)
+
+        closeButton.ezl.topToBottom(of: purchaseButton, offset: Constants.buttonsTopOffset)
+        closeButton.ezl.trailingToSuperview(offset: Constants.horizontalInset)
+        closeButton.ezl.height(Constants.tapTargetSize)
+
+        footerStackView.ezl.topToBottom(of: allPlansButton, offset: Constants.footerTopOffset)
+        footerStackView.ezl.horizontalToSuperview(insets: horizontalInsets)
+
+        restoreButton.ezl.topToBottom(of: footerStackView)
+        restoreButton.ezl.centerXToSuperview()
+        restoreButton.ezl.height(Constants.tapTargetSize)
+        restoreButton.ezl.bottomToSuperview(offset: Constants.bottomOffset)
+    }
+
+}

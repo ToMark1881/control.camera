@@ -65,6 +65,7 @@ class MainCameraPresenter: BasePresenter {
     var presetsStorage: PresetsStorage!
     var presetMapper: PresetMapper!
     var proSubscriptionService: ProSubscriptionService!
+    var onboardingService: OnboardingService!
 
     /// setupSwitch fires didChangeSwitch synchronously, so programmatic
     /// rebuilds of the select preset control must not re-apply presets
@@ -229,6 +230,26 @@ extension MainCameraPresenter: CameraConfigurationOutput {
     func didCapture() {
         view.setCaptureAnimation(active: false)
         shutterButtonInput?.setShutterButton(enabled: true)
+
+        presentFirstPhotoPaywallIfNeeded()
+    }
+
+    /// The full paywall is offered once, right after the first photo:
+    /// by then the user has seen what the camera does
+    private func presentFirstPhotoPaywallIfNeeded() {
+        guard !onboardingService.isFirstPhotoPaywallShown,
+              !proSubscriptionService.isProUnlocked else {
+            return
+        }
+
+        onboardingService.isFirstPhotoPaywallShown = true
+
+        // Lets the capture animation finish first
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+            guard let self = self else { return }
+
+            self.router.presentFullPaywall(moduleOutput: self)
+        }
     }
     
 }
@@ -243,7 +264,7 @@ extension MainCameraPresenter: SwitchControlModuleOutput {
            !proSubscriptionService.isProUnlocked,
            hasActiveProValue(control) {
             revertProControl(control)
-            router.presentPaywall(moduleOutput: self)
+            router.presentPaywall(gate: .control(control.controlType), moduleOutput: self)
             return
         }
 
@@ -740,7 +761,7 @@ private extension MainCameraPresenter {
         // The preset is applied without its PRO values, and the paywall
         // explains why. After the unlock it is re-applied in full
         if containsLockedProValues(preset.values) {
-            router.presentPaywall(moduleOutput: self)
+            router.presentPaywall(gate: .preset, moduleOutput: self)
         }
     }
 

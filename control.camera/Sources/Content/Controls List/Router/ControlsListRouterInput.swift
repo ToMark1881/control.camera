@@ -10,7 +10,7 @@ import Foundation
 import UIKit
 
 protocol ControlsListRouterInput: AnyObject {
-    func presentPaywall(moduleOutput: PaywallModuleOutput)
+    func presentPaywall(gate: PaywallGate, moduleOutput: PaywallModuleOutput)
 }
 
 

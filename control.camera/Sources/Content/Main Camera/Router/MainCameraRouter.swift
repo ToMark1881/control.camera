@@ -155,7 +155,13 @@ extension MainCameraRouter: MainCameraRouterInputProtocol {
         managePresetsWireframe.presentIn(view, moduleOutput: moduleOutput)
     }
 
-    func presentPaywall(moduleOutput: PaywallModuleOutput) {
+    func presentPaywall(gate: PaywallGate, moduleOutput: PaywallModuleOutput) {
+        guard !paywallWireframe.isShowed else { return }
+
+        paywallWireframe.presentGateIn(view, gate: gate, moduleOutput: moduleOutput)
+    }
+
+    func presentFullPaywall(moduleOutput: PaywallModuleOutput) {
         guard !paywallWireframe.isShowed else { return }
 
         paywallWireframe.presentIn(view, moduleOutput: moduleOutput)

@@ -5,6 +5,7 @@
 //
 
 import Foundation
+import StoreKit
 
 final class PaywallPresenter: BasePresenter {
 
@@ -14,8 +15,17 @@ final class PaywallPresenter: BasePresenter {
 
     weak var moduleOutput: PaywallModuleOutput?
 
+    /// Set when the module is shown as the compact sheet
+    var gate: PaywallGate?
+
     private var products = [ProProduct]()
+    private var selectedPlan = ProProduct.Plan.yearly
     private var isPurchasing = false
+    private var isFinished = false
+
+    private var selectedProduct: ProProduct? {
+        return products.first(where: { $0.plan == selectedPlan }) ?? products.first
+    }
 
 }
 
@@ -25,10 +35,27 @@ extension PaywallPresenter: PaywallViewOutput {
     func onViewDidLoad() {
         reloadUI(statusMessage: "Loading plans...", isInteractionEnabled: false)
         loadProducts()
+
+        // Covers what happens outside of this screen's own purchase call:
+        // a redeemed offer code, Ask to Buy approval
+        proSubscriptionService.onEntitlementChange = { [weak self] in
+            guard let self = self, self.proSubscriptionService.isProUnlocked else { return }
+
+            self.finishWithUnlock()
+        }
     }
 
     func didSelectPlan(at index: Int) {
         guard !isPurchasing, let product = products[safe: index] else {
+            return
+        }
+
+        selectedPlan = product.plan
+        reloadUI(statusMessage: nil, isInteractionEnabled: true)
+    }
+
+    func onPurchaseTap() {
+        guard !isPurchasing, let product = selectedProduct else {
             return
         }
 
@@ -53,6 +80,22 @@ extension PaywallPresenter: PaywallViewOutput {
                               isInteractionEnabled: true)
             }
         }
+    }
+
+    func onRedeemCodeTap() {
+        guard !isPurchasing else { return }
+
+        router.presentOfferCodeRedemption()
+    }
+
+    func onAllPlansTap() {
+        guard !isPurchasing else { return }
+
+        router.presentAllPlans(moduleOutput: moduleOutput)
+    }
+
+    func onCloseTap() {
+        view.dismiss(animated: true)
     }
 
     func onRestoreTap() {
@@ -105,16 +148,115 @@ private extension PaywallPresenter {
     }
 
     func reloadUI(statusMessage: String?, isInteractionEnabled: Bool) {
-        let plans = products.map({ PaywallPlanViewProperties(title: $0.plan.title,
-                                                             price: $0.displayPrice) })
+        let selected = selectedProduct
+        let badge = yearlySavingBadge()
 
-        let properties = PaywallViewProperties(plans: plans,
+        let plans = products.map({ PaywallPlanViewProperties(title: $0.plan.title,
+                                                             price: $0.displayPrice,
+                                                             period: period(for: $0),
+                                                             badge: $0.plan == .yearly ? badge : nil,
+                                                             isSelected: $0.plan == selected?.plan) })
+
+        let proControlTitles = ControlType.proControlTypes.map({ $0.title })
+        let subtitle = "\(ListFormatter.localizedString(byJoining: proControlTitles)) dials on your grid, "
+            + "plus every PRO control we add."
+
+        let properties = PaywallViewProperties(gate: gateProperties(),
+                                               subtitle: subtitle,
+                                               proControlTitles: proControlTitles,
+                                               plans: plans,
+                                               purchaseTitle: selected.map({ purchaseTitle(for: $0) }) ?? "Continue",
+                                               legalText: selected.map({ legalText(for: $0) }),
                                                statusMessage: statusMessage,
                                                isInteractionEnabled: isInteractionEnabled)
         view.update(with: properties)
     }
 
+    func period(for product: ProProduct) -> String {
+        switch product.plan {
+        case .monthly:
+            return "per month"
+        case .yearly:
+            let monthlyPrice = product.storeProduct.price / 12
+            return "\(monthlyPrice.formatted(product.storeProduct.priceFormatStyle)) / month"
+        case .lifetime:
+            return "pay once"
+        }
+    }
+
+    func purchaseTitle(for product: ProProduct) -> String {
+        let action = gate == nil ? "Subscribe" : "Unlock PRO"
+
+        switch product.plan {
+        case .monthly:
+            return "\(action) — \(product.displayPrice) / month"
+        case .yearly:
+            return "\(action) — \(product.displayPrice) / year"
+        case .lifetime:
+            return "Buy once — \(product.displayPrice)"
+        }
+    }
+
+    func gateProperties() -> PaywallGateViewProperties? {
+        guard let gate = gate else { return nil }
+
+        let lifetimePrice = products.first(where: { $0.plan == .lifetime })?.displayPrice
+        let allPlansTitle = lifetimePrice.map({ "All plans · Lifetime \($0)" }) ?? "All plans"
+        let unlocksSuffix = "plus every PRO control we add."
+
+        switch gate {
+        case .control(let type):
+            let otherTitles = ControlType.proControlTypes.filter({ $0 != type }).map({ $0.title })
+
+            return PaywallGateViewProperties(tileTitle: type.title,
+                                             title: "\(type.title) is a PRO control",
+                                             description: "Adjust it live in the viewfinder, before you shoot.",
+                                             unlocksText: "PRO also unlocks \(ListFormatter.localizedString(byJoining: otherTitles)), "
+                                                + unlocksSuffix,
+                                             allPlansTitle: allPlansTitle)
+        case .preset:
+            let titles = ControlType.proControlTypes.map({ $0.title })
+
+            return PaywallGateViewProperties(tileTitle: "Preset",
+                                             title: "This preset uses PRO controls",
+                                             description: "It is applied without them until you unlock PRO.",
+                                             unlocksText: "PRO unlocks \(ListFormatter.localizedString(byJoining: titles)), "
+                                                + unlocksSuffix,
+                                             allPlansTitle: allPlansTitle)
+        }
+    }
+
+    func legalText(for product: ProProduct) -> String {
+        switch product.plan {
+        case .monthly:
+            return "Renews monthly until cancelled. Cancel anytime in Settings."
+        case .yearly:
+            return "Billed \(product.displayPrice) yearly, renews until cancelled. Cancel anytime in Settings."
+        case .lifetime:
+            return "One-time purchase. No subscription, nothing renews."
+        }
+    }
+
+    /// How much cheaper a year is than twelve monthly payments
+    func yearlySavingBadge() -> String? {
+        guard let monthlyPrice = products.first(where: { $0.plan == .monthly })?.storeProduct.price,
+              let yearlyPrice = products.first(where: { $0.plan == .yearly })?.storeProduct.price,
+              monthlyPrice > 0 else {
+            return nil
+        }
+
+        let saving = 1 - yearlyPrice / (monthlyPrice * 12)
+        let percent = Int((NSDecimalNumber(decimal: saving).doubleValue * 100).rounded())
+
+        return percent > 0 ? "SAVE \(percent)%" : nil
+    }
+
     func finishWithUnlock() {
+        // A purchase reports the unlock twice: from its own result
+        // and from the entitlement change
+        guard !isFinished else { return }
+
+        isFinished = true
         moduleOutput?.didUnlockPro()
         view.dismiss(animated: true)
     }

@@ -15,11 +15,23 @@ final class PaywallViewController: BaseViewController {
 
     // MARK: - UI Elements
 
+    private let contentScrollView = UIScrollView()
+    private let contentView = UIView()
+    private let restoreButton = UIButton(type: .system)
+    private let closeButton = UIButton(type: .system)
+    private let brandLabel = UILabel()
+    private let brandBadgeView = PaywallBadgeView(text: Constants.proBadgeText,
+                                                  style: .tinted,
+                                                  fontSize: Constants.brandBadgeFontSize)
     private let titleLabel = UILabel()
     private let subtitleLabel = UILabel()
+    private let tilesStackView = UIStackView()
+    private let plansTitleLabel = UILabel()
     private let plansStackView = UIStackView()
+    private let purchaseButton = ControlCameraButton()
     private let statusLabel = UILabel()
-    private let restoreButton = UIButton(type: .system)
+    private let legalLabel = UILabel()
+    private let redeemCodeButton = UIButton(type: .system)
 
     // MARK: - Lifecycle
 
@@ -39,14 +51,27 @@ final class PaywallViewController: BaseViewController {
 extension PaywallViewController: PaywallViewInput {
 
     func update(with properties: PaywallViewProperties) {
-        rebuildPlanButtons(with: properties.plans)
+        subtitleLabel.text = properties.subtitle
 
+        rebuildTiles(with: properties.proControlTitles)
+        rebuildPlans(with: properties.plans)
+
+        purchaseButton.setTitle(properties.purchaseTitle, for: .normal)
+
+        // The status of the current operation takes the place of the legal line
         statusLabel.text = properties.statusMessage
         statusLabel.isHidden = properties.statusMessage == nil
+        legalLabel.text = properties.legalText
+        legalLabel.isHidden = properties.legalText == nil || properties.statusMessage != nil
+
+        let alpha = properties.isInteractionEnabled ? 1.0 : Constants.disabledAlpha
 
         plansStackView.isUserInteractionEnabled = properties.isInteractionEnabled
-        plansStackView.alpha = properties.isInteractionEnabled ? 1.0 : 0.5
+        plansStackView.alpha = alpha
+        purchaseButton.isEnabled = properties.isInteractionEnabled
+        purchaseButton.alpha = alpha
         restoreButton.isEnabled = properties.isInteractionEnabled
+        redeemCodeButton.isEnabled = properties.isInteractionEnabled
     }
 
 }
@@ -55,89 +80,213 @@ extension PaywallViewController: PaywallViewInput {
 private extension PaywallViewController {
 
     enum Constants {
-        static let horizontalInset: CGFloat = 24.0
-        static let titleTopOffset: CGFloat = 64.0
+        static let proBadgeText = "PRO"
+        static let brandBadgeFontSize: CGFloat = 10.0
+
+        static let horizontalInset: CGFloat = 18.5
+        static let topOffset: CGFloat = 16.0
+        static let bottomOffset: CGFloat = -8.0
+        static let tapTargetSize: CGFloat = 44.0
+        static let cornerRadius: CGFloat = 10.0
+        static let gridSpacing: CGFloat = 12.0
+
+        static let brandTopOffset: CGFloat = 20.0
+        static let brandBadgeLeadingOffset: CGFloat = 8.0
+        static let titleTopOffset: CGFloat = 12.0
         static let subtitleTopOffset: CGFloat = 12.0
-        static let plansTopOffset: CGFloat = 32.0
-        static let plansSpacing: CGFloat = 12.0
-        static let statusTopOffset: CGFloat = 16.0
-        static let restoreBottomOffset: CGFloat = -16.0
-        static let planButtonHeight: CGFloat = 50.0
+        static let tilesTopOffset: CGFloat = 28.0
+        static let tileHeight: CGFloat = 80.0
+        static let plansTitleTopOffset: CGFloat = 36.0
+        static let plansTopOffset: CGFloat = 12.0
+        static let planHeight: CGFloat = 104.0
+        static let purchaseTopOffset: CGFloat = 24.0
+        static let purchaseHeight: CGFloat = 56.0
+        static let legalTopOffset: CGFloat = 12.0
+        static let redeemTopOffset: CGFloat = 12.0
+
+        static let borderWidth: CGFloat = 1.0
+        static let borderAlpha: CGFloat = 0.2
+        static let secondaryTextAlpha: CGFloat = 0.7
+        static let tertiaryTextAlpha: CGFloat = 0.6
+        static let disabledAlpha: CGFloat = 0.5
         static let yieldingPriority = UILayoutPriority(999)
     }
 
     func setupUI() {
         view.backgroundColor = .black
 
-        titleLabel.text = "control.camera"
-        titleLabel.textColor = .white
-        titleLabel.font = .touchSans(weight: .bold, size: 28.0)
-        titleLabel.textAlignment = .center
+        let secondaryColor = UIColor.white.withAlphaComponent(Constants.secondaryTextAlpha)
+        let tertiaryColor = UIColor.white.withAlphaComponent(Constants.tertiaryTextAlpha)
 
-        subtitleLabel.text = "Unlock the PRO controls"
-        subtitleLabel.textColor = .lightGray
-        subtitleLabel.font = .touchSans(weight: .regular, size: 16.0)
-        subtitleLabel.textAlignment = .center
-        subtitleLabel.numberOfLines = 0
-
-        plansStackView.axis = .vertical
-        plansStackView.spacing = Constants.plansSpacing
-        plansStackView.distribution = .fillEqually
-
-        statusLabel.textColor = .lightGray
-        statusLabel.font = .touchSans(weight: .regular, size: 14)
-        statusLabel.textAlignment = .center
-        statusLabel.numberOfLines = 0
-
-        restoreButton.setTitle("Restore Purchases", for: .normal)
-        restoreButton.setTitleColor(.lightGray, for: .normal)
-        restoreButton.titleLabel?.font = .touchSans(weight: .semiBold, size: 15.0)
+        restoreButton.setTitle("Restore", for: .normal)
+        restoreButton.setTitleColor(tertiaryColor, for: .normal)
+        restoreButton.titleLabel?.font = .touchSans(weight: .bold, size: 12.0)
+        restoreButton.accessibilityLabel = "Restore Purchases"
         restoreButton.addAction(UIAction { [weak self] _ in
             self?.output.onRestoreTap()
+        }, for: .touchUpInside)
+
+        closeButton.setImage(UIImage(systemName: "xmark"), for: .normal)
+        closeButton.tintColor = .white
+        closeButton.cornerRadius = Constants.cornerRadius
+        closeButton.borderWidth = Constants.borderWidth
+        closeButton.borderColor = UIColor.white.withAlphaComponent(Constants.borderAlpha)
+        closeButton.accessibilityLabel = "Close"
+        closeButton.addAction(UIAction { [weak self] _ in
+            self?.output.onCloseTap()
+        }, for: .touchUpInside)
+
+        brandLabel.text = "control.camera"
+        brandLabel.textColor = .white
+        brandLabel.font = .touchSans(weight: .bold, size: 12.0)
+
+        titleLabel.text = "Unlock every\ncontrol."
+        titleLabel.textColor = .white
+        titleLabel.font = .touchSans(weight: .extraLight, size: 36.0)
+        titleLabel.numberOfLines = 0
+        titleLabel.accessibilityTraits = .header
+
+        subtitleLabel.textColor = secondaryColor
+        subtitleLabel.font = .touchSans(weight: .regular, size: 14.0)
+        subtitleLabel.numberOfLines = 0
+
+        tilesStackView.axis = .horizontal
+        tilesStackView.spacing = Constants.gridSpacing
+        tilesStackView.distribution = .fillEqually
+
+        plansTitleLabel.text = "Choose a plan"
+        plansTitleLabel.textColor = tertiaryColor
+        plansTitleLabel.font = .touchSans(weight: .bold, size: 12.0)
+
+        plansStackView.axis = .horizontal
+        plansStackView.spacing = Constants.gridSpacing
+        plansStackView.distribution = .fillEqually
+
+        purchaseButton.setup(with: .accentYellow)
+        purchaseButton.titleLabel?.font = .touchSans(weight: .bold, size: 15.0)
+        purchaseButton.titleLabel?.adjustsFontSizeToFitWidth = true
+        purchaseButton.addAction(UIAction { [weak self] _ in
+            self?.output.onPurchaseTap()
+        }, for: .touchUpInside)
+
+        [statusLabel, legalLabel].forEach {
+            $0.textColor = tertiaryColor
+            $0.font = .touchSans(weight: .regular, size: 11.0)
+            $0.textAlignment = .center
+            $0.numberOfLines = 0
+        }
+
+        redeemCodeButton.setTitle("Redeem Code", for: .normal)
+        redeemCodeButton.setTitleColor(tertiaryColor, for: .normal)
+        redeemCodeButton.titleLabel?.font = .touchSans(weight: .bold, size: 12.0)
+        redeemCodeButton.addAction(UIAction { [weak self] _ in
+            self?.output.onRedeemCodeTap()
         }, for: .touchUpInside)
     }
 
     func setupSubviews() {
-        view.addSubview(titleLabel)
-        view.addSubview(subtitleLabel)
-        view.addSubview(plansStackView)
-        view.addSubview(statusLabel)
-        view.addSubview(restoreButton)
+        view.addSubview(contentScrollView)
+
+        contentScrollView.addSubview(contentView)
+
+        contentView.addSubview(restoreButton)
+        contentView.addSubview(closeButton)
+        contentView.addSubview(brandLabel)
+        contentView.addSubview(brandBadgeView)
+        contentView.addSubview(titleLabel)
+        contentView.addSubview(subtitleLabel)
+        contentView.addSubview(tilesStackView)
+        contentView.addSubview(plansTitleLabel)
+        contentView.addSubview(plansStackView)
+        contentView.addSubview(purchaseButton)
+        contentView.addSubview(statusLabel)
+        contentView.addSubview(legalLabel)
+        contentView.addSubview(redeemCodeButton)
     }
 
     func setupLayout() {
-        titleLabel.ezl.topToSuperview(offset: Constants.titleTopOffset, usingSafeArea: true)
-        titleLabel.ezl.horizontalToSuperview(insets: .horizontal(Constants.horizontalInset))
+        let horizontalInsets = UIEdgeInsets.horizontal(Constants.horizontalInset)
+
+        contentScrollView.ezl.edgesToSuperview(usingSafeArea: true)
+
+        contentView.ezl.edgesToSuperview()
+        contentView.ezl.width(to: contentScrollView)
+
+        restoreButton.ezl.topToSuperview(offset: Constants.topOffset)
+        restoreButton.ezl.leadingToSuperview(offset: Constants.horizontalInset)
+        restoreButton.ezl.height(Constants.tapTargetSize)
+
+        closeButton.ezl.topToSuperview(offset: Constants.topOffset)
+        closeButton.ezl.trailingToSuperview(offset: Constants.horizontalInset)
+        closeButton.ezl.size(CGSize(width: Constants.tapTargetSize, height: Constants.tapTargetSize))
+
+        brandLabel.ezl.topToBottom(of: closeButton, offset: Constants.brandTopOffset)
+        brandLabel.ezl.leadingToSuperview(offset: Constants.horizontalInset)
+
+        brandBadgeView.ezl.centerY(to: brandLabel)
+        brandBadgeView.ezl.leadingToTrailing(of: brandLabel, offset: Constants.brandBadgeLeadingOffset)
+
+        titleLabel.ezl.topToBottom(of: brandLabel, offset: Constants.titleTopOffset)
+        titleLabel.ezl.horizontalToSuperview(insets: horizontalInsets)
 
         subtitleLabel.ezl.topToBottom(of: titleLabel, offset: Constants.subtitleTopOffset)
-        subtitleLabel.ezl.horizontalToSuperview(insets: .horizontal(Constants.horizontalInset))
+        subtitleLabel.ezl.horizontalToSuperview(insets: horizontalInsets)
 
-        plansStackView.ezl.topToBottom(of: subtitleLabel, offset: Constants.plansTopOffset)
-        plansStackView.ezl.horizontalToSuperview(insets: .horizontal(Constants.horizontalInset))
+        tilesStackView.ezl.topToBottom(of: subtitleLabel, offset: Constants.tilesTopOffset)
+        tilesStackView.ezl.horizontalToSuperview(insets: horizontalInsets)
+        tilesStackView.ezl.height(Constants.tileHeight)
 
-        statusLabel.ezl.topToBottom(of: plansStackView, offset: Constants.statusTopOffset)
-        statusLabel.ezl.horizontalToSuperview(insets: .horizontal(Constants.horizontalInset))
+        plansTitleLabel.ezl.topToBottom(of: tilesStackView, offset: Constants.plansTitleTopOffset)
+        plansTitleLabel.ezl.horizontalToSuperview(insets: horizontalInsets)
 
-        restoreButton.ezl.bottomToSuperview(offset: Constants.restoreBottomOffset, usingSafeArea: true)
-        restoreButton.ezl.centerXToSuperview()
+        plansStackView.ezl.topToBottom(of: plansTitleLabel, offset: Constants.plansTopOffset)
+        plansStackView.ezl.horizontalToSuperview(insets: horizontalInsets)
+        plansStackView.ezl.height(Constants.planHeight)
+
+        purchaseButton.ezl.topToBottom(of: plansStackView, offset: Constants.purchaseTopOffset)
+        purchaseButton.ezl.horizontalToSuperview(insets: horizontalInsets)
+        purchaseButton.ezl.height(Constants.purchaseHeight)
+
+        // statusLabel and legalLabel share one place: only one is visible
+        statusLabel.ezl.topToBottom(of: purchaseButton, offset: Constants.legalTopOffset)
+        statusLabel.ezl.horizontalToSuperview(insets: horizontalInsets)
+
+        legalLabel.ezl.topToBottom(of: purchaseButton, offset: Constants.legalTopOffset)
+        legalLabel.ezl.horizontalToSuperview(insets: horizontalInsets)
+
+        redeemCodeButton.ezl.topToBottom(of: legalLabel, offset: Constants.redeemTopOffset, relation: .greaterThanOrEqual)
+        redeemCodeButton.ezl.topToBottom(of: statusLabel, offset: Constants.redeemTopOffset, relation: .greaterThanOrEqual)
+        redeemCodeButton.ezl.topToBottom(of: purchaseButton, offset: Constants.redeemTopOffset, priority: .defaultLow)
+        redeemCodeButton.ezl.centerXToSuperview()
+        redeemCodeButton.ezl.height(Constants.tapTargetSize)
+        redeemCodeButton.ezl.bottomToSuperview(offset: Constants.bottomOffset)
     }
 
-    func rebuildPlanButtons(with plans: [PaywallPlanViewProperties]) {
+    func rebuildTiles(with titles: [String]) {
+        guard tilesStackView.arrangedSubviews.count != titles.count else { return }
+
+        tilesStackView.arrangedSubviews.forEach({ $0.removeFromSuperview() })
+        titles.forEach({ tilesStackView.addArrangedSubview(makeTileView(title: $0)) })
+    }
+
+    func makeTileView(title: String) -> UIView {
+        let tileView = PaywallProTileView()
+        tileView.title = title
+
+        return tileView
+    }
+
+    func rebuildPlans(with plans: [PaywallPlanViewProperties]) {
         plansStackView.arrangedSubviews.forEach({ $0.removeFromSuperview() })
 
         for (index, plan) in plans.enumerated() {
-            let button = ControlCameraButton()
-            button.setup(with: .accentYellow)
+            let planView = PaywallPlanView(properties: plan)
 
-            button.setTitle("\(plan.title) — \(plan.price)", for: .normal)
-            button.titleLabel?.font = .touchSans(weight: .semiBold, size: 18)
-
-            button.addAction(.init(handler: { [weak self] _ in
+            planView.addAction(UIAction { [weak self] _ in
                 self?.output.didSelectPlan(at: index)
-            }), for: .touchUpInside)
+            }, for: .touchUpInside)
 
-            plansStackView.addArrangedSubview(button)
-            button.ezl.height(Constants.planButtonHeight, priority: Constants.yieldingPriority)
+            plansStackView.addArrangedSubview(planView)
         }
     }
 

@@ -1214,6 +1214,12 @@
                       "path": "Presenter",
                       "children": [
                         {
+                          "path": "PaywallGate.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
                           "path": "PaywallModuleOutput.swift",
                           "target-membership": [
                             "control.camera/compile-sources",
@@ -1244,6 +1250,30 @@
                       "path": "View",
                       "children": [
                         {
+                          "path": "PaywallBadgeView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PaywallGateViewController.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PaywallPlanView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PaywallProTileView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
                           "path": "PaywallViewController.swift",
                           "target-membership": [
                             "control.camera/compile-sources",

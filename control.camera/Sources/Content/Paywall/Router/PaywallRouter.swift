@@ -5,10 +5,12 @@
 //
 
 import Foundation
+import StoreKit
 import UIKit
 
 protocol PaywallRouterInput: AnyObject {
-
+    func presentOfferCodeRedemption()
+    func presentAllPlans(moduleOutput: PaywallModuleOutput?)
 }
 
 protocol PaywallRouterOutput: AnyObject {
@@ -25,6 +27,32 @@ final class PaywallRouter: BaseRouter {
 extension PaywallRouter: PaywallRouterInput {
 
     // MARK: - Present
+
+    /// Replaces the compact sheet with the full paywall
+    func presentAllPlans(moduleOutput: PaywallModuleOutput?) {
+        guard let parent = view.presentingViewController else { return }
+
+        view.dismiss(animated: true) {
+            PaywallWireframe().presentIn(parent, moduleOutput: moduleOutput)
+        }
+    }
+
+    /// The native App Store sheet. A redeemed offer arrives through
+    /// the transaction updates listener of ProSubscriptionService
+    func presentOfferCodeRedemption() {
+        guard #available(iOS 16.0, *), let scene = view.view.window?.windowScene else {
+            SKPaymentQueue.default().presentCodeRedemptionSheet()
+            return
+        }
+
+        Task { @MainActor in
+            do {
+                try await AppStore.presentOfferCodeRedeemSheet(in: scene)
+            } catch {
+                Logger.shared.log(error)
+            }
+        }
+    }
 
     // MARK: - Dismiss
 

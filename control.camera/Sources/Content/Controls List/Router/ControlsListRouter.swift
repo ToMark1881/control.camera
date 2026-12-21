@@ -22,10 +22,10 @@ extension ControlsListRouter: ControlsListRouterInput {
 
     // MARK: - Present
 
-    func presentPaywall(moduleOutput: PaywallModuleOutput) {
+    func presentPaywall(gate: PaywallGate, moduleOutput: PaywallModuleOutput) {
         guard !paywallWireframe.isShowed else { return }
 
-        paywallWireframe.presentIn(view, moduleOutput: moduleOutput)
+        paywallWireframe.presentGateIn(view, gate: gate, moduleOutput: moduleOutput)
     }
 
     // MARK: - Dismiss

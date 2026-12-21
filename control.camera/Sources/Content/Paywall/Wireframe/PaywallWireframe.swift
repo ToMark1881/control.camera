@@ -34,8 +34,52 @@ final class PaywallWireframe: BaseWireframe {
         parent.present(navigationController, animated: true, completion: nil)
     }
 
+    /// The compact sheet that names the PRO feature the user tried to use
+    func presentGateIn(_ parent: UIViewController?,
+                       gate: PaywallGate,
+                       moduleOutput: PaywallModuleOutput? = nil) {
+        guard let parent = parent else { return }
+
+        let viewController = PaywallGateViewController()
+        viewController.output = createPresenter(view: viewController, gate: gate, moduleOutput: moduleOutput)
+        self.presentedViewController = viewController
+
+        viewController.modalPresentationStyle = .pageSheet
+
+        if let sheet = viewController.sheetPresentationController {
+            sheet.prefersGrabberVisible = true
+            sheet.preferredCornerRadius = Constants.gateCornerRadius
+
+            if #available(iOS 16.0, *) {
+                sheet.detents = [.custom { [weak viewController] _ in
+                    viewController?.preferredSheetHeight
+                }]
+            } else {
+                sheet.detents = [.medium(), .large()]
+            }
+        }
+
+        parent.present(viewController, animated: true, completion: nil)
+    }
+
     func createModule(moduleOutput: PaywallModuleOutput?) -> PaywallViewController? {
         let view = PaywallViewController()
+        view.output = createPresenter(view: view, gate: nil, moduleOutput: moduleOutput)
+
+        return view
+    }
+
+}
+
+private extension PaywallWireframe {
+
+    enum Constants {
+        static let gateCornerRadius: CGFloat = 24.0
+    }
+
+    func createPresenter(view: PaywallViewInput,
+                         gate: PaywallGate?,
+                         moduleOutput: PaywallModuleOutput?) -> PaywallPresenter {
         let presenter = PaywallPresenter()
         let router = PaywallRouter()
 
@@ -43,13 +87,12 @@ final class PaywallWireframe: BaseWireframe {
         presenter.router = router
         presenter.proSubscriptionService = ProSubscriptionServiceImplementation.default
         presenter.moduleOutput = moduleOutput
-
-        view.output = presenter
+        presenter.gate = gate
 
         router.output = presenter
         router.view = view
 
-        return view
+        return presenter
     }
 
 }

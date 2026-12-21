@@ -10,5 +10,9 @@ protocol PaywallViewOutput: AnyObject {
     func onViewDidLoad()
 
     func didSelectPlan(at index: Int)
+    func onPurchaseTap()
+    func onCloseTap()
+    func onRedeemCodeTap()
+    func onAllPlansTap()
     func onRestoreTap()
 }
