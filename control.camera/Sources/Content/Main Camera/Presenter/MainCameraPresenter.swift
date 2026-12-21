@@ -768,7 +768,20 @@ private extension MainCameraPresenter {
     /// Restores every preset-able control: values from the preset,
     /// everything else back to the base settings
     func apply(values: [String: PresetValue]) {
+        let namesWhiteBalancePreset = values[ControlType.whiteBalancePreset.rawValue] != nil
+
         for type in presetMapper.presetableControlTypes {
+            // WB Temp and White Balance show one camera state: only the one
+            // the preset names is applied, and the other mirrors it. Applying
+            // both would let the second one switch the camera back to auto
+            if type == .whiteBalance || type == .whiteBalancePreset {
+                let isNamedByPreset = (type == .whiteBalancePreset) == namesWhiteBalancePreset
+
+                guard isNamedByPreset, camera.settings.isLockedWhiteBalanceSupported else {
+                    continue
+                }
+            }
+
             // RAW locks the aspect ratio to 3:4, so the form value stays intact
             if type == .form && isRAWSavedUntouched {
                 continue
@@ -801,6 +814,10 @@ private extension MainCameraPresenter {
 
     func updateModuleInput(for type: ControlType, with control: CameraControl) {
         switch type {
+        case .whiteBalance:
+            updateWhiteBalance(whiteBalanceModuleInput, with: control)
+        case .whiteBalancePreset:
+            updateWhiteBalance(whiteBalancePresetModuleInput, with: control)
         case .frame:
             frameModuleInput?.updateSwitch(for: control)
         case .borderColor:
@@ -820,6 +837,22 @@ private extension MainCameraPresenter {
         default:
             recipeModuleInputs[type]?.value?.updateSwitch(for: control)
         }
+    }
+
+    /// A control module passes its new value on to the camera. A white
+    /// balance control that is not on the grid has no module, so the
+    /// camera and the mirror control get the value directly
+    func updateWhiteBalance(_ moduleInput: SwitchControlModuleInput?, with control: CameraControl) {
+        if let moduleInput = moduleInput {
+            moduleInput.updateSwitch(for: control)
+            return
+        }
+
+        #if !targetEnvironment(simulator)
+        liveApplier.applyControlIfNeeded(control)
+        #endif
+
+        syncWhiteBalanceControls(with: control)
     }
 
     // MARK: - Arrange control

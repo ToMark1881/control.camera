@@ -2462,6 +2462,11 @@
           "target-membership": [
             "control.cameraTests/compile-sources",
           ],
+        }, {
+          "path": "PresetMapperTests.swift",
+          "target-membership": [
+            "control.cameraTests/compile-sources",
+          ],
         },
       ],
     },

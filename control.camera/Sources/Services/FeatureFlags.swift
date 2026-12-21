@@ -8,8 +8,9 @@ import Foundation
 enum FeatureFlags {
 
     /// The new photo pipeline (CameraPipelineService) for the preview and
-    /// the saved photo. Off by default; enable it with the launch argument
-    /// `-feature.newPipeline YES` or the same UserDefaults key
-    static let isNewPipelineEnabled = UserDefaults.standard.bool(forKey: "feature.newPipeline")
+    /// the saved photo. On by default; the previous implementation comes
+    /// back with the launch argument `-feature.legacyPipeline YES` or the
+    /// same UserDefaults key
+    static let isNewPipelineEnabled = !UserDefaults.standard.bool(forKey: "feature.legacyPipeline")
 
 }

@@ -24,7 +24,10 @@ protocol PresetMapper {
 class PresetMapperImplementation: PresetMapper {
 
     var presetableControlTypes: [ControlType] {
-        let types: [ControlType] = [.form, .frame, .borderColor, .noise, .contrast, .red, .green, .blue, .blackWhite]
+        // The two white balance controls show one camera state, so a preset
+        // holds only one of them: the named preset, or else the temperature
+        let types: [ControlType] = [.form, .frame, .borderColor, .noise, .contrast, .red, .green, .blue, .blackWhite,
+                                    .whiteBalancePreset, .whiteBalance]
 
         return FeatureFlags.isNewPipelineEnabled ? types + ControlType.recipeControlTypes : types
     }
@@ -88,6 +91,13 @@ class PresetMapperImplementation: PresetMapper {
         case (.blue, .number(let level)):
             return ColorCorrectionCameraControl(channel: .blue, selected: level)
 
+        case (.whiteBalancePreset, .string(let name)):
+            // An unknown name, the default one included, means auto
+            return WhiteBalancePresetCameraControl(preset: WhiteBalancePreset(rawValue: name))
+
+        case (.whiteBalance, .number(let kelvinTemp)):
+            return WhiteBalanceCameraControl(type: kelvinTemp > 0 ? .locked(kelvinTemp: Int(kelvinTemp)) : .auto)
+
         case (.blackWhite, .bool(let isActive)):
             let control = BlackWhiteCameraControl()
             control.valueType = .simple(SimpleControlValue(isActive: isActive))
@@ -122,7 +132,10 @@ private extension PresetMapperImplementation {
             return .string(BorderColorCameraControl.BorderColor.white.rawValue)
         case .blackWhite:
             return .bool(false)
+        case .whiteBalancePreset:
+            return .string("Auto")
         default:
+            // 0 also stands for auto white balance
             return .number(RecipeCameraControl.scale(for: type)?.neutral ?? 0)
         }
     }
@@ -147,6 +160,16 @@ private extension PresetMapperImplementation {
             return (storage.blueControl).map { .number($0.selectedLevel) }
         case .blackWhite:
             return (storage.blackWhiteControl).map { .bool($0.isActive) }
+        case .whiteBalancePreset:
+            return storage.whiteBalancePresetControl?.preset.map { .string($0.rawValue) }
+        case .whiteBalance:
+            // A named preset already carries its temperature
+            guard storage.whiteBalancePresetControl?.preset == nil,
+                  case .locked(let kelvinTemp)? = storage.whiteBalanceControl?.whiteBalanceType else {
+                return nil
+            }
+
+            return .number(CGFloat(kelvinTemp))
         default:
             return storage.recipeControls[type].map { .number($0.selectedLevel) }
         }
