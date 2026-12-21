@@ -30,6 +30,9 @@ final class PaywallGateViewController: BaseViewController {
     private let statusLabel = UILabel()
     private let legalLabel = UILabel()
     private let restoreButton = UIButton(type: .system)
+    private let legalLinksStackView = UIStackView()
+    private let privacyPolicyButton = UIButton(type: .system)
+    private let termsOfUseButton = UIButton(type: .system)
 
     /// The height the sheet needs to show the whole content
     var preferredSheetHeight: CGFloat {
@@ -103,6 +106,7 @@ private extension PaywallGateViewController {
         static let purchaseHeight: CGFloat = 56.0
         static let buttonsTopOffset: CGFloat = 4.0
         static let footerTopOffset: CGFloat = 4.0
+        static let legalLinksSpacing: CGFloat = 24.0
         static let secondaryTextAlpha: CGFloat = 0.7
         static let tertiaryTextAlpha: CGFloat = 0.6
         static let disabledAlpha: CGFloat = 0.5
@@ -163,6 +167,25 @@ private extension PaywallGateViewController {
         restoreButton.addAction(UIAction { [weak self] _ in
             self?.output.onRestoreTap()
         }, for: .touchUpInside)
+
+        legalLinksStackView.axis = .horizontal
+        legalLinksStackView.spacing = Constants.legalLinksSpacing
+
+        privacyPolicyButton.setTitle("Privacy Policy", for: .normal)
+        privacyPolicyButton.addAction(UIAction { [weak self] _ in
+            self?.output.onPrivacyPolicyTap()
+        }, for: .touchUpInside)
+
+        termsOfUseButton.setTitle("Terms of Use", for: .normal)
+        termsOfUseButton.addAction(UIAction { [weak self] _ in
+            self?.output.onTermsOfUseTap()
+        }, for: .touchUpInside)
+
+        [privacyPolicyButton, termsOfUseButton].forEach {
+            $0.setTitleColor(tertiaryColor, for: .normal)
+            $0.titleLabel?.font = .touchSans(weight: .regular, size: 11.0)
+            $0.accessibilityTraits = .link
+        }
     }
 
     func setupSubviews() {
@@ -178,12 +201,16 @@ private extension PaywallGateViewController {
         contentView.addSubview(closeButton)
         contentView.addSubview(footerStackView)
         contentView.addSubview(restoreButton)
+        contentView.addSubview(legalLinksStackView)
 
         headerStackView.addArrangedSubview(titleLabel)
         headerStackView.addArrangedSubview(descriptionLabel)
 
         footerStackView.addArrangedSubview(statusLabel)
         footerStackView.addArrangedSubview(legalLabel)
+
+        legalLinksStackView.addArrangedSubview(privacyPolicyButton)
+        legalLinksStackView.addArrangedSubview(termsOfUseButton)
     }
 
     func setupLayout() {
@@ -224,7 +251,11 @@ private extension PaywallGateViewController {
         restoreButton.ezl.topToBottom(of: footerStackView)
         restoreButton.ezl.centerXToSuperview()
         restoreButton.ezl.height(Constants.tapTargetSize)
-        restoreButton.ezl.bottomToSuperview(offset: Constants.bottomOffset)
+
+        legalLinksStackView.ezl.topToBottom(of: restoreButton)
+        legalLinksStackView.ezl.centerXToSuperview()
+        legalLinksStackView.ezl.height(Constants.tapTargetSize)
+        legalLinksStackView.ezl.bottomToSuperview(offset: Constants.bottomOffset)
     }
 
 }

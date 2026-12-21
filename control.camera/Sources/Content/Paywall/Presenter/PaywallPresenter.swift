@@ -98,6 +98,14 @@ extension PaywallPresenter: PaywallViewOutput {
         view.dismiss(animated: true)
     }
 
+    func onPrivacyPolicyTap() {
+        router.openPrivacyPolicy()
+    }
+
+    func onTermsOfUseTap() {
+        router.openTermsOfUse()
+    }
+
     func onRestoreTap() {
         guard !isPurchasing else { return }
 

@@ -32,6 +32,9 @@ final class PaywallViewController: BaseViewController {
     private let statusLabel = UILabel()
     private let legalLabel = UILabel()
     private let redeemCodeButton = UIButton(type: .system)
+    private let legalLinksStackView = UIStackView()
+    private let privacyPolicyButton = UIButton(type: .system)
+    private let termsOfUseButton = UIButton(type: .system)
 
     // MARK: - Lifecycle
 
@@ -103,6 +106,7 @@ private extension PaywallViewController {
         static let purchaseHeight: CGFloat = 56.0
         static let legalTopOffset: CGFloat = 12.0
         static let redeemTopOffset: CGFloat = 12.0
+        static let legalLinksSpacing: CGFloat = 24.0
 
         static let borderWidth: CGFloat = 1.0
         static let borderAlpha: CGFloat = 0.2
@@ -182,6 +186,25 @@ private extension PaywallViewController {
         redeemCodeButton.addAction(UIAction { [weak self] _ in
             self?.output.onRedeemCodeTap()
         }, for: .touchUpInside)
+
+        legalLinksStackView.axis = .horizontal
+        legalLinksStackView.spacing = Constants.legalLinksSpacing
+
+        privacyPolicyButton.setTitle("Privacy Policy", for: .normal)
+        privacyPolicyButton.addAction(UIAction { [weak self] _ in
+            self?.output.onPrivacyPolicyTap()
+        }, for: .touchUpInside)
+
+        termsOfUseButton.setTitle("Terms of Use", for: .normal)
+        termsOfUseButton.addAction(UIAction { [weak self] _ in
+            self?.output.onTermsOfUseTap()
+        }, for: .touchUpInside)
+
+        [privacyPolicyButton, termsOfUseButton].forEach {
+            $0.setTitleColor(tertiaryColor, for: .normal)
+            $0.titleLabel?.font = .touchSans(weight: .regular, size: 11.0)
+            $0.accessibilityTraits = .link
+        }
     }
 
     func setupSubviews() {
@@ -202,6 +225,10 @@ private extension PaywallViewController {
         contentView.addSubview(statusLabel)
         contentView.addSubview(legalLabel)
         contentView.addSubview(redeemCodeButton)
+        contentView.addSubview(legalLinksStackView)
+
+        legalLinksStackView.addArrangedSubview(privacyPolicyButton)
+        legalLinksStackView.addArrangedSubview(termsOfUseButton)
     }
 
     func setupLayout() {
@@ -259,7 +286,11 @@ private extension PaywallViewController {
         redeemCodeButton.ezl.topToBottom(of: purchaseButton, offset: Constants.redeemTopOffset, priority: .defaultLow)
         redeemCodeButton.ezl.centerXToSuperview()
         redeemCodeButton.ezl.height(Constants.tapTargetSize)
-        redeemCodeButton.ezl.bottomToSuperview(offset: Constants.bottomOffset)
+
+        legalLinksStackView.ezl.topToBottom(of: redeemCodeButton)
+        legalLinksStackView.ezl.centerXToSuperview()
+        legalLinksStackView.ezl.height(Constants.tapTargetSize)
+        legalLinksStackView.ezl.bottomToSuperview(offset: Constants.bottomOffset)
     }
 
     func rebuildTiles(with titles: [String]) {

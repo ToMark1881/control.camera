@@ -11,6 +11,8 @@ import UIKit
 protocol PaywallRouterInput: AnyObject {
     func presentOfferCodeRedemption()
     func presentAllPlans(moduleOutput: PaywallModuleOutput?)
+    func openPrivacyPolicy()
+    func openTermsOfUse()
 }
 
 protocol PaywallRouterOutput: AnyObject {
@@ -54,6 +56,33 @@ extension PaywallRouter: PaywallRouterInput {
         }
     }
 
+    // MARK: - Open
+
+    func openPrivacyPolicy() {
+        open(Constants.privacyPolicyLink)
+    }
+
+    func openTermsOfUse() {
+        open(Constants.termsOfUseLink)
+    }
+
     // MARK: - Dismiss
+
+}
+
+// MARK: - Private
+private extension PaywallRouter {
+
+    enum Constants {
+        static let privacyPolicyLink = "https://controlcamera.app/privacy/"
+        /// The standard Apple EULA
+        static let termsOfUseLink = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    }
+
+    func open(_ link: String) {
+        guard let url = URL(string: link) else { return }
+
+        UIApplication.shared.open(url)
+    }
 
 }

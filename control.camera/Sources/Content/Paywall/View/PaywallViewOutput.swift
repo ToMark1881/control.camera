@@ -15,4 +15,6 @@ protocol PaywallViewOutput: AnyObject {
     func onRedeemCodeTap()
     func onAllPlansTap()
     func onRestoreTap()
+    func onPrivacyPolicyTap()
+    func onTermsOfUseTap()
 }
