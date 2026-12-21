@@ -1,0 +1,2567 @@
+{
+  "default-configuration": "Release",
+  "configurations": [
+    "Debug",
+    "Release",
+  ],
+  "localizations": {
+    "development": "en",
+    "supported": [
+      "Base",
+    ],
+  },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/ToMark1881/EZLayout.git",
+      "version": {
+        "up-to-next-major-version": "1.1.0",
+      },
+    },
+  ],
+  "files": [
+    {
+      "kind": "group",
+      "path": "control.camera",
+      "children": [
+        {
+          "path": "main.swift",
+          "target-membership": [
+            "control.camera/compile-sources",
+            "Staging/compile-sources",
+          ],
+        }, {
+          "path": "AppDelegate.swift",
+          "target-membership": [
+            "control.camera/compile-sources",
+            "Staging/compile-sources",
+          ],
+        }, {
+          "path": "SceneDelegate.swift",
+          "target-membership": [
+            "control.camera/compile-sources",
+            "Staging/compile-sources",
+          ],
+        },
+        { "path": "Configuration.storekit" },
+        {
+          "kind": "group",
+          "path": "Assets",
+          "children": [
+            {
+              "path": "Assets.xcassets",
+              "target-membership": [
+                "control.camera/resources",
+                "Staging/resources",
+              ],
+            }, {
+              "path": "Colors.xcassets",
+              "target-membership": [
+                "control.camera/resources",
+                "Staging/resources",
+              ],
+            }, {
+              "kind": "group",
+              "path": "Sounds",
+              "children": [
+                {
+                  "path": "cc-shot-01.wav",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                }, {
+                  "path": "cc-shot-02.wav",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Fonts",
+              "children": [
+                {
+                  "path": "TouchSansOne-Black.ttf",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                }, {
+                  "path": "TouchSansOne-Bold.ttf",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                }, {
+                  "path": "TouchSansOne-ExtraLight.ttf",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                }, {
+                  "path": "TouchSansOne-Light.ttf",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                }, {
+                  "path": "TouchSansOne-Regular.ttf",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                }, {
+                  "path": "TouchSansOne-SemiBold.ttf",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                }, {
+                  "path": "TouchSansOne-Thin.ttf",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                },
+              ],
+            },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Sources",
+          "children": [
+            {
+              "kind": "group",
+              "path": "Common",
+              "children": [
+                {
+                  "path": "Constants.swift",
+                  "encoding": "utf8",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Data Source",
+                  "children": [
+                    {
+                      "path": "ReusableView.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "MulticastDelegate.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "BaseReusableViewModel.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "BaseCellViewModel.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "CollectionView",
+                      "children": [
+                        {
+                          "path": "CollectionViewDataSource.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "BaseCollectionReusableViewModel.swift",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "CollectionCellViewModel.swift",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "CollectionSectionModel.swift",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "TableView",
+                      "children": [
+                        {
+                          "path": "TableCellViewModel.swift",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "TableSectionModel.swift",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "TableViewDataSource.swift",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Base Classes",
+                  "children": [
+                    {
+                      "path": "BasePresenter.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "BaseRouter.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "BaseViewController.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "BaseWireframe.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Entity",
+                  "children": [
+                    {
+                      "path": "ParserHelper.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Errors",
+                  "children": [
+                    {
+                      "path": "ErrorsFactory.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "ErrorsHandlerInterface.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Extensions",
+                  "children": [
+                    {
+                      "path": "Array+Extensions.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "Bundle+Extensions.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "Date+Extensions.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "Sequence+Extensions.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "String+Extensions.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "UINavigationController+Extensions.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "UITextField+Extensions.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "UIView+Extensions.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "UIImage+Cropping.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "CoreGraphics+Multiplying.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "NSLayoutConstraint+Multiplier.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "Double+Extension.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "UIFont+Extensions.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "UIImage+Extensions.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "UIColor+Extensions.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "States",
+                  "children": [
+                    {
+                      "path": "BaseStateViewController.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "StatesViewsDataSource.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "StatesViewsHandler.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Error",
+                      "children": [
+                        {
+                          "path": "ReloadContentView.swift",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ReloadContentView.xib",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/resources",
+                            "Staging/resources",
+                          ],
+                        }, {
+                          "path": "ErrorView.swift",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Loading",
+                      "children": [
+                        {
+                          "path": "LoadingView.swift",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Nothing",
+                      "children": [
+                        {
+                          "path": "NothingView.swift",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "NothingView.xib",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/resources",
+                            "Staging/resources",
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "UI Elements",
+                  "children": [
+                    {
+                      "kind": "group",
+                      "path": "Alert Controller",
+                      "children": [
+                        {
+                          "path": "AlertController.swift",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "path": "BounceButton.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "ShutterButton.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "ControlCameraButton.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "TapticEngineGenerator.swift",
+                      "encoding": "utf8",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "AlignedCollectionViewFlowLayout.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    },
+                  ],
+                },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Services",
+              "children": [
+                {
+                  "path": "CameraSettingsStorage.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "ProSubscriptionService.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "PresetMapper.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "PresetsStorage.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "OnboardingService.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Appliers",
+                  "children": [
+                    {
+                      "kind": "group",
+                      "path": "Services",
+                      "children": [
+                        {
+                          "path": "CroppingService.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LivePreviewEffectsService.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ColorCorrectionApplyingService.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "FilmGrainApplyingService.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "FrameApplyingService.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ControlArrangeService.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "WhiteBalanceCalculatingService.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ShutterSoundService.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "CaptureEventListeningService.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "path": "CameraLiveApplier.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "CameraStepByStepPostApplier.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "CameraConfiguration",
+                  "children": [
+                    {
+                      "path": "CameraConfiguration.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "CameraConfigurationOutput.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "CameraViewConfiguration.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    },
+                  ],
+                },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Content",
+              "children": [
+                {
+                  "kind": "group",
+                  "path": "Onboarding",
+                  "children": [
+                    {
+                      "path": "Onboarding.storyboard",
+                      "target-membership": [
+                        "control.camera/resources",
+                        "Staging/resources",
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Entity",
+                      "children": [
+                        {
+                          "path": "OnboardingViewProps.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "View",
+                      "children": [
+                        {
+                          "path": "OnboardingViewInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "OnboardingViewController.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "OnboardingViewOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Presenter",
+                      "children": [
+                        {
+                          "path": "OnboardingModuleOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "OnboardingPresenter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "OnboardingModuleInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Router",
+                      "children": [
+                        {
+                          "path": "OnboardingRouterOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "OnboardingRouter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "OnboardingRouterInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Wireframe",
+                      "children": [
+                        {
+                          "path": "OnboardingWireframe.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Main Camera",
+                  "children": [
+                    {
+                      "kind": "group",
+                      "path": "Entities",
+                      "children": [
+                        {
+                          "path": "CameraSettings.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ControlContainerCellViewModel.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ShutterButtonCellViewModel.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "View",
+                      "children": [
+                        {
+                          "path": "MainCameraViewInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "MainCameraViewController.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "MainCameraViewOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "CameraContainerView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "FilteredPreviewView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Shutter Button Cell",
+                          "children": [
+                            {
+                              "path": "ShutterButtonCollectionViewCell.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ShutterButtonCollectionViewCell.xib",
+                              "target-membership": [
+                                "control.camera/resources",
+                                "Staging/resources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Control Container Cell",
+                          "children": [
+                            {
+                              "path": "ControlContainerCollectionViewCell.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ControlContainerCollectionViewCell.xib",
+                              "target-membership": [
+                                "control.camera/resources",
+                                "Staging/resources",
+                              ],
+                            },
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Presenter",
+                      "children": [
+                        {
+                          "path": "MainCameraModuleOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "MainCameraPresenter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "MainCameraModuleInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Builder",
+                          "children": [
+                            {
+                              "path": "MainCameraModulesBuilder.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "MainCameraParentDisplayable.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Router",
+                      "children": [
+                        {
+                          "path": "MainCameraRouterOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "MainCameraRouter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "MainCameraRouterInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Wireframe",
+                      "children": [
+                        {
+                          "path": "MainCameraWireframe.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Controls List",
+                  "children": [
+                    {
+                      "path": "ControlsList.storyboard",
+                      "target-membership": [
+                        "control.camera/resources",
+                        "Staging/resources",
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Entities",
+                      "children": [
+                        {
+                          "path": "ControlCellViewModel.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ControlGroupHeaderViewModel.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ControlsListViewProperties.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "View",
+                      "children": [
+                        {
+                          "path": "ControlsListViewInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ControlsListViewController.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ControlsListViewOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "ControlCell",
+                          "children": [
+                            {
+                              "path": "ControlTableViewCell.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ControlGroupHeaderView.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ControlTableViewCell.xib",
+                              "target-membership": [
+                                "control.camera/resources",
+                                "Staging/resources",
+                              ],
+                            },
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Presenter",
+                      "children": [
+                        {
+                          "path": "ControlsListModuleOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ControlsListPresenter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ControlsListModuleInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Builder",
+                          "children": [
+                            {
+                              "path": "ControlsListViewModelBuilder.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Router",
+                      "children": [
+                        {
+                          "path": "ControlsListRouterOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ControlsListRouter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ControlsListRouterInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Wireframe",
+                      "children": [
+                        {
+                          "path": "ControlsListWireframe.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Paywall",
+                  "children": [
+                    {
+                      "kind": "group",
+                      "path": "Presenter",
+                      "children": [
+                        {
+                          "path": "PaywallModuleOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PaywallPresenter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Router",
+                      "children": [
+                        {
+                          "path": "PaywallRouter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "View",
+                      "children": [
+                        {
+                          "path": "PaywallViewController.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PaywallViewInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PaywallViewOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Wireframe",
+                      "children": [
+                        {
+                          "path": "PaywallWireframe.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Manage Presets",
+                  "children": [
+                    {
+                      "kind": "group",
+                      "path": "Entities",
+                      "children": [
+                        {
+                          "path": "PresetTableViewCell.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PresetCellViewModel.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "View",
+                      "children": [
+                        {
+                          "path": "ManagePresetsViewController.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ManagePresetsViewInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ManagePresetsViewOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Presenter",
+                      "children": [
+                        {
+                          "path": "ManagePresetsPresenter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "ManagePresetsModuleOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Router",
+                      "children": [
+                        {
+                          "path": "ManagePresetsRouter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Wireframe",
+                      "children": [
+                        {
+                          "path": "ManagePresetsWireframe.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Camera Control",
+                  "children": [
+                    {
+                      "path": "CameraControlValueType.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "SwitchControlModuleOutput.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "SwitchControlModuleInput.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "SwitchControlViewInput.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "SwitchControlArrangeable.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "EmptyControl.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "CameraRangePicker",
+                      "children": [
+                        {
+                          "path": "RangePickerView.storyboard",
+                          "target-membership": [
+                            "control.camera/resources",
+                            "Staging/resources",
+                          ],
+                        }, {
+                          "path": "RangePickerViewController.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Action Switch Control",
+                      "children": [
+                        {
+                          "path": "ActionSwitchControl.storyboard",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/resources",
+                            "Staging/resources",
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Entity",
+                          "children": [
+                            {
+                              "path": "ActionSwitchViewProps.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Presenter",
+                          "children": [
+                            {
+                              "path": "ActionSwitchControlPresenter.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ActionSwitchControlModuleInput.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Wireframe",
+                          "children": [
+                            {
+                              "path": "ActionSwitchControlWireframe.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "View",
+                          "children": [
+                            {
+                              "path": "ActionSwitchControlViewController.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ActionSwitchControlViewOutput.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ActionSwitchControlViewInput.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Router",
+                          "children": [
+                            {
+                              "path": "ActionSwitchControlRouterOutput.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ActionSwitchControlRouterInput.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ActionSwitchControlRouter.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Simple Switch Control",
+                      "children": [
+                        {
+                          "path": "SimpleSwitchControl.storyboard",
+                          "target-membership": [
+                            "control.camera/resources",
+                            "Staging/resources",
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Entity",
+                          "children": [
+                            {
+                              "path": "SimpleSwitchViewProps.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "View",
+                          "children": [
+                            {
+                              "path": "SimpleSwitchControlViewInput.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "SimpleSwitchControlViewController.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "SimpleSwitchControlViewOutput.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Presenter",
+                          "children": [
+                            {
+                              "path": "SimpleSwitchControlPresenter.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "SimpleSwitchControlModuleInput.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Router",
+                          "children": [
+                            {
+                              "path": "SimpleSwitchControlRouterOutput.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "SimpleSwitchControlRouter.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "SimpleSwitchControlRouterInput.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Wireframe",
+                          "children": [
+                            {
+                              "path": "SimpleSwitchControlWireframe.swift",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Range Switch Control",
+                      "children": [
+                        {
+                          "path": "RangeSwitchControl.storyboard",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/resources",
+                            "Staging/resources",
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Entity",
+                          "children": [
+                            {
+                              "path": "RangeSwitchViewProps.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Presenter",
+                          "children": [
+                            {
+                              "path": "RangeSwitchControlModuleInput.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "RangeSwitchControlPresenter.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Wireframe",
+                          "children": [
+                            {
+                              "path": "RangeSwitchControlWireframe.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "View",
+                          "children": [
+                            {
+                              "path": "RangeSwitchControlViewController.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "RangeSwitchControlViewOutputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "RangeSwitchControlViewInputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Router",
+                          "children": [
+                            {
+                              "path": "RangeSwitchControlRouterInputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "RangeSwitchControlRouter.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "RangeSwitchControlRouterOutputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Range with Default Switch Control",
+                      "children": [
+                        {
+                          "path": "RangeWithDefaultSwitchControl.storyboard",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/resources",
+                            "Staging/resources",
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Entity",
+                          "children": [
+                            {
+                              "path": "RangeWithDefaultSwitchViewProps.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Presenter",
+                          "children": [
+                            {
+                              "path": "RangeWithDefaultSwitchControlModuleInput.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "RangeWithDefaultSwitchControlPresenter.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Wireframe",
+                          "children": [
+                            {
+                              "path": "RangeWithDefaultSwitchControlWireframe.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "View",
+                          "children": [
+                            {
+                              "path": "RangeWithDefaultSwitchControlViewInputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "RangeWithDefaultSwitchControlViewController.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "RangeWithDefaultSwitchControlViewOutputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Router",
+                          "children": [
+                            {
+                              "path": "RangeWithDefaultSwitchControlRouterInputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "RangeWithDefaultSwitchControlRouterOutputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "RangeWithDefaultSwitchControlRouter.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Array Switch Control",
+                      "children": [
+                        {
+                          "path": "ArraySwitchControl.storyboard",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/resources",
+                            "Staging/resources",
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Entity",
+                          "children": [
+                            {
+                              "path": "ArraySwitchViewProps.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Presenter",
+                          "children": [
+                            {
+                              "path": "ArraySwitchControlModuleInput.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ArraySwitchControlPresenter.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Wireframe",
+                          "children": [
+                            {
+                              "path": "ArraySwitchControlWireframe.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "View",
+                          "children": [
+                            {
+                              "path": "ArraySwitchControlViewInputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ArraySwitchControlViewController.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ArraySwitchControlViewOutputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Router",
+                          "children": [
+                            {
+                              "path": "ArraySwitchControlRouterInputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ArraySwitchControlRouterOutputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ArraySwitchControlRouter.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Array with Default Switch Control",
+                      "children": [
+                        {
+                          "path": "ArrayWithDefaultSwitchControl.storyboard",
+                          "encoding": "utf8",
+                          "target-membership": [
+                            "control.camera/resources",
+                            "Staging/resources",
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Entity",
+                          "children": [
+                            {
+                              "path": "ArrayWithDefaultSwitchViewProps.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Presenter",
+                          "children": [
+                            {
+                              "path": "ArrayWithDefaultSwitchControlPresenter.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ArrayWithDefaultSwitchControlModuleInput.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Wireframe",
+                          "children": [
+                            {
+                              "path": "ArrayWithDefaultSwitchControlWireframe.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "View",
+                          "children": [
+                            {
+                              "path": "ArrayWithDefaultSwitchControlViewInputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ArrayWithDefaultSwitchControlViewController.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ArrayWithDefaultSwitchControlViewOutputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        }, {
+                          "kind": "group",
+                          "path": "Router",
+                          "children": [
+                            {
+                              "path": "ArrayWithDefaultSwitchControlRouterOutputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ArrayWithDefaultSwitchControlRouterInputProtocol.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            }, {
+                              "path": "ArrayWithDefaultSwitchControlRouter.swift",
+                              "encoding": "utf8",
+                              "target-membership": [
+                                "control.camera/compile-sources",
+                                "Staging/compile-sources",
+                              ],
+                            },
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Data Layer",
+              "children": [
+                {
+                  "kind": "group",
+                  "path": "DefaultControlArrangement",
+                  "children": [
+                    {
+                      "path": "DefaultControlArrangement.json",
+                      "target-membership": [
+                        "control.camera/resources",
+                        "Staging/resources",
+                      ],
+                    }, {
+                      "path": "ControlArrangement.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    },
+                  ],
+                }, {
+                  "path": "CameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "ControlType.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "FlashCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "FormCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "VideoDeviceCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "ZoomCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "ShowUICameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "LibraryCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "FocusCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "ControlGroup.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "CameraPreset.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "SavePresetCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "SelectPresetCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "ManagePresetsCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "BlackWhiteCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "ColorCorrectionCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "NoiseCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "BorderColorCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "FrameCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "ExposureCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "ISOCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "WhiteBalanceCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "WhiteBalancePresetCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "ArrangeCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "FormatCameraControl.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Logger",
+              "children": [
+                {
+                  "path": "Logger.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Root",
+              "children": [
+                {
+                  "path": "Root.storyboard",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "View",
+                  "children": [
+                    {
+                      "path": "RootViewInput.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "RootViewOutput.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "RootViewController.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Presenter",
+                  "children": [
+                    {
+                      "path": "RootModuleInput.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "RootModuleOutput.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "RootPresenter.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Router",
+                  "children": [
+                    {
+                      "path": "RootRouterInput.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "RootRouterOutput.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "RootRouter.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Wireframe",
+                  "children": [
+                    {
+                      "path": "RootWireframe.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Supporting Files",
+          "children": [
+            { "path": "StagingInfo.plist", "encoding": "utf8" },
+            { "path": "Info.plist" },
+          ],
+        }, {
+          "kind": "variant-group",
+          "name": "LaunchScreen.storyboard",
+          "target-membership": [
+            "control.camera/resources",
+            "Staging/resources",
+          ],
+          "children": [
+            {
+              "path": "Base.lproj/LaunchScreen.storyboard",
+            },
+          ],
+        },
+      ],
+    },
+    { "kind": "group", "name": "Frameworks" },
+    {
+      "kind": "group",
+      "name": "Products",
+      "children": [
+        { "path": "<PRODUCTS>/control.camera.app", "id": "7D57C3DC27F898AB007F3CC5", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/control.cameraTests.xctest", "id": "7D57C3F227F898AD007F3CC5", "type": "wrapper.cfbundle", "index": false },
+        { "path": "<PRODUCTS>/control.cameraUITests.xctest", "id": "7D57C3FC27F898AD007F3CC5", "type": "wrapper.cfbundle", "index": false },
+        { "path": "<PRODUCTS>/Staging.app", "id": "7D92BEC627F8A6240025398D", "type": "wrapper.application", "index": false },
+      ],
+    },
+  ],
+  "targets": [
+    {
+      "name": "control.camera",
+      "id": "7D57C3DB27F898AB007F3CC5",
+      "product": "Products/control.camera.app",
+      "product-type": "application",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "EZLayout",
+          "product-name": "EZLayout",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+      "build-settings": {
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "CODE_SIGN_IDENTITY": "Apple Development",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "21",
+        "DEVELOPMENT_TEAM": "839QV4DU65",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "control.camera/Supporting Files/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "control.camera",
+        "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
+        "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.entertainment",
+        "INFOPLIST_KEY_NSCameraUsageDescription": "To take pictures with a new style",
+        "INFOPLIST_KEY_NSPhotoLibraryUsageDescription": "To save pictures",
+        "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
+        "INFOPLIST_KEY_UILaunchStoryboardName": "LaunchScreen",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait",
+        "IPHONEOS_DEPLOYMENT_TARGET": "15.6",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+        ],
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "tomark.controlcamera",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "PROVISIONING_PROFILE_SPECIFIER": "",
+        "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
+        "SUPPORTS_MACCATALYST": "NO",
+        "SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD": "NO",
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug]": "",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1",
+      },
+    }, {
+      "name": "Staging",
+      "id": "7D92BE8727F8A6240025398D",
+      "product": "Products/Staging.app",
+      "product-type": "application",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "EZLayout",
+          "product-name": "EZLayout",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+      "build-settings": {
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "DEVELOPMENT_TEAM": "839QV4DU65",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "control.camera/Supporting Files/StagingInfo.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "staging.camera",
+        "INFOPLIST_KEY_NSCameraUsageDescription": "To take pictures with a new style",
+        "INFOPLIST_KEY_NSPhotoLibraryUsageDescription": "To save pictures",
+        "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
+        "INFOPLIST_KEY_UILaunchStoryboardName": "LaunchScreen",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "IPHONEOS_DEPLOYMENT_TARGET": "15.6",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+        ],
+        "MARKETING_VERSION": "1.0",
+        "OTHER_SWIFT_FLAGS": "$(inherited) -D DEBUG",
+        "PRODUCT_BUNDLE_IDENTIFIER": "tomark.controlcamera.staging",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+      },
+    }, {
+      "name": "control.cameraTests",
+      "id": "7D57C3F127F898AD007F3CC5",
+      "product": "Products/control.cameraTests.xctest",
+      "product-type": "bundle.unit-test",
+      "test-host-target": "control.camera",
+      "dependencies": [
+        "control.camera",
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES": "YES",
+        "BUNDLE_LOADER": "$(TEST_HOST)",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "DEVELOPMENT_TEAM": "839QV4DU65",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "IPHONEOS_DEPLOYMENT_TARGET": "15.2",
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "tomark.TempateApplicationTests",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SWIFT_EMIT_LOC_STRINGS": "NO",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+        "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/control.camera.app/control.camera",
+      },
+    }, {
+      "name": "control.cameraUITests",
+      "id": "7D57C3FB27F898AD007F3CC5",
+      "product": "Products/control.cameraUITests.xctest",
+      "product-type": "bundle.ui-testing",
+      "test-host-target": "control.camera",
+      "dependencies": [
+        "control.camera",
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES": "YES",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "DEVELOPMENT_TEAM": "839QV4DU65",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "tomark.TempateApplicationUITests",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SWIFT_EMIT_LOC_STRINGS": "NO",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+        "TEST_TARGET_NAME": "TempateApplication",
+      },
+    },
+  ],
+  "build-settings": {
+    "ALWAYS_SEARCH_USER_PATHS": "NO",
+    "CLANG_ANALYZER_NONNULL": "YES",
+    "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES_AGGRESSIVE",
+    "CLANG_CXX_LANGUAGE_STANDARD": "gnu++17",
+    "CLANG_CXX_LIBRARY": "libc++",
+    "CLANG_ENABLE_MODULES": "YES",
+    "CLANG_ENABLE_OBJC_ARC": "YES",
+    "CLANG_ENABLE_OBJC_WEAK": "YES",
+    "CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING": "YES",
+    "CLANG_WARN_BOOL_CONVERSION": "YES",
+    "CLANG_WARN_COMMA": "YES",
+    "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+    "CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS": "YES",
+    "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES_ERROR",
+    "CLANG_WARN_DOCUMENTATION_COMMENTS": "YES",
+    "CLANG_WARN_EMPTY_BODY": "YES",
+    "CLANG_WARN_ENUM_CONVERSION": "YES",
+    "CLANG_WARN_INFINITE_RECURSION": "YES",
+    "CLANG_WARN_INT_CONVERSION": "YES",
+    "CLANG_WARN_NON_LITERAL_NULL_CONVERSION": "YES",
+    "CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF": "YES",
+    "CLANG_WARN_OBJC_LITERAL_CONVERSION": "YES",
+    "CLANG_WARN_OBJC_ROOT_CLASS": "YES_ERROR",
+    "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER": "YES",
+    "CLANG_WARN_RANGE_LOOP_ANALYSIS": "YES",
+    "CLANG_WARN_STRICT_PROTOTYPES": "YES",
+    "CLANG_WARN_SUSPICIOUS_MOVE": "YES",
+    "CLANG_WARN_UNGUARDED_AVAILABILITY": "YES_AGGRESSIVE",
+    "CLANG_WARN_UNREACHABLE_CODE": "YES",
+    "CLANG_WARN__DUPLICATE_METHOD_MATCH": "YES",
+    "COPY_PHASE_STRIP": "NO",
+    "DEBUG_INFORMATION_FORMAT[config=Debug]": "dwarf",
+    "DEBUG_INFORMATION_FORMAT[config=Release]": "dwarf-with-dsym",
+    "ENABLE_NS_ASSERTIONS[config=Release]": "NO",
+    "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+    "ENABLE_TESTABILITY[config=Debug]": "YES",
+    "GCC_C_LANGUAGE_STANDARD": "gnu11",
+    "GCC_DYNAMIC_NO_PIC[config=Debug]": "NO",
+    "GCC_NO_COMMON_BLOCKS": "YES",
+    "GCC_OPTIMIZATION_LEVEL[config=Debug]": "0",
+    "GCC_PREPROCESSOR_DEFINITIONS[config=Debug]": [
+      "DEBUG=1",
+      "$(inherited)",
+    ],
+    "GCC_WARN_64_TO_32_BIT_CONVERSION": "YES",
+    "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+    "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+    "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+    "GCC_WARN_UNUSED_FUNCTION": "YES",
+    "GCC_WARN_UNUSED_VARIABLE": "YES",
+    "IPHONEOS_DEPLOYMENT_TARGET": "13.0",
+    "MTL_ENABLE_DEBUG_INFO[config=Debug]": "INCLUDE_SOURCE",
+    "MTL_ENABLE_DEBUG_INFO[config=Release]": "NO",
+    "MTL_FAST_MATH": "YES",
+    "ONLY_ACTIVE_ARCH[config=Debug]": "YES",
+    "SDKROOT": "iphoneos",
+    "SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug]": "DEBUG",
+    "SWIFT_COMPILATION_MODE[config=Release]": "wholemodule",
+    "SWIFT_OPTIMIZATION_LEVEL[config=Debug]": "-Onone",
+    "SWIFT_OPTIMIZATION_LEVEL[config=Release]": "-O",
+    "VALIDATE_PRODUCT[config=Release]": "YES",
+  },
+  "last-upgrade": "13.2",
+  "last-swift-update": "13.2",
+}
