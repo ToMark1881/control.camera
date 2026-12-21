@@ -38,6 +38,19 @@ enum ColorMath {
         return l <= 0.0031308 ? 12.92 * l : 1.055 * powf(l, 1 / 2.4) - 0.055
     }
 
+    // MARK: - Tone
+
+    /// Identity below the knee, then an exponential approach to 1.0 that
+    /// keeps the slope continuous at the knee. A knee of 1 or more clips
+    static func highlightRollOff(_ linear: Float, knee: Float) -> Float {
+        guard knee < 1, linear > knee else {
+            return min(linear, 1)
+        }
+
+        let range = 1 - knee
+        return knee + range * (1 - expf(-(linear - knee) / range))
+    }
+
     // MARK: - Apple Log
 
     private enum AppleLog {

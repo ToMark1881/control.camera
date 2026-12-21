@@ -562,6 +562,12 @@
                         "Staging/compile-sources",
                       ],
                     }, {
+                      "path": "CubeLUT.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
                       "path": "PipelineKernels.ci.metal",
                       "target-membership": [
                         "control.camera/compile-sources",
@@ -2359,6 +2365,11 @@
       "path": "control.cameraTests",
       "children": [
         {
+          "path": "CubeLUTTests.swift",
+          "target-membership": [
+            "control.cameraTests/compile-sources",
+          ],
+        }, {
           "path": "PipelineKernelsTests.swift",
           "target-membership": [
             "control.cameraTests/compile-sources",
