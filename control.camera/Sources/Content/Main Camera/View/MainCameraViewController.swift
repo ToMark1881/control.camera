@@ -26,6 +26,29 @@ class MainCameraViewController: BaseViewController {
                                               collectionViewLayout: AlignedCollectionViewFlowLayout())
     
     var cameraContainerAspectRatioConstraint: NSLayoutConstraint!
+
+    // MARK: - Arrange mode
+
+    private enum ArrangeConstants {
+        static let dragPressDuration: TimeInterval = 0.2
+        static let pageFlipEdgeWidth: CGFloat = 28.0
+        static let pageFlipInterval: TimeInterval = 0.7
+    }
+
+    private lazy var arrangeTapRecognizer = UITapGestureRecognizer(target: self,
+                                                                   action: #selector(didTapInArrangeMode))
+    private lazy var arrangeDragRecognizer = UILongPressGestureRecognizer(target: self,
+                                                                          action: #selector(didDragInArrangeMode))
+    private var draggedIndexPath: IndexPath?
+    private var dragSnapshotView: UIView?
+    private weak var draggedControlView: UIView?
+    private var pageFlipTimer: Timer?
+    private var pageFlipDirection = 0
+
+    /// The dock cell of the shutter: it is the trash in the arrange mode
+    private var shutterCell: ShutterButtonCollectionViewCell? {
+        return dockCollectionView.visibleCells.compactMap({ $0 as? ShutterButtonCollectionViewCell }).first
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -105,6 +128,12 @@ extension MainCameraViewController: MainCameraViewInputProtocol {
     
     func setCaptureAnimation(active: Bool) {
         cameraContainerView.setCaptureAnimation(active: active)
+    }
+
+    func setArrangeMode(active: Bool) {
+        arrangeTapRecognizer.isEnabled = active
+        arrangeDragRecognizer.isEnabled = active
+        shutterCell?.setTrashMode(active: active)
     }
     
 }
@@ -201,10 +230,151 @@ private extension MainCameraViewController {
         dockFlowLayout?.minimumLineSpacing = 0.0
         dockFlowLayout?.minimumInteritemSpacing = 0.0
 
+        arrangeTapRecognizer.isEnabled = false
+        collectionView.addGestureRecognizer(arrangeTapRecognizer)
+
+        arrangeDragRecognizer.minimumPressDuration = ArrangeConstants.dragPressDuration
+        arrangeDragRecognizer.isEnabled = false
+        collectionView.addGestureRecognizer(arrangeDragRecognizer)
+
         ControlContainerCollectionViewCell.registerFor(collectionView: collectionView)
         ShutterButtonCollectionViewCell.registerFor(collectionView: collectionView)
         ControlContainerCollectionViewCell.registerFor(collectionView: dockCollectionView)
         ShutterButtonCollectionViewCell.registerFor(collectionView: dockCollectionView)
     }
     
+}
+
+// MARK: - Arrange mode gestures
+private extension MainCameraViewController {
+
+    /// A disabled control turns the interaction off for its whole view, the
+    /// arrange button included, so its taps fall through to the grid.
+    /// Enabled controls keep handling the tap with their own button
+    @objc func didTapInArrangeMode(_ recognizer: UITapGestureRecognizer) {
+        guard let indexPath = collectionView.indexPathForItem(at: recognizer.location(in: collectionView)) else {
+            return
+        }
+
+        TapticEngineGenerator.generateFeedback(.light)
+        output.didTapControl(at: indexPath.item)
+    }
+
+    @objc func didDragInArrangeMode(_ recognizer: UILongPressGestureRecognizer) {
+        let location = recognizer.location(in: view)
+
+        switch recognizer.state {
+        case .began:
+            beginDrag(at: location)
+        case .changed:
+            guard draggedIndexPath != nil else { return }
+
+            dragSnapshotView?.center = location
+            shutterCell?.setTrashHighlighted(isOverTrash(location))
+            updatePageFlip(at: location)
+        case .ended:
+            endDrag(at: location)
+        default:
+            endDrag(at: nil)
+        }
+    }
+
+    func beginDrag(at location: CGPoint) {
+        guard let indexPath = collectionView.indexPathForItem(at: view.convert(location, to: collectionView)),
+              let cell = collectionView.cellForItem(at: indexPath),
+              let snapshotView = cell.snapshotView(afterScreenUpdates: false) else {
+            return
+        }
+
+        TapticEngineGenerator.generateFeedback(.medium)
+
+        draggedIndexPath = indexPath
+        dragSnapshotView = snapshotView
+        // The embedded control view belongs to the view model, so dimming
+        // it does not leak into a reused cell after a page flip
+        draggedControlView = cell.contentView.subviews.first
+
+        snapshotView.frame = cell.convert(cell.bounds, to: view)
+        view.addSubview(snapshotView)
+
+        UIView.animate(withDuration: 0.15) {
+            snapshotView.center = location
+            snapshotView.transform = CGAffineTransform(scaleX: 1.1, y: 1.1)
+            snapshotView.alpha = 0.9
+            self.draggedControlView?.alpha = 0.2
+        }
+    }
+
+    /// - Parameter location: the drop point, nil when the drag was cancelled
+    func endDrag(at location: CGPoint?) {
+        guard let sourceIndexPath = draggedIndexPath else { return }
+
+        let snapshotView = dragSnapshotView
+        draggedIndexPath = nil
+        dragSnapshotView = nil
+        draggedControlView?.alpha = 1.0
+        draggedControlView = nil
+        updatePageFlip(at: nil)
+        shutterCell?.setTrashHighlighted(false)
+
+        UIView.animate(withDuration: 0.15, animations: {
+            snapshotView?.alpha = 0.0
+        }, completion: { _ in
+            snapshotView?.removeFromSuperview()
+        })
+
+        guard let location = location else { return }
+
+        if isOverTrash(location) {
+            TapticEngineGenerator.generateFeedback(.medium)
+            output.didDropControlToTrash(at: sourceIndexPath.item)
+        } else if let indexPath = collectionView.indexPathForItem(at: view.convert(location, to: collectionView)),
+                  indexPath != sourceIndexPath {
+            TapticEngineGenerator.generateFeedback(.light)
+            output.didMoveControl(from: sourceIndexPath.item, to: indexPath.item)
+        }
+    }
+
+    func isOverTrash(_ location: CGPoint) -> Bool {
+        guard let shutterCell = shutterCell else { return false }
+
+        return shutterCell.convert(shutterCell.bounds, to: view).contains(location)
+    }
+
+    /// Holding a dragged control at a side edge turns the pages
+    func updatePageFlip(at location: CGPoint?) {
+        var direction = 0
+
+        if let location = location {
+            if location.x < ArrangeConstants.pageFlipEdgeWidth {
+                direction = -1
+            } else if location.x > view.bounds.width - ArrangeConstants.pageFlipEdgeWidth {
+                direction = 1
+            }
+        }
+
+        guard direction != pageFlipDirection else { return }
+
+        pageFlipDirection = direction
+        pageFlipTimer?.invalidate()
+        pageFlipTimer = nil
+
+        guard direction != 0 else { return }
+
+        pageFlipTimer = Timer.scheduledTimer(withTimeInterval: ArrangeConstants.pageFlipInterval,
+                                             repeats: true) { [weak self] _ in
+            self?.flipPage(by: direction)
+        }
+    }
+
+    func flipPage(by direction: Int) {
+        let page = pageControl.currentPage + direction
+
+        guard (0..<pageControl.numberOfPages).contains(page) else { return }
+
+        TapticEngineGenerator.generateFeedback(.light)
+        collectionView.setContentOffset(CGPoint(x: CGFloat(page) * collectionView.frame.width, y: 0),
+                                        animated: true)
+    }
+
 }

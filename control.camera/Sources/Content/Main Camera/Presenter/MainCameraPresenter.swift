@@ -150,6 +150,24 @@ extension MainCameraPresenter: MainCameraViewOutputProtocol {
         captureEventService.start()
     }
 
+    func didTapControl(at index: Int) {
+        onArrangeButtonTap(on: index)
+    }
+
+    func didMoveControl(from sourceIndex: Int, to destinationIndex: Int) {
+        arrangeService.moveControl(from: sourceIndex, to: destinationIndex)
+        reloadArrangedControls()
+    }
+
+    func didDropControlToTrash(at index: Int) {
+        guard let control = arrangeService.controlArrangement[safe: index], control != .empty else {
+            return
+        }
+
+        arrangeService.update(control: .empty, at: index)
+        reloadArrangedControls()
+    }
+
     func onViewDidDisappear() {
         captureEventService.stop()
     }
@@ -889,6 +907,7 @@ private extension MainCameraPresenter {
     }
     
     func updateArrangeModeAppearance() {
+        view.setArrangeMode(active: arrangeService.isArrangeModeActivated)
         allSwitchModuleInputs.forEach({ $0?.setArrangeModeActive(arrangeService.isArrangeModeActivated) })
         emptyModuleInputMulticast.invoke({ $0?.setArrangeModeActive(arrangeService.isArrangeModeActivated) })
         
@@ -924,6 +943,10 @@ extension MainCameraPresenter: ManagePresetsModuleOutput {
 extension MainCameraPresenter: ControlsListModuleOutput {
     
     func didUpdate(control: ControlType) {
+        reloadArrangedControls()
+    }
+
+    func reloadArrangedControls() {
         let sections = moduleBuilder.buildSections(for: arrangeService.controlArrangement)
         view.setup(with: sections)
     

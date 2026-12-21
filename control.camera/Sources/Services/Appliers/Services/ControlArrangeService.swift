@@ -13,6 +13,8 @@ protocol ControlArrangeService {
     var controlArrangement: [ControlType] { get }
     
     func update(control: ControlType, at index: Int)
+    /// Swaps the controls of two grid slots
+    func moveControl(from sourceIndex: Int, to destinationIndex: Int)
 }
 
 class ControlArrangeServiceImplementation: ControlArrangeService {
@@ -103,6 +105,7 @@ class ControlArrangeServiceImplementation: ControlArrangeService {
         // just clear control at index
         if control == .empty {
             temporaryControlArrangement[index] = .empty
+            saveToStorage()
             return
         }
         
@@ -115,6 +118,17 @@ class ControlArrangeServiceImplementation: ControlArrangeService {
         saveToStorage()
     }
     
+    func moveControl(from sourceIndex: Int, to destinationIndex: Int) {
+        guard sourceIndex != destinationIndex,
+              temporaryControlArrangement.indices.contains(sourceIndex),
+              temporaryControlArrangement.indices.contains(destinationIndex) else {
+            return
+        }
+
+        temporaryControlArrangement.swapAt(sourceIndex, destinationIndex)
+        saveToStorage()
+    }
+
     private func saveToStorage() {
         let perPage = Constants.controlsPerPage
         var controlArrangements: [ControlArrangement] = []

@@ -15,4 +15,7 @@ protocol MainCameraViewOutputProtocol: AnyObject {
     func onViewDidAppear()
     func onViewDidDisappear()
     func didSetupCameraLayer()
+    func didTapControl(at index: Int)
+    func didMoveControl(from sourceIndex: Int, to destinationIndex: Int)
+    func didDropControlToTrash(at index: Int)
 }

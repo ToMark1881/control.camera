@@ -13,4 +13,5 @@ protocol MainCameraViewInputProtocol: BaseViewControllerProtocol {
     func setupDock(with sections: [CollectionSectionModel])
 
     func setCaptureAnimation(active: Bool)
+    func setArrangeMode(active: Bool)
 }
