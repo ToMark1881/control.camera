@@ -211,8 +211,29 @@ open class AlignedCollectionViewFlowLayout: UICollectionViewFlowLayout {
         return layoutAttributesObjects
     }
     
+    override open func shouldInvalidateLayout(forBoundsChange newBounds: CGRect) -> Bool {
+        return isResize(newBounds) || super.shouldInvalidateLayout(forBoundsChange: newBounds)
+    }
+    
+    /// The item sizes and spacing come from the delegate and depend on the collection view size.
+    /// By default the flow layout does not ask for them again when the bounds change.
+    override open func invalidationContext(forBoundsChange newBounds: CGRect) -> UICollectionViewLayoutInvalidationContext {
+        let context = super.invalidationContext(forBoundsChange: newBounds)
+        
+        if isResize(newBounds), let flowContext = context as? UICollectionViewFlowLayoutInvalidationContext {
+            flowContext.invalidateFlowLayoutDelegateMetrics = true
+            flowContext.invalidateFlowLayoutAttributes = true
+        }
+        
+        return context
+    }
+    
     
     // MARK: - 👷 Private layout helpers
+    
+    private func isResize(_ newBounds: CGRect) -> Bool {
+        return newBounds.size != collectionView?.bounds.size
+    }
     
     /// Sets the frame for the passed layout attributes object by calling the `layoutAttributesForItem(at:)` function.
     private func setFrame(forLayoutAttributes layoutAttributes: UICollectionViewLayoutAttributes) {

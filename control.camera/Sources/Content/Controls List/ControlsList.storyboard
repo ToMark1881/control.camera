@@ -87,7 +87,7 @@
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
-                            <constraint firstItem="3BC-qP-CL6" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="0L7-1N-GdZ"/>
+                            <constraint firstItem="3BC-qP-CL6" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="0L7-1N-GdZ"/>
                             <constraint firstItem="dce-Zf-zzF" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="20" id="MfR-vz-mIy"/>
                             <constraint firstItem="3BC-qP-CL6" firstAttribute="top" secondItem="dce-Zf-zzF" secondAttribute="bottom" constant="20" id="OR4-wK-uzC"/>
                             <constraint firstItem="dce-Zf-zzF" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="QOI-OU-Jsk"/>

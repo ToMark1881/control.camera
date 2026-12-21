@@ -36,7 +36,8 @@ final class PaywallGateViewController: BaseViewController {
 
     /// The height the sheet needs to show the whole content
     var preferredSheetHeight: CGFloat {
-        let width = view.bounds.width > 0 ? view.bounds.width : UIScreen.main.bounds.width
+        // The content is as wide as the safe area: a side system bar makes it narrower
+        let width = view.bounds.inset(by: view.safeAreaInsets).width
         let targetSize = CGSize(width: width, height: UIView.layoutFittingCompressedSize.height)
 
         return contentView.systemLayoutSizeFitting(targetSize,

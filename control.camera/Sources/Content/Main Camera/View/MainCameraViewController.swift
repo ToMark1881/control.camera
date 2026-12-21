@@ -58,6 +58,12 @@ class MainCameraViewController: BaseViewController {
     /// The grid slot to highlight once the pager has scrolled to its page
     private var pendingHighlightIndex: Int?
 
+    /// The pager size the current page offset is set for
+    private var pagerSize = CGSize.zero
+
+    /// The focus indicator in fractions of the camera frame: the frame resizes with the screen
+    private var focusIndicator: (unitPoint: CGPoint, isLocked: Bool)?
+
     var cameraContainerAspectRatioConstraint: NSLayoutConstraint!
 
     /// A wheel drag at the bottom edge must not start a system gesture
@@ -97,6 +103,12 @@ class MainCameraViewController: BaseViewController {
         output.onViewDidLoad()
     }
     
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+
+        updatePagerSizeIfNeeded()
+    }
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         output.onViewWillAppear()
@@ -121,7 +133,8 @@ class MainCameraViewController: BaseViewController {
 extension MainCameraViewController: UICollectionViewDelegate { 
     
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
-        guard scrollView === collectionView else { return }
+        // While the pager is being resized its offset does not match the page yet
+        guard scrollView === collectionView, scrollView.bounds.size == pagerSize else { return }
 
         let offSet = scrollView.contentOffset.x
         let width = scrollView.frame.width
@@ -207,8 +220,12 @@ extension MainCameraViewController: MainCameraViewInputProtocol {
     }
 
     func setFocusIndicator(at point: CGPoint?, isLocked: Bool) {
-        let pagePoint = point.map({ cameraContainerView.convert($0, to: shootPageView) })
-        shootPageView.setFocusIndicator(at: pagePoint, isLocked: isLocked)
+        let frameSize = cameraContainerView.bounds.size
+
+        focusIndicator = point.map {
+            (CGPoint(x: $0.x / frameSize.width, y: $0.y / frameSize.height), isLocked)
+        }
+        placeFocusIndicator()
     }
 
     func setLastPhoto(_ image: UIImage?) {
@@ -271,7 +288,7 @@ private extension MainCameraViewController {
         // The page indicator sits between the grid and the dock
         view.addSubview(pageControl)
         pageControl.ezl.topToBottom(of: collectionView)
-        pageControl.ezl.centerXToSuperview()
+        pageControl.ezl.centerX(to: collectionView)
 
         view.addSubview(dockCollectionView)
         dockCollectionView.ezl.topToBottom(of: pageControl, offset: 6)
@@ -374,6 +391,45 @@ private extension MainCameraViewController {
         ShutterButtonCollectionViewCell.registerFor(collectionView: dockCollectionView)
     }
     
+}
+
+// MARK: - Pager size
+private extension MainCameraViewController {
+
+    /// Folding the device or moving the system bar resizes the pager:
+    /// the offset of the current page has to follow the new width
+    func updatePagerSizeIfNeeded() {
+        guard collectionView.bounds.size != pagerSize else { return }
+
+        let page = pageControl.currentPage
+        pagerSize = collectionView.bounds.size
+
+        collectionView.layoutIfNeeded()
+        collectionView.contentOffset = CGPoint(x: CGFloat(page) * pagerSize.width, y: 0)
+
+        if focusIndicator != nil {
+            cameraContainerContainer.layoutIfNeeded()
+            placeFocusIndicator()
+        }
+    }
+
+    func placeFocusIndicator() {
+        guard let focusIndicator = focusIndicator else {
+            shootPageView.setFocusIndicator(at: nil, isLocked: false)
+            return
+        }
+
+        let frameSize = cameraContainerView.bounds.size
+        let framePoint = CGPoint(x: focusIndicator.unitPoint.x * frameSize.width,
+                                 y: focusIndicator.unitPoint.y * frameSize.height)
+        let point = cameraContainerView.convert(framePoint, to: view)
+
+        // The Shoot page fills the pager, but it can be scrolled away at the moment
+        shootPageView.setFocusIndicator(at: CGPoint(x: point.x - collectionView.frame.minX,
+                                                    y: point.y - collectionView.frame.minY),
+                                        isLocked: focusIndicator.isLocked)
+    }
+
 }
 
 // MARK: - Shoot page
@@ -560,9 +616,9 @@ private extension MainCameraViewController {
         var direction = 0
 
         if let location = location {
-            if location.x < ArrangeConstants.pageFlipEdgeWidth {
+            if location.x < collectionView.frame.minX + ArrangeConstants.pageFlipEdgeWidth {
                 direction = -1
-            } else if location.x > view.bounds.width - ArrangeConstants.pageFlipEdgeWidth {
+            } else if location.x > collectionView.frame.maxX - ArrangeConstants.pageFlipEdgeWidth {
                 direction = 1
             }
         }

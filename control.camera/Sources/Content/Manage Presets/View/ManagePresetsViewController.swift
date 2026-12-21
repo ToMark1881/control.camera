@@ -139,17 +139,19 @@ private extension ManagePresetsViewController {
 
     func setupLayout() {
         titleLabel.ezl.topToSuperview(offset: Constants.titleTopOffset, usingSafeArea: true)
-        titleLabel.ezl.horizontalToSuperview(insets: .horizontal(Constants.horizontalInset))
+        titleLabel.ezl.horizontalToSuperview(insets: .horizontal(Constants.horizontalInset), usingSafeArea: true)
 
         subtitleLabel.ezl.topToBottom(of: titleLabel, offset: Constants.subtitleTopOffset)
-        subtitleLabel.ezl.horizontalToSuperview(insets: .horizontal(Constants.horizontalInset))
+        subtitleLabel.ezl.horizontalToSuperview(insets: .horizontal(Constants.horizontalInset), usingSafeArea: true)
 
         presetsTableView.ezl.topToBottom(of: subtitleLabel, offset: Constants.tableTopOffset)
-        presetsTableView.ezl.horizontalToSuperview()
+        presetsTableView.ezl.horizontalToSuperview(usingSafeArea: true)
         presetsTableView.ezl.bottomToKeyboard(of: view)
 
         emptyStateView.ezl.center(in: presetsTableView)
-        emptyStateView.ezl.leadingToSuperview(offset: Constants.horizontalInset, relation: .greaterThanOrEqual)
+        emptyStateView.ezl.leadingToSuperview(offset: Constants.horizontalInset,
+                                              relation: .greaterThanOrEqual,
+                                              usingSafeArea: true)
     }
 
     /// The card being renamed stays bright, the others step back

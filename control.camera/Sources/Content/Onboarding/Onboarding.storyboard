@@ -29,7 +29,7 @@
                                 <rect key="frame" x="0.0" y="94" width="349" height="682"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kwc-Yn-jYX" userLabel="Main View">
-                                        <rect key="frame" x="0.0" y="0.0" width="349" height="682.66666666666663"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="349" height="682"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="J8C-lu-g6m">
                                                 <rect key="frame" x="20" y="39.999999999999993" width="309" height="67.333333333333314"/>
@@ -38,7 +38,7 @@
                                                         <string key="content">Welcome to 
 </string>
                                                         <attributes>
-                                                            <color key="NSColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="NSColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <font key="NSFont" size="28" name="TouchSansOne-SemiBold"/>
                                                             <font key="NSOriginalFont" metaFont="system" size="28"/>
                                                         </attributes>
@@ -66,13 +66,13 @@
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <collectionView contentMode="scaleToFill" pagingEnabled="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="ccH-Jt-bWW">
-                                                <rect key="frame" x="20" y="287.66666666666669" width="309" height="120"/>
+                                                <rect key="frame" x="20" y="287.66666666666669" width="309" height="110"/>
                                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
-                                                    <constraint firstAttribute="height" constant="120" id="dns-Ve-QFF"/>
+                                                    <constraint firstAttribute="height" constant="110" id="dns-Ve-QFF"/>
                                                 </constraints>
                                                 <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="0.0" minimumInteritemSpacing="0.0" id="yfo-tR-B8p" customClass="AlignedCollectionViewFlowLayout" customModule="Staging" customModuleProvider="target">
-                                                    <size key="itemSize" width="128" height="128"/>
+                                                    <size key="itemSize" width="110" height="110"/>
                                                     <size key="headerReferenceSize" width="0.0" height="0.0"/>
                                                     <size key="footerReferenceSize" width="0.0" height="0.0"/>
                                                     <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
@@ -80,7 +80,7 @@
                                                 <cells/>
                                             </collectionView>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FfZ-je-1I0">
-                                                <rect key="frame" x="20" y="431.66666666666663" width="309" height="65"/>
+                                                <rect key="frame" x="20" y="421.66666666666663" width="309" height="65"/>
                                                 <string key="text">• Each state can be saved as a new camera preset to use it later. 
 • Get more modules in PRO version.</string>
                                                 <fontDescription key="fontDescription" name="TouchSansOne-Regular" family="Touch Sans One" pointSize="18"/>
@@ -88,7 +88,7 @@
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HJ6-FT-mq6" customClass="ControlCameraButton" customModule="Staging" customModuleProvider="target">
-                                                <rect key="frame" x="34.666666666666657" y="612.66666666666663" width="280" height="50"/>
+                                                <rect key="frame" x="34.666666666666657" y="612" width="280" height="50"/>
                                                 <color key="backgroundColor" name="control.yellow"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="50" id="1x9-j8-Q3l"/>
@@ -104,7 +104,7 @@
                                                 </connections>
                                             </button>
                                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="t6z-bD-L8Q">
-                                                <rect key="frame" x="80" y="516.66666666666663" width="189" height="72"/>
+                                                <rect key="frame" x="80" y="506.66666666666663" width="189" height="72"/>
                                                 <subviews>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="e7B-aQ-iQG">
                                                         <rect key="frame" x="0.0" y="0.0" width="189" height="32"/>
