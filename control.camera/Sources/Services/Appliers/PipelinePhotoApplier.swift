@@ -127,7 +127,10 @@ class PipelinePhotoApplier: CameraStepByStepPostApplier {
         var outputType = CGImageSourceGetType(imageSource)
 
         if let rawData = capture.rawData {
-            source = .sceneLinear(try developRAW(rawData))
+            // The dials are set by the preview, and its frames already have
+            // the tone of the camera. RAW gets the same tone first, so
+            // the film lands on it the way the user saw it
+            source = .displayReferred(PipelineKernels.srgbCodes(try developRAW(rawData)), transfer: .sRGB)
             // The rendered content of an edit must be a regular photo file
             outputType = UTType.jpeg.identifier as CFString
             properties[kCGImageDestinationLossyCompressionQuality] = Constants.renderedRAWQuality
@@ -208,23 +211,11 @@ private extension PipelinePhotoApplier {
         }
     }
 
-    /// Scene-linear image in the working space of the pipeline context
+    /// The system's own rendering of RAW, linear in the working space of
+    /// the pipeline context. Its default settings stay as they are: they hold
+    /// the tone curve and the gain map that ProRAW, stored dark, relies on
     func developRAW(_ data: Data) throws -> CIImage {
-        guard let filter = CIRAWFilter(imageData: data, identifierHint: nil) else {
-            throw RenderError.cannotDevelopRAW
-        }
-
-        // No tone curve and no gamut compression: the pipeline expects
-        // scene light and shapes it itself. Assumptions, to be tuned on
-        // a device against the look of the preview
-        filter.boostAmount = 0
-        filter.isGamutMappingEnabled = false
-
-        if filter.isLocalToneMapSupported {
-            filter.localToneMapAmount = 0
-        }
-
-        guard let image = filter.outputImage else {
+        guard let image = CIRAWFilter(imageData: data, identifierHint: nil)?.outputImage else {
             throw RenderError.cannotDevelopRAW
         }
 

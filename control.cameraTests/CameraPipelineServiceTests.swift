@@ -234,6 +234,48 @@ final class CameraPipelineServiceTests: XCTestCase {
         }
     }
 
+    /// One scene in three formats must look the same, with a film or without.
+    /// ProRAW is stored dark and carries a gain map that brings the light back
+    func testFormatsOfOneSceneMatch() throws {
+        let applier = PipelinePhotoApplier()
+        applier.pipelineService = service
+
+        let sRGB = try XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
+
+        for level in [0.1, 0.2, 0.5] {
+            let raw = TestDNG.make(level: level)
+            let proRAW = TestDNG.make(level: level / 5, gain: 5)
+            // Stands in for the file the camera processes itself
+            let processed = try XCTUnwrap(CIContext().jpegRepresentation(of: XCTUnwrap(CIImage(data: raw)),
+                                                                         colorSpace: sRGB))
+
+            for look in [nil, PipelineLook.golden200] {
+                var settings = PipelineSettings()
+                settings.recipe.look = look
+
+                let expected = try editedLevel(of: .init(processedData: processed, rawData: nil), settings, applier)
+                let message = "\(level), \(look?.rawValue ?? "no film")"
+
+                XCTAssertEqual(try editedLevel(of: .init(processedData: nil, rawData: raw), settings, applier),
+                               expected, accuracy: 3, "RAW \(message)")
+                XCTAssertEqual(try editedLevel(of: .init(processedData: nil, rawData: proRAW), settings, applier),
+                               expected, accuracy: 12, "ProRAW \(message)")
+            }
+        }
+    }
+
+    /// The green code in the middle of the edited photo, 0...255
+    private func editedLevel(of capture: PipelinePhotoApplier.Capture,
+                             _ settings: PipelineSettings,
+                             _ applier: PipelinePhotoApplier) throws -> Int {
+        let edited = try applier.renderEdit(of: capture, settings: settings)
+        let codes = try XCTUnwrap(CIImage(data: edited, options: [.colorSpace: NSNull()]))
+        let pixels = TestImage.render(codes, with: service.context)
+        let center = pixels[(Int(codes.extent.height) / 2) * Int(codes.extent.width) + Int(codes.extent.width) / 2]
+
+        return Int((center.y * 255).rounded())
+    }
+
     func testFrameAndBlackWhiteWorkOnCodes() throws {
         let frameColor = try XCTUnwrap(CGColor(colorSpace: XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB)),
                                                components: [0.5, 0.25, 0.75, 1]))
