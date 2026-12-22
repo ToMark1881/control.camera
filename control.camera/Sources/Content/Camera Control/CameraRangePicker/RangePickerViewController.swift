@@ -23,27 +23,42 @@ class RangePickerViewController: BaseViewController {
     
     private enum Constants {
         static let valueFontSize: CGFloat = 16.0
+
+        /// The lines of the drum are closer than the rows of the old picker:
+        /// one line has to stay exactly under the finger
+        static let minimumLineSpacing: CGFloat = 8.0
+        static let lineSpacing: CGFloat = 13.0
+        /// A few big steps, like Form or Lens
+        static let coarseElementHeight: CGFloat = 50.0
+        static let coarseLineSpacing: CGFloat = 20.0
     }
     
     // MARK: - UI Elements
     
-    private let valueLabel = UILabel()
+    let valueLabel = UILabel()
+
+    // MARK: - Private variables
     
-    private var initialCenter = CGPoint(x: 0, y: 0)
-    private var initialRow: Int = 0
+    private lazy var panGestureRecognizer = UIPanGestureRecognizer(target: self, action: #selector(didChangePan))
     
     private var preselectedRow: Int?
-    
-    private var selectedRow: Int = 0 {
-        didSet(oldValue) {
-            if oldValue != selectedRow {
-                TapticEngineGenerator.generateFeedback(.light)
-                let value = dataSource.rangePickerView(self, titleForRow: selectedRow)
-                valueLabel.text = value
-                
-                delegate?.rangePickerView(self, willSelectRow: selectedRow)
-            }
-        }
+    private var defaultValue: String?
+    private var isDefaultValuePresented = false
+
+    private var rowsCount: Int {
+        return dataSource.rangePickerView(numbersOfRowsForRangePicker: self)
+    }
+
+    /// The row of the default value. "A 1/250" is the row "1/250"
+    private var defaultRow: Int? {
+        guard let title = defaultValue?.components(separatedBy: " ").last else { return nil }
+
+        return (0..<rowsCount).first(where: { dataSource.rangePickerView(self, titleForRow: $0) == title })
+    }
+
+    /// Where the scale starts from while the default value is presented
+    private var startRow: Int {
+        return defaultRow ?? preselectedRow ?? 0
     }
     
     // MARK: - Public
@@ -51,9 +66,16 @@ class RangePickerViewController: BaseViewController {
     weak var delegate: RangePickerDelegate?
     weak var dataSource: RangePickerDataSource!
 
+    /// Shows the rows while they change. Has to be set before the view loads
+    var drumView: ControlDrumView!
+
     /// Inverts the pan direction, so values can be changed with
     /// an upward swipe when there is no room below the control
-    var isPanDirectionInverted = false
+    var isPanDirectionInverted = false {
+        didSet {
+            drumView.isDirectionInverted = isPanDirectionInverted
+        }
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -65,27 +87,77 @@ class RangePickerViewController: BaseViewController {
     }
     
     public func reloadData() {
-        let value = dataSource.rangePickerView(self, titleForRow: selectedRow)
-        valueLabel.text = value
+        let elementHeight = dataSource.rangePickerView(self, heightForRow: 0)
+
+        drumView.rowsCount = rowsCount
+        drumView.markedRow = preselectedRow ?? defaultRow
+        drumView.lineSpacing = elementHeight >= Constants.coarseElementHeight
+            ? Constants.coarseLineSpacing
+            : min(max(elementHeight, Constants.minimumLineSpacing), Constants.lineSpacing)
+
+        updateValue()
     }
     
     func preselectRow(at index: Range<Int>.Index) {
         preselectedRow = index
     }
     
+    /// Shows the row that was set outside of the picker, the delegate is not called
     func selectRow(at index: Range<Int>.Index) {
-        selectedRow = index
+        drumView.select(row: index)
+        updateValue()
     }
     
-    func setValueHidden(_ isHidden: Bool) {
-        valueLabel.isHidden = isHidden
+    /// The default value takes the place of the selected row while it is presented
+    func setDefaultValue(_ value: String, isPresented: Bool) {
+        defaultValue = value
+        isDefaultValuePresented = isPresented
+        reloadData()
+
+        if isPresented {
+            drumView.rollBack(to: startRow)
+        }
+    }
+
+    func updateDefaultValue(_ value: String) {
+        defaultValue = value
+        updateValue()
     }
     
     func setEnabled(_ isEnabled: Bool) {
         valueLabel.textColor = isEnabled ? .white : .gray
         view.isUserInteractionEnabled = isEnabled
     }
+
+    // MARK: - Touches
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        // The pager delays the touches: a quick flick can be over already
+        guard panGestureRecognizer.state == .possible else { return }
+
+        prepareDrum()
+        drumView.touchDown()
+    }
+
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        drumView.touchUp()
+    }
+
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        drumView.touchUp()
+    }
     
+}
+
+extension RangePickerViewController: UIGestureRecognizerDelegate {
+
+    /// A horizontal swipe turns the page of the controls
+    func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        let velocity = panGestureRecognizer.velocity(in: view)
+
+        return abs(velocity.y) >= abs(velocity.x)
+    }
+
 }
 
 private extension RangePickerViewController {
@@ -95,9 +167,20 @@ private extension RangePickerViewController {
         valueLabel.textColor = .white
         valueLabel.textAlignment = .center
         
-        let panGestureRecognizer = UIPanGestureRecognizer(target: self, action: #selector(didChangePan))
         panGestureRecognizer.maximumNumberOfTouches = 1
+        // The end of the touch releases the drum
+        panGestureRecognizer.cancelsTouchesInView = false
+        panGestureRecognizer.delegate = self
         view.addGestureRecognizer(panGestureRecognizer)
+
+        drumView.onRowChange = { [weak self] row in
+            self?.didChangeRow(row)
+        }
+        drumView.onSelectionEnd = { [weak self] in
+            guard let self = self else { return }
+
+            self.delegate?.rangePickerView(self, didSelectRow: self.drumView.row)
+        }
     }
     
     func setupSubviews() {
@@ -108,48 +191,47 @@ private extension RangePickerViewController {
         valueLabel.ezl.top(to: view, view.centerYAnchor, offset: BaseSwitchControlViewController.centerSpacing)
         valueLabel.ezl.centerXToSuperview()
     }
+
+    func updateValue() {
+        let value = isDefaultValuePresented
+            ? defaultValue
+            : dataSource.rangePickerView(self, titleForRow: drumView.row)
+
+        valueLabel.text = value
+        drumView.setCallout(value: value)
+    }
+
+    /// The scale starts from the value that the camera has set itself
+    func prepareDrum() {
+        TapticEngineGenerator.prepareTick()
+
+        if isDefaultValuePresented, !drumView.isActive {
+            drumView.select(row: startRow)
+        }
+    }
+
+    func didChangeRow(_ row: Int) {
+        TapticEngineGenerator.generateTick()
+        isDefaultValuePresented = false
+        updateValue()
+        delegate?.rangePickerView(self, willSelectRow: row)
+    }
     
     @objc func didChangePan(_ sender: UIPanGestureRecognizer) {
-        guard let piece = sender.view else { return }
-        let translation = sender.translation(in: piece.superview)
+        let translation = sender.translation(in: view).y
         
         switch sender.state {
         case .began:
-            initialCenter = piece.center
-            initialRow = preselectedRow ?? selectedRow
-            preselectedRow = nil
-            
+            prepareDrum()
+            drumView.beginDrag(with: translation)
         case .changed:
-            handlePanMovement(for: translation)
-            
+            drumView.drag(to: translation)
         case .ended:
-            handlePanMovement(for: translation)
-            delegate?.rangePickerView(self, didSelectRow: selectedRow)
+            drumView.endDrag(with: sender.velocity(in: view).y)
+        case .cancelled, .failed:
+            drumView.endDrag(with: 0.0)
         default:
             break
-        }
-    }
-    
-    func handlePanMovement(for point: CGPoint) {
-        let step = dataSource.rangePickerView(self, heightForRow: 0)
-        let minRow = 0
-        let maxRow = dataSource.rangePickerView(numbersOfRowsForRangePicker: self) - 1
-        
-        var difference = -(initialCenter.y - point.y)
-
-        if isPanDirectionInverted {
-            difference = -difference
-        }
-
-        let differenceDividedByStep = difference / step
-        let row = Int(differenceDividedByStep.rounded(.toNearestOrAwayFromZero)) + initialRow
-        
-        if row >= maxRow {
-            selectedRow = maxRow
-        } else if row <= minRow {
-            selectedRow = minRow
-        } else {
-            selectedRow = row
         }
     }
     

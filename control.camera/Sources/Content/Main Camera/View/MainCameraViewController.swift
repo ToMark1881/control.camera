@@ -50,6 +50,8 @@ class MainCameraViewController: BaseViewController {
         static let controlPagesCount = 3
         static let controlsPerPage = 3 * 5
         static let highlightDuration: TimeInterval = 1.5
+        static let dimmedAlpha: CGFloat = 0.18
+        static let dimDuration: TimeInterval = 0.2
         static let highlightBorderWidth: CGFloat = 2.0
         /// The corner radius drawn in the control background image, at its original size
         static let controlImageCornerRadius: CGFloat = 10.0
@@ -57,6 +59,9 @@ class MainCameraViewController: BaseViewController {
 
     /// The grid slot to highlight once the pager has scrolled to its page
     private var pendingHighlightIndex: Int?
+
+    /// The controls that gave way to the one that is being turned
+    private var dimmedViews = [UIView]()
 
     /// The pager size the current page offset is set for
     private var pagerSize = CGSize.zero
@@ -273,6 +278,27 @@ extension MainCameraViewController: CameraViewConfiguration {
         }
     }
     
+}
+
+// MARK: - Control adjusting
+extension MainCameraViewController: SwitchControlContainer {
+
+    /// The other controls fade, so the change can be seen on the frame
+    func setAdjusting(_ isAdjusting: Bool, controlView: UIView) {
+        let previousViews = dimmedViews
+
+        dimmedViews = isAdjusting
+            ? collectionView.visibleCells.map({ $0.contentView }).filter({ !controlView.isDescendant(of: $0) })
+            : []
+
+        UIView.animate(withDuration: PagerConstants.dimDuration,
+                       delay: 0.0,
+                       options: [.beginFromCurrentState, .allowUserInteraction]) {
+            previousViews.forEach({ $0.alpha = 1.0 })
+            self.dimmedViews.forEach({ $0.alpha = PagerConstants.dimmedAlpha })
+        }
+    }
+
 }
 
 private extension MainCameraViewController {

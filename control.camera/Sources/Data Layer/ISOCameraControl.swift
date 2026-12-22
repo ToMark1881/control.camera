@@ -35,7 +35,7 @@ class ISOCameraControl: CameraControl {
     }
     
     var defaultIndex: Range<Int>.Index? {
-        return allISOArray.firstIndex(where: { $0 == 400 })
+        return availableISOArray.firstIndex(where: { $0 == 400 })
     }
     
     var isoType: ISOType

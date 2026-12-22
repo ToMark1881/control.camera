@@ -38,6 +38,7 @@ class ActionSwitchControlViewController: BaseSwitchControlViewController {
         
         setupLabel(switchValueLabel)
         switchValueLabel.numberOfLines = 0
+        drumView.fadingViews.append(switchValueLabel)
         
         arrangeButton.addAction(UIAction { [weak self] _ in self?.output.onArrangeButtonTap() }, for: .touchUpInside)
     }
@@ -61,7 +62,7 @@ class ActionSwitchControlViewController: BaseSwitchControlViewController {
 extension ActionSwitchControlViewController: ActionSwitchControlViewInputProtocol {
     
     func update(with props: ActionSwitchViewProps) {
-        switchNameLabel.text = props.title
+        setTitle(props.title)
         switchValueLabel.text = props.description
     }
     
@@ -85,7 +86,7 @@ extension ActionSwitchControlViewController: ActionSwitchControlViewInputProtoco
     }
     
     func updateTitle(_ title: String) {
-        switchNameLabel.text = title
+        setTitle(title)
     }
     
 }
@@ -100,6 +101,7 @@ private extension ActionSwitchControlViewController {
     @objc func didTapOnSwitch(_ sender: UITapGestureRecognizer) {
         guard sender.state == .ended else { return }
         
+        drumView.click()
         output.didTapOnSwitch()
     }
     

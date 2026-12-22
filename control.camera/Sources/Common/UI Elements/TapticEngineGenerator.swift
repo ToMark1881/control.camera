@@ -28,7 +28,22 @@ enum TapticEngineFeedbackType {
 }
 
 class TapticEngineGenerator {
-            
+
+    /// The softest tap of the system that can still be felt. To be tuned on a device
+    private static let tickIntensity: CGFloat = 0.4
+    private static let tickGenerator = UIImpactFeedbackGenerator(style: .soft)
+
+    /// Wakes the engine up, so the first tick is not late
+    class func prepareTick() {
+        tickGenerator.prepare()
+    }
+
+    /// One line of a control scale. Call it on the main thread
+    class func generateTick() {
+        tickGenerator.impactOccurred(intensity: tickIntensity)
+        tickGenerator.prepare()
+    }
+
     class func generateFeedback(_ style: TapticEngineFeedbackStyle) {
         if #available(iOS 10.0, *) {
             var feedbackType = UIImpactFeedbackGenerator.FeedbackStyle.light

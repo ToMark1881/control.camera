@@ -54,8 +54,8 @@
           "kind": "folder",
           "path": "Secrets",
           "target-membership": [
-            "control.camera",
             "Staging",
+            "control.camera",
           ],
           "membership-exceptions": [
             {
@@ -70,8 +70,7 @@
               ],
             },
           ],
-        },
-        {
+        }, {
           "kind": "group",
           "path": "Assets",
           "children": [
@@ -1636,6 +1635,12 @@
                         "Staging/compile-sources",
                       ],
                     }, {
+                      "path": "ControlDrumView.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
                       "path": "EmptyControl.swift",
                       "target-membership": [
                         "control.camera/compile-sources",
@@ -2614,6 +2619,7 @@
         { "path": "AnalyticsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "FilmPresetsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "LibraryStripLayoutTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "ControlDrumViewTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "PhotoTimelineTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "PhotoDetailsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
       ],
@@ -2674,7 +2680,7 @@
           "$(inherited)",
           "@executable_path/Frameworks",
         ],
-        "MARKETING_VERSION": "1.0",
+        "MARKETING_VERSION": "1.1",
         "PRODUCT_BUNDLE_IDENTIFIER": "tomark.controlcamera",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "PROVISIONING_PROFILE_SPECIFIER": "",
@@ -2728,7 +2734,7 @@
           "$(inherited)",
           "@executable_path/Frameworks",
         ],
-        "MARKETING_VERSION": "1.0",
+        "MARKETING_VERSION": "1.1",
         "OTHER_SWIFT_FLAGS": "$(inherited) -D DEBUG",
         "PRODUCT_BUNDLE_IDENTIFIER": "tomark.controlcamera.staging",
         "PRODUCT_NAME": "$(TARGET_NAME)",

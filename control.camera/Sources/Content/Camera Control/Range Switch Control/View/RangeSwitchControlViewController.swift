@@ -39,7 +39,7 @@ class RangeSwitchControlViewController: RangePickerSwitchControlViewController {
 extension RangeSwitchControlViewController: RangeSwitchControlViewInputProtocol {
     
     func update(with props: RangeSwitchViewProps) {
-        switchNameLabel.text = props.title
+        setTitle(props.title)
         rangeData = props.array
         elementHeight = props.elementHeight
         
@@ -59,7 +59,7 @@ extension RangeSwitchControlViewController: RangeSwitchControlViewInputProtocol 
     }
     
     func updateTitle(_ title: String) {
-        switchNameLabel.text = title
+        setTitle(title)
     }    
     
 }

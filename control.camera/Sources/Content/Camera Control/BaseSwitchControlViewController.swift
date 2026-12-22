@@ -6,6 +6,12 @@
 import EZLayout
 import UIKit
 
+/// The screen with the controls
+protocol SwitchControlContainer where Self: UIViewController {
+    /// The user has started or finished turning the control
+    func setAdjusting(_ isAdjusting: Bool, controlView: UIView)
+}
+
 /// The parts that every control has: the frame, the lines, the title and the arrange button.
 /// The setup methods are called in `viewDidLoad`, subclasses add their own parts to them
 class BaseSwitchControlViewController: BaseViewController {
@@ -30,6 +36,7 @@ class BaseSwitchControlViewController: BaseViewController {
     /// Has to stay the first image of the view: the highlight and the PRO badge look for it there
     let frameImageView = UIImageView(image: UIImage(named: "Control Background (no lines)"))
     let linesImageView = UIImageView(image: UIImage(named: "Control Interactive Lines"))
+    let drumView = ControlDrumView()
     let switchNameLabel = UILabel()
 
     // MARK: - SwitchControlArrangeable
@@ -51,6 +58,17 @@ class BaseSwitchControlViewController: BaseViewController {
         setupLayout()
     }
 
+    override func didMove(toParent parent: UIViewController?) {
+        super.didMove(toParent: parent)
+
+        drumView.calloutHostView = parent?.view
+    }
+
+    func setTitle(_ title: String) {
+        switchNameLabel.text = title
+        drumView.setTitle(title)
+    }
+
     // MARK: - Setup
 
     func setupUI() {
@@ -64,6 +82,14 @@ class BaseSwitchControlViewController: BaseViewController {
         switchNameLabel.adjustsFontSizeToFitWidth = true
         switchNameLabel.minimumScaleFactor = Constants.titleMinimumScaleFactor
 
+        drumView.restView = linesImageView
+        drumView.fadingViews = [frameImageView, switchNameLabel]
+        drumView.onAdjustingChange = { [weak self] isAdjusting in
+            guard let self = self else { return }
+
+            (self.parent as? SwitchControlContainer)?.setAdjusting(isAdjusting, controlView: self.view)
+        }
+
         arrangeButton.isHidden = true
         arrangeButton.contentHorizontalAlignment = .fill
         arrangeButton.contentVerticalAlignment = .fill
@@ -73,6 +99,7 @@ class BaseSwitchControlViewController: BaseViewController {
     func setupSubviews() {
         view.addSubview(frameImageView)
         view.addSubview(linesImageView)
+        view.addSubview(drumView)
         view.addSubview(switchNameLabel)
         view.addSubview(arrangeButton)
     }
@@ -85,6 +112,7 @@ class BaseSwitchControlViewController: BaseViewController {
         frameImageView.ezl.aspectRatio(1.0, priority: Constants.yieldingPriority)
 
         linesImageView.ezl.edges(to: frameImageView)
+        drumView.ezl.edges(to: frameImageView)
 
         switchNameLabel.ezl.top(to: view, offset: Constants.titleMinimumTopOffset, relation: .greaterThanOrEqual)
         switchNameLabel.ezl.bottom(to: view, view.centerYAnchor, offset: -Self.centerSpacing)

@@ -34,6 +34,7 @@ class SimpleSwitchControlViewController: BaseSwitchControlViewController {
         
         setupLabel(switchValueLabel)
         switchValueLabel.numberOfLines = 0
+        drumView.fadingViews.append(switchValueLabel)
         
         arrangeButton.addAction(UIAction { [weak self] _ in self?.output.onArrangeButtonTap() }, for: .touchUpInside)
     }
@@ -57,8 +58,9 @@ class SimpleSwitchControlViewController: BaseSwitchControlViewController {
 extension SimpleSwitchControlViewController: SimpleSwitchControlViewInputProtocol {
     
     func update(with props: SimpleSwitchViewProps) {
-        switchNameLabel.text = props.title
+        setTitle(props.title)
         switchValueLabel.text = props.currentValue
+        drumView.setCallout(value: props.currentValue)
     }
     
     func setEnabled(_ isEnabled: Bool) {
@@ -76,7 +78,7 @@ extension SimpleSwitchControlViewController: SimpleSwitchControlViewInputProtoco
     }
     
     func updateTitle(_ title: String) {
-        switchNameLabel.text = title
+        setTitle(title)
     }
     
 }
@@ -94,12 +96,14 @@ private extension SimpleSwitchControlViewController {
     @objc func didTapOnSwitch(_ sender: UITapGestureRecognizer) {
         guard sender.state == .ended else { return }
         
+        drumView.click()
         output.didChangeSimpleSwitchValue()
     }
     
     @objc func didPanOnSwitch(_ sender: UIPanGestureRecognizer) {
         guard sender.state == .ended else { return }
         
+        drumView.click()
         output.didChangeSimpleSwitchValue()
     }
     

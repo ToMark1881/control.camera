@@ -21,6 +21,13 @@ class RangePickerSwitchControlViewController: BaseSwitchControlViewController {
 
     // MARK: - Setup
 
+    override func setupUI() {
+        super.setupUI()
+
+        rangePickerView.drumView = drumView
+        drumView.fadingViews.append(rangePickerView.valueLabel)
+    }
+
     override func setupSubviews() {
         super.setupSubviews()
 

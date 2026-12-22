@@ -38,7 +38,7 @@ class ArraySwitchControlViewController: RangePickerSwitchControlViewController {
 extension ArraySwitchControlViewController: ArraySwitchControlViewInputProtocol {
     
     func update(with props: ArraySwitchViewProps) {
-        switchNameLabel.text = props.title
+        setTitle(props.title)
         rangeData = props.array
         elementHeight = props.elementHeight
 
@@ -58,7 +58,7 @@ extension ArraySwitchControlViewController: ArraySwitchControlViewInputProtocol 
     }
     
     func updateTitle(_ title: String) {
-        switchNameLabel.text = title
+        setTitle(title)
     }
     
 }
