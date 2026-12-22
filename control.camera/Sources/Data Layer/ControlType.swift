@@ -146,7 +146,9 @@ enum ControlType: String, CaseIterable, Codable {
     }
 
     /// Controls available only with the PRO subscription
-    static let proControlTypes: [ControlType] = [.red, .green, .blue, .noise]
+    static let proControlTypes: [ControlType] = [.red, .green, .blue, .noise, .grainSize,
+                                                 .gamma, .shoulder, .lift, .chrome, .look,
+                                                 .bloom, .bloomLevel, .halation, .format]
 
     var isProControl: Bool {
         return ControlType.proControlTypes.contains(self)

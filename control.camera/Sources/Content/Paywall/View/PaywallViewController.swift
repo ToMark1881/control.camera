@@ -25,6 +25,7 @@ final class PaywallViewController: BaseViewController {
                                                   fontSize: Constants.brandBadgeFontSize)
     private let titleLabel = UILabel()
     private let subtitleLabel = UILabel()
+    private let tilesScrollView = UIScrollView()
     private let tilesStackView = UIStackView()
     private let plansTitleLabel = UILabel()
     private let plansStackView = UIStackView()
@@ -56,7 +57,7 @@ extension PaywallViewController: PaywallViewInput {
     func update(with properties: PaywallViewProperties) {
         subtitleLabel.text = properties.subtitle
 
-        rebuildTiles(with: properties.proControlTitles)
+        rebuildTiles(with: properties.proFeatureTitles)
         rebuildPlans(with: properties.plans)
 
         purchaseButton.setTitle(properties.purchaseTitle, for: .normal)
@@ -98,7 +99,10 @@ private extension PaywallViewController {
         static let titleTopOffset: CGFloat = 12.0
         static let subtitleTopOffset: CGFloat = 12.0
         static let tilesTopOffset: CGFloat = 28.0
-        static let tileHeight: CGFloat = 80.0
+        /// Leaves a part of the next tile at the edge of any iPhone,
+        /// so it is clear that the strip scrolls
+        static let tileSize = CGSize(width: 72.0, height: 72.0)
+        static let tilesSpacing: CGFloat = 10.0
         static let plansTitleTopOffset: CGFloat = 36.0
         static let plansTopOffset: CGFloat = 12.0
         static let planHeight: CGFloat = 104.0
@@ -154,9 +158,11 @@ private extension PaywallViewController {
         subtitleLabel.font = .touchSans(weight: .regular, size: 14.0)
         subtitleLabel.numberOfLines = 0
 
+        tilesScrollView.showsHorizontalScrollIndicator = false
+        tilesScrollView.contentInset = .horizontal(Constants.horizontalInset)
+
         tilesStackView.axis = .horizontal
-        tilesStackView.spacing = Constants.gridSpacing
-        tilesStackView.distribution = .fillEqually
+        tilesStackView.spacing = Constants.tilesSpacing
 
         plansTitleLabel.text = "Choose a plan"
         plansTitleLabel.textColor = tertiaryColor
@@ -218,7 +224,7 @@ private extension PaywallViewController {
         contentView.addSubview(brandBadgeView)
         contentView.addSubview(titleLabel)
         contentView.addSubview(subtitleLabel)
-        contentView.addSubview(tilesStackView)
+        contentView.addSubview(tilesScrollView)
         contentView.addSubview(plansTitleLabel)
         contentView.addSubview(plansStackView)
         contentView.addSubview(purchaseButton)
@@ -226,6 +232,8 @@ private extension PaywallViewController {
         contentView.addSubview(legalLabel)
         contentView.addSubview(redeemCodeButton)
         contentView.addSubview(legalLinksStackView)
+
+        tilesScrollView.addSubview(tilesStackView)
 
         legalLinksStackView.addArrangedSubview(privacyPolicyButton)
         legalLinksStackView.addArrangedSubview(termsOfUseButton)
@@ -259,11 +267,14 @@ private extension PaywallViewController {
         subtitleLabel.ezl.topToBottom(of: titleLabel, offset: Constants.subtitleTopOffset)
         subtitleLabel.ezl.horizontalToSuperview(insets: horizontalInsets)
 
-        tilesStackView.ezl.topToBottom(of: subtitleLabel, offset: Constants.tilesTopOffset)
-        tilesStackView.ezl.horizontalToSuperview(insets: horizontalInsets)
-        tilesStackView.ezl.height(Constants.tileHeight)
+        tilesScrollView.ezl.topToBottom(of: subtitleLabel, offset: Constants.tilesTopOffset)
+        tilesScrollView.ezl.horizontalToSuperview()
+        tilesScrollView.ezl.height(Constants.tileSize.height)
 
-        plansTitleLabel.ezl.topToBottom(of: tilesStackView, offset: Constants.plansTitleTopOffset)
+        tilesStackView.ezl.edgesToSuperview()
+        tilesStackView.ezl.heightToSuperview()
+
+        plansTitleLabel.ezl.topToBottom(of: tilesScrollView, offset: Constants.plansTitleTopOffset)
         plansTitleLabel.ezl.horizontalToSuperview(insets: horizontalInsets)
 
         plansStackView.ezl.topToBottom(of: plansTitleLabel, offset: Constants.plansTopOffset)
@@ -303,6 +314,7 @@ private extension PaywallViewController {
     func makeTileView(title: String) -> UIView {
         let tileView = PaywallProTileView()
         tileView.title = title
+        tileView.ezl.width(Constants.tileSize.width, priority: Constants.yieldingPriority)
 
         return tileView
     }

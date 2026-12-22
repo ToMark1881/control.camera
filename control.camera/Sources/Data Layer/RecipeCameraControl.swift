@@ -45,6 +45,11 @@ class RecipeCameraControl: CameraControl {
         return controlValue.range.selected ?? neutralLevel
     }
 
+    /// The level leaves the photo untouched
+    var isNeutral: Bool {
+        return selectedLevel == neutralLevel
+    }
+
     private let neutralLevel: CGFloat
 
     init?(type: ControlType, selected: CGFloat? = nil) {

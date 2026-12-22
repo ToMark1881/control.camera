@@ -187,13 +187,12 @@ private extension PaywallPresenter {
                                                              badge: $0.plan == .yearly ? badge : nil,
                                                              isSelected: $0.plan == selected?.plan) })
 
-        let proControlTitles = ControlType.proControlTypes.map({ $0.title })
-        let subtitle = "\(ListFormatter.localizedString(byJoining: proControlTitles)) dials on your board, "
-            + "plus every PRO control we add."
+        let subtitle = "\(ControlType.proControlTypes.count) PRO controls for your board "
+            + "and \(CameraPreset.films.count) film looks, plus every PRO control we add."
 
         let properties = PaywallViewProperties(gate: gateProperties(),
                                                subtitle: subtitle,
-                                               proControlTitles: proControlTitles,
+                                               proFeatureTitles: ControlType.proControlTypes.map({ $0.title }) + ["Film Looks"],
                                                plans: plans,
                                                purchaseTitle: selected.map({ purchaseTitle(for: $0) }) ?? "Continue",
                                                legalText: selected.map({ legalText(for: $0) }),
@@ -232,25 +231,25 @@ private extension PaywallPresenter {
 
         let lifetimePrice = products.first(where: { $0.plan == .lifetime })?.displayPrice
         let allPlansTitle = lifetimePrice.map({ "All plans · Lifetime \($0)" }) ?? "All plans"
-        let unlocksSuffix = "plus every PRO control we add."
+        let unlocksSuffix = "and \(CameraPreset.films.count) film looks, plus every PRO control we add."
 
         switch gate {
         case .control(let type):
-            let otherTitles = ControlType.proControlTypes.filter({ $0 != type }).map({ $0.title })
+            let otherControlsCount = ControlType.proControlTypes.filter({ $0 != type }).count
 
             return PaywallGateViewProperties(tileTitle: type.title,
                                              title: "\(type.title) is a PRO control",
-                                             description: "Adjust it live in the viewfinder, before you shoot.",
-                                             unlocksText: "PRO also unlocks \(ListFormatter.localizedString(byJoining: otherTitles)), "
+                                             description: type == .format
+                                                ? "Save photos as HEIC, RAW or ProRAW."
+                                                : "Adjust it live in the viewfinder, before you shoot.",
+                                             unlocksText: "PRO also unlocks \(otherControlsCount) more controls "
                                                 + unlocksSuffix,
                                              allPlansTitle: allPlansTitle)
         case .preset:
-            let titles = ControlType.proControlTypes.map({ $0.title })
-
             return PaywallGateViewProperties(tileTitle: "Preset",
                                              title: "This preset uses PRO controls",
                                              description: "It is applied without them until you unlock PRO.",
-                                             unlocksText: "PRO unlocks \(ListFormatter.localizedString(byJoining: titles)), "
+                                             unlocksText: "PRO unlocks \(ControlType.proControlTypes.count) controls "
                                                 + unlocksSuffix,
                                              allPlansTitle: allPlansTitle)
         }

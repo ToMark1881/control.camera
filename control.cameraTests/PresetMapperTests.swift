@@ -63,6 +63,20 @@ final class PresetMapperTests: XCTestCase {
         }
     }
 
+    // MARK: - Recipe dials
+
+    /// A PRO dial is reverted to the base control: if that one were not
+    /// neutral, the revert would open the paywall again
+    func testBaseRecipeControlsAreNeutral() throws {
+        for type in ControlType.recipeControlTypes {
+            let base = try XCTUnwrap(mapper.makeControl(for: type, from: nil) as? RecipeCameraControl)
+            XCTAssertTrue(base.isNeutral, type.rawValue)
+
+            let changed = try XCTUnwrap(mapper.makeControl(for: type, from: .number(3)) as? RecipeCameraControl)
+            XCTAssertFalse(changed.isNeutral, type.rawValue)
+        }
+    }
+
 }
 
 private extension PresetMapperTests {

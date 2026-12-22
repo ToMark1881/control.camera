@@ -26,7 +26,7 @@ struct PaywallViewProperties {
     /// Set only for the compact sheet
     let gate: PaywallGateViewProperties?
     let subtitle: String
-    let proControlTitles: [String]
+    let proFeatureTitles: [String]
     let plans: [PaywallPlanViewProperties]
     let purchaseTitle: String
     let legalText: String?

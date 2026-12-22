@@ -5,9 +5,13 @@
 //  Created by Vladyslav Vdovychenko on 17.03.2024.
 //
 
+import EZLayout
 import UIKit
 
 protocol MainCameraModulesBuilder {
+    /// Applies to the controls that are already built as well
+    var isProBadgeHidden: Bool { get set }
+
     func buildSections(for orderedControls: [ControlType]) -> [CollectionSectionModel]
 }
 
@@ -15,6 +19,15 @@ class MainCameraModulesBuilderImplementation: MainCameraModulesBuilder {
     
     weak var parent: (MainCameraParentDisplayable & SwitchControlModuleOutput)!
     var router: MainCameraRouterInputProtocol!
+
+    var isProBadgeHidden = false {
+        didSet {
+            proBadgeViews.allObjects.forEach({ $0.isHidden = isProBadgeHidden })
+        }
+    }
+
+    /// The badges are owned by the control views
+    private let proBadgeViews = NSHashTable<UIView>.weakObjects()
     
     func buildSections(for orderedControls: [ControlType]) -> [CollectionSectionModel] {
         var sections = [CollectionSectionModel]()
@@ -82,6 +95,10 @@ class MainCameraModulesBuilderImplementation: MainCameraModulesBuilder {
                 viewModel = buildEmptyViewModel(for: index)
             }
             
+            if controlType.isProControl, let containerViewModel = viewModel as? ControlContainerCellViewModel {
+                addProBadge(to: containerViewModel.embeddedView)
+            }
+
             viewModels.append(viewModel)
         }
         
@@ -94,6 +111,34 @@ class MainCameraModulesBuilderImplementation: MainCameraModulesBuilder {
 }
 
 private extension MainCameraModulesBuilderImplementation {
+
+    enum Constants {
+        static let proBadgeText = "PRO"
+        static let proBadgeFontSize: CGFloat = 8.0
+        static let proBadgeInset: CGFloat = 6.0
+    }
+
+    /// The control view has to stay the first subview: the highlight looks for it there
+    func addProBadge(to embeddedView: UIView) {
+        // The grey frame is the first image of every control. It is a square
+        // inside of a wider cell, so the badge goes to its corner. The bottom
+        // one: a long title takes the top on small screens
+        guard let frameView = embeddedView.subviews.first?.subviews.lazy
+            .compactMap({ $0 as? UIImageView }).first else {
+            return
+        }
+
+        let badgeView = PaywallBadgeView(text: Constants.proBadgeText,
+                                         style: .tinted,
+                                         fontSize: Constants.proBadgeFontSize)
+        badgeView.isHidden = isProBadgeHidden
+
+        embeddedView.addSubview(badgeView)
+        badgeView.ezl.bottom(to: frameView, offset: -Constants.proBadgeInset)
+        badgeView.ezl.trailing(to: frameView, offset: -Constants.proBadgeInset)
+
+        proBadgeViews.add(badgeView)
+    }
     
     func buildFlashViewModel(for index: Int) -> CollectionCellViewModel {
         let embeddingView = UIView(frame: CGRect(x: 0, y: 0, width: 120, height: 120))

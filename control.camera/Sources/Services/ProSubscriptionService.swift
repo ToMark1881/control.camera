@@ -49,6 +49,12 @@ enum ProPurchaseResult {
     case unverified
 }
 
+extension Notification.Name {
+    /// Posted on the main thread whenever the entitlement state changes.
+    /// `onEntitlementChange` belongs to the open paywall, this one is for the rest
+    static let proEntitlementDidChange = Notification.Name("proEntitlementDidChange")
+}
+
 protocol ProSubscriptionService: AnyObject {
     /// Cached locally, refreshed from the current entitlements on start
     /// and after every transaction update
@@ -177,6 +183,7 @@ private extension ProSubscriptionServiceImplementation {
 
         if hasChanged {
             onEntitlementChange?()
+            NotificationCenter.default.post(name: .proEntitlementDidChange, object: self)
         }
     }
 

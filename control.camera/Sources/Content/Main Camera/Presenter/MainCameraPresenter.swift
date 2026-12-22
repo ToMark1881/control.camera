@@ -154,6 +154,16 @@ extension MainCameraPresenter: MainCameraViewOutputProtocol {
         camera.settings.logSettings()
         soundService.prepare()
         lastPhotoService.start()
+
+        updateProBadges()
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(updateProBadges),
+                                               name: .proEntitlementDidChange,
+                                               object: nil)
+    }
+
+    @objc private func updateProBadges() {
+        moduleBuilder.isProBadgeHidden = proSubscriptionService.isProUnlocked
     }
     
     func didSetupCameraLayer() {
@@ -782,13 +792,22 @@ private extension MainCameraPresenter {
             return noiseControl.isActive
         case let colorCorrectionControl as ColorCorrectionCameraControl:
             return !colorCorrectionControl.isNeutral
+        case let recipeControl as RecipeCameraControl:
+            return !recipeControl.isNeutral
+        case let formatControl as FormatCameraControl:
+            return formatControl.photoFormat != .jpeg
         default:
             return false
         }
     }
 
     func revertProControl(_ control: CameraControl) {
-        guard let baseControl = presetMapper.makeControl(for: control.controlType, from: nil) else {
+        // The format is not a part of a preset, so the mapper does not make it
+        let baseControl = control is FormatCameraControl
+            ? FormatCameraControl()
+            : presetMapper.makeControl(for: control.controlType, from: nil)
+
+        guard let baseControl = baseControl else {
             return
         }
 
@@ -984,6 +1003,8 @@ private extension MainCameraPresenter {
             updateWhiteBalance(whiteBalanceModuleInput, with: control)
         case .whiteBalancePreset:
             updateWhiteBalance(whiteBalancePresetModuleInput, with: control)
+        case .format:
+            formatModuleInput?.updateSwitch(for: control)
         case .frame:
             frameModuleInput?.updateSwitch(for: control)
         case .borderColor:
