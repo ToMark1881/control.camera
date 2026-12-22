@@ -1,10 +1,9 @@
 /* Colours from the app: white on black, control.yellow for accents. Paper sections follow the App Store screenshots. */
-@font-face { font-family: "Touch Sans One"; font-weight: 700; font-display: swap; src: url(/fonts/TouchSansOne-Bold.ttf) format("truetype"); }
-@font-face { font-family: "Touch Sans One"; font-weight: 400; font-display: swap; src: url(/fonts/TouchSansOne-Light.ttf) format("truetype"); }
+@font-face { font-family: "Geist"; font-weight: 100 900; font-display: swap; src: url(/fonts/Geist-Variable.woff2) format("woff2"); }
 :root { color-scheme: dark; --lime: #cfff5e; --dim: #a6a6a6; --line: #4a4a4a; --ease: cubic-bezier(.2, .7, .2, 1); }
 * { box-sizing: border-box; margin: 0; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
-body { background: #000; color: #fff; font: 1.125rem/1.5 "Touch Sans One", system-ui, sans-serif; overflow-x: clip; }
+body { background: #000; color: #fff; font: 1.125rem/1.5 "Geist", system-ui, sans-serif; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -40,7 +39,8 @@ h1, h2 { font-size: clamp(2.5rem, 5.6vw, 4.5rem); line-height: 1.04; font-weight
 .photo.live canvas { visibility: visible; }
 .finder { margin: 0; }
 .finder figcaption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .9rem; font-size: 1rem; color: var(--dim); }
-.dials { position: absolute; inset: auto 1rem 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+/* touch-action also covers the gaps and edges: a finger that lands between two dials must not scroll the page */
+.dials { position: absolute; inset: auto 0 0; padding: 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; touch-action: none; }
 .dial { position: relative; height: 7rem; border: 1px solid rgba(255, 255, 255, .3); border-radius: .9rem; background: rgba(0, 0, 0, .55); overflow: hidden; display: grid; align-content: center; text-align: center; line-height: 1.25; cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
 .dial::before { content: ""; position: absolute; inset: 0; left: calc(50% - .7rem); width: 1.4rem; background: repeating-linear-gradient(rgba(255, 255, 255, .3) 0 1px, transparent 1px 8px) 0 var(--shift, 0); }
 .dial b, .dial span { position: relative; }
@@ -92,7 +92,7 @@ dd { color: #c4c4c4; max-width: 27em; }
 .shots img { flex: none; width: min(18.5rem, 72vw); border-radius: 1.5rem; scroll-snap-align: start; }
 
 .noai { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.ai { position: relative; justify-self: center; font: 700 clamp(12rem, 32vw, 26rem)/.8 "Touch Sans One", sans-serif; }
+.ai { position: relative; justify-self: center; font: 700 clamp(12rem, 32vw, 26rem)/.8 "Geist", sans-serif; }
 .ai span { position: absolute; left: -12%; right: -12%; top: 40%; padding: .28em 0; background: var(--lime); font-size: .16em; line-height: 1; text-align: center; transform: rotate(-24deg); clip-path: inset(0); transition: clip-path .9s cubic-bezier(.6, 0, .2, 1) .25s; }
 .js .ai:not(.in) span { clip-path: inset(0 100% 0 0); }
 
@@ -143,7 +143,7 @@ details + p { padding-top: 1.5rem; }
   .phone { width: min(100%, 18rem); padding-top: 2.5rem; }
   .desk .prints { order: 0; width: 100%; max-width: 24rem; height: 34rem; }
   .print { width: 10.5rem; }
-  .dials { inset: auto .6rem .6rem; gap: .5rem; }
+  .dials { padding: .6rem; gap: .5rem; }
   .dial { height: 5.4rem; border-radius: .75rem; }
   .dial b { font-size: .9rem; }
   .foot span { width: 100%; }
