@@ -181,6 +181,12 @@ extension MainCameraViewController: UICollectionViewDelegateFlowLayout {
 
 extension MainCameraViewController: MainCameraViewInputProtocol {
 
+    var libraryOrigin: LibraryOrigin? {
+        guard isShootDockVisible, let image = lastPhotoButton.image(for: .normal) else { return nil }
+
+        return LibraryOrigin(frame: lastPhotoButton.convert(lastPhotoButton.bounds, to: nil), image: image)
+    }
+
     func setup(with sections: [CollectionSectionModel]) {
         // The cell clips its content: without the inset the scrim of the page
         // reaches the top of the tallest camera frame

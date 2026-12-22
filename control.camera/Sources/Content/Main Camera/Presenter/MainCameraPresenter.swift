@@ -1052,7 +1052,10 @@ private extension MainCameraPresenter {
     
     // MARK: - Library control
     func openLibrary() {
-        print(#function)
+        // The camera stays on the screen under the library, but the volume
+        // buttons must not take photos there
+        captureEventService.stop()
+        router.presentLibrary(origin: view.libraryOrigin, moduleOutput: self)
     }
     
 }
@@ -1063,6 +1066,16 @@ extension MainCameraPresenter: PaywallModuleOutput {
         // The selected preset is re-applied in full: the PRO values
         // that were skipped while locked now take effect
         applySelectedPresetIfNeeded()
+    }
+
+}
+
+extension MainCameraPresenter: LibraryModuleOutput {
+
+    func didCloseLibrary() {
+        captureEventService.start()
+        // The access to the photos can be given in the library
+        lastPhotoService.start()
     }
 
 }

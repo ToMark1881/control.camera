@@ -22,6 +22,20 @@ protocol PresetsStorage: AnyObject {
     func preset(named name: String) -> CameraPreset?
 }
 
+extension PresetsStorage {
+
+    /// The preset a photo is taken with. A film that is locked without
+    /// the subscription can be selected, but it does not get into the photo
+    func appliedPresetName(in settingsStorage: CameraSettingsStorage) -> String? {
+        guard let preset = selectedPreset else { return nil }
+
+        let isBuiltIn = builtInPresets.contains(where: { $0.id == preset.id })
+
+        return isBuiltIn && settingsStorage.film == nil ? nil : preset.name
+    }
+
+}
+
 final class PresetsStorageImplementation: PresetsStorage {
 
     private enum Constants {

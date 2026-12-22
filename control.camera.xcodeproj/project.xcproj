@@ -711,6 +711,30 @@
                     "Staging/compile-sources",
                   ],
                 }, {
+                  "path": "PhotoLibraryService.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "PhotoTimeline.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "PhotoDetails.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "ControlPhotosStorage.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
                   "path": "OnboardingService.swift",
                   "target-membership": [
                     "control.camera/compile-sources",
@@ -1422,6 +1446,174 @@
                       "children": [
                         {
                           "path": "PaywallWireframe.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Library",
+                  "children": [
+                    {
+                      "kind": "group",
+                      "path": "Entities",
+                      "children": [
+                        {
+                          "path": "LibraryMessageViewProps.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryOrigin.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryGridSectionViewProps.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryDetailsViewProps.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryViewProps.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "View",
+                      "children": [
+                        {
+                          "path": "LibraryMessageView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryGridCell.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryGridHeaderView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryGridView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryDetailsView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryPhotoCell.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryStripLayout.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryViewController.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryViewInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryViewOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Presenter",
+                      "children": [
+                        {
+                          "path": "LibraryModuleInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryModuleOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryPresenter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Router",
+                      "children": [
+                        {
+                          "path": "LibraryRouter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryRouterInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "LibraryRouterOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Wireframe",
+                      "children": [
+                        {
+                          "path": "LibraryWireframe.swift",
                           "target-membership": [
                             "control.camera/compile-sources",
                             "Staging/compile-sources",
@@ -2578,6 +2770,9 @@
         { "path": "PresetMapperTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "AnalyticsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "FilmPresetsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "LibraryStripLayoutTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "PhotoTimelineTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "PhotoDetailsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
       ],
     },
     { "kind": "group", "name": "Frameworks" },
@@ -2627,7 +2822,7 @@
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.entertainment",
         "INFOPLIST_KEY_NSCameraUsageDescription": "To take pictures with a new style",
-        "INFOPLIST_KEY_NSPhotoLibraryUsageDescription": "To save pictures",
+        "INFOPLIST_KEY_NSPhotoLibraryUsageDescription": "To save your photos and show them in the library",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchStoryboardName": "LaunchScreen",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait",
@@ -2680,7 +2875,7 @@
         "INFOPLIST_FILE": "control.camera/Supporting Files/StagingInfo.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "staging.camera",
         "INFOPLIST_KEY_NSCameraUsageDescription": "To take pictures with a new style",
-        "INFOPLIST_KEY_NSPhotoLibraryUsageDescription": "To save pictures",
+        "INFOPLIST_KEY_NSPhotoLibraryUsageDescription": "To save your photos and show them in the library",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchStoryboardName": "LaunchScreen",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",

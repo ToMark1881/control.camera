@@ -82,6 +82,8 @@ class MainCameraWireframe: BaseWireframe {
             pipelinePhotoApplier.settingsStorage = storage
             pipelinePhotoApplier.pipelineService = pipelineService
             pipelinePhotoApplier.analyticsService = AnalyticsServiceImplementation.default
+            pipelinePhotoApplier.controlPhotosStorage = ControlPhotosStorageImplementation.default
+            pipelinePhotoApplier.presetsStorage = PresetsStorageImplementation.default
 
             liveApplier.previewEffectsService = previewService
             camera.previewFrameDelegate = previewService
@@ -106,6 +108,8 @@ class MainCameraWireframe: BaseWireframe {
         stepByStepApplier.frameApplyingService = frameApplyingService
         stepByStepApplier.filmGrainApplyingService = filmGrainApplyingService
         stepByStepApplier.colorCorrectionApplyingService = colorCorrectionApplyingService
+        stepByStepApplier.controlPhotosStorage = ControlPhotosStorageImplementation.default
+        stepByStepApplier.presetsStorage = PresetsStorageImplementation.default
         
         camera.settingsStorage = storage
         camera.analyticsService = AnalyticsServiceImplementation.default

@@ -39,6 +39,10 @@ class PipelinePhotoApplier: CameraStepByStepPostApplier {
     var pipelineService: CameraPipelineService!
     /// nil in the tests
     var analyticsService: AnalyticsService?
+    /// nil in the tests
+    var controlPhotosStorage: ControlPhotosStorage?
+    /// nil in the tests
+    var presetsStorage: PresetsStorage?
 
     // MARK: - Private
 
@@ -79,6 +83,7 @@ class PipelinePhotoApplier: CameraStepByStepPostApplier {
         // The dials as they were at the moment of the shot
         let settings = PipelineSettings(storage: settingsStorage)
         let adjustment = Adjustment(settings: settings, storage: settingsStorage)
+        let presetName = presetsStorage?.appliedPresetName(in: settingsStorage)
         var assetIdentifier: String?
 
         PHPhotoLibrary.shared().performChanges({
@@ -90,6 +95,10 @@ class PipelinePhotoApplier: CameraStepByStepPostApplier {
                 Logger.shared.log(error, descriptions: "PipelinePhotoApplier: cannot save the photo")
                 self?.analyticsService?.track(error: .saveFailed)
                 return
+            }
+
+            DispatchQueue.main.async {
+                self?.controlPhotosStorage?.add(assetIdentifier, presetName: presetName)
             }
 
             // A photo that the dials leave untouched stays a plain original.

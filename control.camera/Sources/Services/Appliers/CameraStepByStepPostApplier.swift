@@ -29,6 +29,8 @@ class CameraStepByStepPostApplierImplementation: CameraStepByStepPostApplier {
     var frameApplyingService: FrameApplyingService!
     var filmGrainApplyingService: FilmGrainApplyingService!
     var colorCorrectionApplyingService: ColorCorrectionApplyingService!
+    var controlPhotosStorage: ControlPhotosStorage!
+    var presetsStorage: PresetsStorage!
     
     // MARK: - Private
     
@@ -116,8 +118,12 @@ private extension CameraStepByStepPostApplierImplementation {
             return
         }
         
+        let presetName = presetsStorage.appliedPresetName(in: settingsStorage)
+        var createdAssetId: String?
+
         PHPhotoLibrary.shared().performChanges({
             let creationRequest = PHAssetCreationRequest.forAsset()
+            createdAssetId = creationRequest.placeholderForCreatedAsset?.localIdentifier
             
             if let url = self.rawPhotoTempURL {
                 creationRequest.addResource(with: .photo,
@@ -139,14 +145,25 @@ private extension CameraStepByStepPostApplierImplementation {
                 print(error.localizedDescription)
             }
             
+            if success, let id = createdAssetId {
+                self.rememberPhoto(withId: id, presetName: presetName)
+            }
+            
             self.compressedPhoto = nil
             self.rawPhotoTempURL = nil
         })
     }
     
+    func rememberPhoto(withId id: String, presetName: String?) {
+        DispatchQueue.main.async {
+            self.controlPhotosStorage.add(id, presetName: presetName)
+        }
+    }
+    
     func saveCroppedPhoto() {
         guard let originalData = compressedPhoto?.fileDataRepresentation() else { return }
         
+        let presetName = presetsStorage.appliedPresetName(in: settingsStorage)
         var createdAssetId: String?
         
         PHPhotoLibrary.shared().performChanges({
@@ -155,6 +172,8 @@ private extension CameraStepByStepPostApplierImplementation {
             createdAssetId = req.placeholderForCreatedAsset?.localIdentifier
         }, completionHandler: { success, error in
             guard success, error == nil, let id = createdAssetId else { return }
+            
+            self.rememberPhoto(withId: id, presetName: presetName)
             
             // Apply crop as an edit so user can "Revert to Original"
             self.applyCropEdit(assetLocalId: id,

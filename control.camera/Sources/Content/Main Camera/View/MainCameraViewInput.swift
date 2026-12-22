@@ -9,6 +9,9 @@
 import UIKit
 
 protocol MainCameraViewInputProtocol: BaseViewControllerProtocol {
+    /// nil when the last photo is not on the screen
+    var libraryOrigin: LibraryOrigin? { get }
+
     func setup(with sections: [CollectionSectionModel])
     func setupDock(with sections: [CollectionSectionModel])
 
