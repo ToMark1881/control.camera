@@ -478,93 +478,6 @@
                   ],
                 }, {
                   "kind": "group",
-                  "path": "States",
-                  "children": [
-                    {
-                      "path": "BaseStateViewController.swift",
-                      "encoding": "utf8",
-                      "target-membership": [
-                        "control.camera/compile-sources",
-                        "Staging/compile-sources",
-                      ],
-                    }, {
-                      "path": "StatesViewsDataSource.swift",
-                      "encoding": "utf8",
-                      "target-membership": [
-                        "control.camera/compile-sources",
-                        "Staging/compile-sources",
-                      ],
-                    }, {
-                      "path": "StatesViewsHandler.swift",
-                      "encoding": "utf8",
-                      "target-membership": [
-                        "control.camera/compile-sources",
-                        "Staging/compile-sources",
-                      ],
-                    }, {
-                      "kind": "group",
-                      "path": "Error",
-                      "children": [
-                        {
-                          "path": "ReloadContentView.swift",
-                          "encoding": "utf8",
-                          "target-membership": [
-                            "control.camera/compile-sources",
-                            "Staging/compile-sources",
-                          ],
-                        }, {
-                          "path": "ReloadContentView.xib",
-                          "encoding": "utf8",
-                          "target-membership": [
-                            "control.camera/resources",
-                            "Staging/resources",
-                          ],
-                        }, {
-                          "path": "ErrorView.swift",
-                          "encoding": "utf8",
-                          "target-membership": [
-                            "control.camera/compile-sources",
-                            "Staging/compile-sources",
-                          ],
-                        },
-                      ],
-                    }, {
-                      "kind": "group",
-                      "path": "Loading",
-                      "children": [
-                        {
-                          "path": "LoadingView.swift",
-                          "encoding": "utf8",
-                          "target-membership": [
-                            "control.camera/compile-sources",
-                            "Staging/compile-sources",
-                          ],
-                        },
-                      ],
-                    }, {
-                      "kind": "group",
-                      "path": "Nothing",
-                      "children": [
-                        {
-                          "path": "NothingView.swift",
-                          "encoding": "utf8",
-                          "target-membership": [
-                            "control.camera/compile-sources",
-                            "Staging/compile-sources",
-                          ],
-                        }, {
-                          "path": "NothingView.xib",
-                          "encoding": "utf8",
-                          "target-membership": [
-                            "control.camera/resources",
-                            "Staging/resources",
-                          ],
-                        },
-                      ],
-                    },
-                  ],
-                }, {
-                  "kind": "group",
                   "path": "UI Elements",
                   "children": [
                     {
@@ -871,12 +784,6 @@
                   "path": "Onboarding",
                   "children": [
                     {
-                      "path": "Onboarding.storyboard",
-                      "target-membership": [
-                        "control.camera/resources",
-                        "Staging/resources",
-                      ],
-                    }, {
                       "kind": "group",
                       "path": "Entity",
                       "children": [
@@ -1076,12 +983,6 @@
                                 "control.camera/compile-sources",
                                 "Staging/compile-sources",
                               ],
-                            }, {
-                              "path": "ShutterButtonCollectionViewCell.xib",
-                              "target-membership": [
-                                "control.camera/resources",
-                                "Staging/resources",
-                              ],
                             },
                           ],
                         }, {
@@ -1093,12 +994,6 @@
                               "target-membership": [
                                 "control.camera/compile-sources",
                                 "Staging/compile-sources",
-                              ],
-                            }, {
-                              "path": "ControlContainerCollectionViewCell.xib",
-                              "target-membership": [
-                                "control.camera/resources",
-                                "Staging/resources",
                               ],
                             },
                           ],
@@ -1201,12 +1096,6 @@
                   "path": "Controls List",
                   "children": [
                     {
-                      "path": "ControlsList.storyboard",
-                      "target-membership": [
-                        "control.camera/resources",
-                        "Staging/resources",
-                      ],
-                    }, {
                       "kind": "group",
                       "path": "Entities",
                       "children": [
@@ -1267,12 +1156,6 @@
                               "target-membership": [
                                 "control.camera/compile-sources",
                                 "Staging/compile-sources",
-                              ],
-                            }, {
-                              "path": "ControlTableViewCell.xib",
-                              "target-membership": [
-                                "control.camera/resources",
-                                "Staging/resources",
                               ],
                             },
                           ],
@@ -1747,6 +1630,12 @@
                         "Staging/compile-sources",
                       ],
                     }, {
+                      "path": "BaseSwitchControlViewController.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
                       "path": "EmptyControl.swift",
                       "target-membership": [
                         "control.camera/compile-sources",
@@ -1757,10 +1646,10 @@
                       "path": "CameraRangePicker",
                       "children": [
                         {
-                          "path": "RangePickerView.storyboard",
+                          "path": "RangePickerSwitchControlViewController.swift",
                           "target-membership": [
-                            "control.camera/resources",
-                            "Staging/resources",
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
                           ],
                         }, {
                           "path": "RangePickerViewController.swift",
@@ -1775,13 +1664,6 @@
                       "path": "Action Switch Control",
                       "children": [
                         {
-                          "path": "ActionSwitchControl.storyboard",
-                          "encoding": "utf8",
-                          "target-membership": [
-                            "control.camera/resources",
-                            "Staging/resources",
-                          ],
-                        }, {
                           "kind": "group",
                           "path": "Entity",
                           "children": [
@@ -1888,12 +1770,6 @@
                       "path": "Simple Switch Control",
                       "children": [
                         {
-                          "path": "SimpleSwitchControl.storyboard",
-                          "target-membership": [
-                            "control.camera/resources",
-                            "Staging/resources",
-                          ],
-                        }, {
                           "kind": "group",
                           "path": "Entity",
                           "children": [
@@ -1990,13 +1866,6 @@
                       "path": "Range Switch Control",
                       "children": [
                         {
-                          "path": "RangeSwitchControl.storyboard",
-                          "encoding": "utf8",
-                          "target-membership": [
-                            "control.camera/resources",
-                            "Staging/resources",
-                          ],
-                        }, {
                           "kind": "group",
                           "path": "Entity",
                           "children": [
@@ -2103,13 +1972,6 @@
                       "path": "Range with Default Switch Control",
                       "children": [
                         {
-                          "path": "RangeWithDefaultSwitchControl.storyboard",
-                          "encoding": "utf8",
-                          "target-membership": [
-                            "control.camera/resources",
-                            "Staging/resources",
-                          ],
-                        }, {
                           "kind": "group",
                           "path": "Entity",
                           "children": [
@@ -2216,13 +2078,6 @@
                       "path": "Array Switch Control",
                       "children": [
                         {
-                          "path": "ArraySwitchControl.storyboard",
-                          "encoding": "utf8",
-                          "target-membership": [
-                            "control.camera/resources",
-                            "Staging/resources",
-                          ],
-                        }, {
                           "kind": "group",
                           "path": "Entity",
                           "children": [
@@ -2329,13 +2184,6 @@
                       "path": "Array with Default Switch Control",
                       "children": [
                         {
-                          "path": "ArrayWithDefaultSwitchControl.storyboard",
-                          "encoding": "utf8",
-                          "target-membership": [
-                            "control.camera/resources",
-                            "Staging/resources",
-                          ],
-                        }, {
                           "kind": "group",
                           "path": "Entity",
                           "children": [
@@ -2638,12 +2486,6 @@
               "path": "Root",
               "children": [
                 {
-                  "path": "Root.storyboard",
-                  "target-membership": [
-                    "control.camera/resources",
-                    "Staging/resources",
-                  ],
-                }, {
                   "kind": "group",
                   "path": "View",
                   "children": [

@@ -8,24 +8,14 @@
 
 import UIKit
 
-class ArraySwitchControlViewController: BaseViewController {
-    
-    private enum Constants {
-        static let segueIdentifier = "RangePickerViewSegue"
-    }
+class ArraySwitchControlViewController: RangePickerSwitchControlViewController {
     
     //MARK: - Injected
     
     var output: ArraySwitchControlViewOutputProtocol!
 
-    @IBOutlet weak var switchNameLabel: UILabel!
-    @IBOutlet weak var backgroundImage: UIImageView!
-    @IBOutlet weak var linesImageView: UIImageView!
+    // MARK: - Private variables
     
-    // MARK: - SwitchControlArrangeable
-    @IBOutlet weak var arrangeButton: UIButton!
-    
-    private var rangePickerView: RangePickerViewController?
     private var rangeData: [String] = [String]()
     private var elementHeight: CGFloat?
     
@@ -35,20 +25,13 @@ class ArraySwitchControlViewController: BaseViewController {
         output.onViewDidLoad()
     }
     
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        if segue.identifier == Constants.segueIdentifier,
-           let controller = segue.destination as? RangePickerViewController {
-            rangePickerView = controller
-            
-            rangePickerView?.delegate = self
-            rangePickerView?.dataSource = self
-        }
+    override func setupUI() {
+        super.setupUI()
         
-        super.prepare(for: segue, sender: sender)
-    }
-
-    @IBAction func didTapOnArrangeButton(_ sender: Any) {
-        output.onArrangeButtonTap()
+        rangePickerView.delegate = self
+        rangePickerView.dataSource = self
+        
+        arrangeButton.addAction(UIAction { [weak self] _ in self?.output.onArrangeButtonTap() }, for: .touchUpInside)
     }
 }
 
@@ -59,19 +42,19 @@ extension ArraySwitchControlViewController: ArraySwitchControlViewInputProtocol 
         rangeData = props.array
         elementHeight = props.elementHeight
 
-        rangePickerView?.isPanDirectionInverted = props.isPanDirectionInverted
-        rangePickerView?.reloadData()
-        rangePickerView?.selectRow(at: props.selectedIndex)
+        rangePickerView.isPanDirectionInverted = props.isPanDirectionInverted
+        rangePickerView.reloadData()
+        rangePickerView.selectRow(at: props.selectedIndex)
     }
     
     func setEnabled(_ isEnabled: Bool) {
         switchNameLabel.textColor = isEnabled ? .white : .gray
-        rangePickerView?.setEnabled(isEnabled)
+        rangePickerView.setEnabled(isEnabled)
         view.isUserInteractionEnabled = isEnabled
     }
     
     func setArrangeable(disabled: Bool) {        
-        rangePickerView?.view.isUserInteractionEnabled = !disabled
+        rangePickerView.view.isUserInteractionEnabled = !disabled
     }
     
     func updateTitle(_ title: String) {

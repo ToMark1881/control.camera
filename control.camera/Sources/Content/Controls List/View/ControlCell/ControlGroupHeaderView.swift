@@ -3,6 +3,7 @@
 //  control.camera
 //
 
+import EZLayout
 import UIKit
 
 class ControlGroupHeaderView: UITableViewHeaderFooterView {
@@ -13,31 +14,44 @@ class ControlGroupHeaderView: UITableViewHeaderFooterView {
 
     override init(reuseIdentifier: String?) {
         super.init(reuseIdentifier: reuseIdentifier)
-        setupLayout()
+        commonInit()
     }
 
     required init?(coder: NSCoder) {
         super.init(coder: coder)
-        setupLayout()
+        commonInit()
     }
 
 }
 
 private extension ControlGroupHeaderView {
 
-    func setupLayout() {
+    enum Constants {
+        static let titleFontSize: CGFloat = 17.0
+        static let titleHorizontalInset: CGFloat = 16.0
+        static let titleBottomOffset: CGFloat = -8.0
+    }
+
+    func commonInit() {
+        setupAppearance()
+        setupSubviews()
+        setupLayout()
+    }
+
+    func setupAppearance() {
         contentView.backgroundColor = .black
 
-        titleLabel.translatesAutoresizingMaskIntoConstraints = false
         titleLabel.textColor = .Control.yellow
-        titleLabel.font = .touchSans(weight: .bold, size: 17)
-        contentView.addSubview(titleLabel)
+        titleLabel.font = .touchSans(weight: .bold, size: Constants.titleFontSize)
+    }
 
-        NSLayoutConstraint.activate([
-            titleLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16.0),
-            titleLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16.0),
-            titleLabel.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -8.0)
-        ])
+    func setupSubviews() {
+        contentView.addSubview(titleLabel)
+    }
+
+    func setupLayout() {
+        titleLabel.ezl.horizontalToSuperview(insets: .horizontal(Constants.titleHorizontalInset))
+        titleLabel.ezl.bottomToSuperview(offset: Constants.titleBottomOffset)
     }
 
 }

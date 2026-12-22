@@ -6,6 +6,7 @@
 //  Created by Vladyslav Vdovychenko on 29.03.2024.
 //
 
+import EZLayout
 import UIKit
 
 final class ControlsListViewController: BaseViewController {
@@ -15,16 +16,24 @@ final class ControlsListViewController: BaseViewController {
     var output: ControlsListViewOutput!
     var dataSource: TableViewDataSource!
 
-    // MARK: - Outlets
-    
-    @IBOutlet weak var tableView: UITableView!
-    @IBOutlet weak var buttonContainer: UIView!
-    @IBOutlet weak var actionButton: ControlCameraButton!
-    
+    // MARK: - UI Elements
+
+    private let titleLabel = UILabel()
+    private let contentStackView = UIStackView()
+    private let tableView = UITableView()
+    /// The stack view gives the place of the hidden button to the table
+    private let buttonContainer = UIView()
+    private let actionButton = ControlCameraButton(type: .system)
+
+    // MARK: - Lifecycle
+
     override func viewDidLoad() {
         super.viewDidLoad()
         
         setupUI()
+        setupSubviews()
+        setupLayout()
+
         output.onViewDidLoad()
     }
     
@@ -34,10 +43,6 @@ final class ControlsListViewController: BaseViewController {
         scrollToSelectedControl()
     }
 
-    @IBAction func didTapOnActionButton(_ sender: Any) {
-        output.onActionButtonTap()
-    }
-    
 }
 
 extension ControlsListViewController: ControlsListViewInput {
@@ -83,14 +88,62 @@ extension ControlsListViewController: UITableViewDelegate {
 }
 
 private extension ControlsListViewController {
-    
+
+    enum Constants {
+        static let titleFontSize: CGFloat = 28.0
+        static let titleOffset: CGFloat = 20.0
+        static let contentTopOffset: CGFloat = 20.0
+        static let rowHeight: CGFloat = 42.0
+        static let buttonFontSize: CGFloat = 18.0
+        static let buttonSize = CGSize(width: 280.0, height: 50.0)
+    }
+
     func setupUI() {
+        view.backgroundColor = .black
+
+        titleLabel.text = "Modules"
+        titleLabel.font = .touchSans(weight: .bold, size: Constants.titleFontSize)
+        titleLabel.textColor = .white
+
+        contentStackView.axis = .vertical
+
+        actionButton.titleLabel?.font = .touchSans(weight: .semiBold, size: Constants.buttonFontSize)
+        actionButton.addAction(UIAction { [weak self] _ in self?.output.onActionButtonTap() }, for: .touchUpInside)
+
+        setupTableView()
+    }
+
+    func setupTableView() {
+        tableView.backgroundColor = .clear
+        tableView.separatorStyle = .none
+        tableView.rowHeight = Constants.rowHeight
+        tableView.alwaysBounceVertical = true
         tableView.dataSource = dataSource
         tableView.delegate = self
         
         ControlTableViewCell.registerFor(tableView: tableView)
         tableView.register(ControlGroupHeaderView.self,
                            forHeaderFooterViewReuseIdentifier: ControlGroupHeaderView.reuseIdentifier())
+    }
+
+    func setupSubviews() {
+        view.addSubview(titleLabel)
+        view.addSubview(contentStackView)
+        contentStackView.addArrangedSubview(tableView)
+        contentStackView.addArrangedSubview(buttonContainer)
+        buttonContainer.addSubview(actionButton)
+    }
+
+    func setupLayout() {
+        titleLabel.ezl.topToSuperview(offset: Constants.titleOffset, usingSafeArea: true)
+        titleLabel.ezl.horizontalToSuperview(insets: .horizontal(Constants.titleOffset), usingSafeArea: true)
+
+        contentStackView.ezl.topToBottom(of: titleLabel, offset: Constants.contentTopOffset)
+        contentStackView.ezl.edgesToSuperview(excluding: .top, usingSafeArea: true)
+
+        actionButton.ezl.verticalToSuperview()
+        actionButton.ezl.centerXToSuperview()
+        actionButton.ezl.size(Constants.buttonSize)
     }
 
     /// The selected control can be below the visible part of the list
@@ -102,8 +155,10 @@ private extension ControlsListViewController {
             return
         }
 
-        // The table has its final height only after the layout
+        // The table has its final height only after the layout,
+        // and the layout of the view stops at the stack view
         view.layoutIfNeeded()
+        contentStackView.layoutIfNeeded()
         tableView.scrollToRow(at: indexPath, at: .middle, animated: false)
     }
     

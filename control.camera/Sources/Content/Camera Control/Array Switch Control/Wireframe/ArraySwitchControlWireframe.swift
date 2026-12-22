@@ -11,14 +11,6 @@ import UIKit
 
 class ArraySwitchControlWireframe: BaseWireframe {
     
-    override func storyboardName() -> String {
-        return "ArraySwitchControl"
-    }
-    
-    override func identifier() -> String {
-        return "ArraySwitchControlViewController"
-    }
-    
     func pushFrom(_ parent: UINavigationController?,
                   moduleInput: inout ArraySwitchControlModuleInput?,
                   moduleOutput: SwitchControlModuleOutput? = nil) {
@@ -60,7 +52,7 @@ class ArraySwitchControlWireframe: BaseWireframe {
     
     func createModule(moduleInput: inout ArraySwitchControlModuleInput?,
                       moduleOutput: SwitchControlModuleOutput?) -> ArraySwitchControlViewController? {
-        guard let view: ArraySwitchControlViewController = initializeController() else { return nil }
+        let view = ArraySwitchControlViewController()
         let presenter = ArraySwitchControlPresenter()
         let router = ArraySwitchControlRouter()
         

@@ -11,14 +11,6 @@ import UIKit
 
 class RootWireframe: BaseWireframe {
     
-    override func storyboardName() -> String {
-        return "Root"
-    }
-    
-    override func identifier() -> String {
-        return "RootViewController"
-    }
-    
     func pushFrom(_ parent: UINavigationController?,
                   moduleInput: inout RootModuleInput?,
                   moduleOutput: RootModuleOutput? = nil) {
@@ -46,7 +38,7 @@ class RootWireframe: BaseWireframe {
     
     func createModule(moduleInput: inout RootModuleInput?,
                       moduleOutput: RootModuleOutput?) -> RootViewController? {
-        guard let view: RootViewController = initializeController() else { return nil }
+        let view = RootViewController()
         let presenter = RootPresenter()
         let router = RootRouter()
         let onboardingService = OnboardingServiceImplementation()

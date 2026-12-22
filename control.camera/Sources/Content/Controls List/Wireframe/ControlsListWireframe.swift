@@ -11,14 +11,6 @@ import UIKit
 
 final class ControlsListWireframe: BaseWireframe {
     
-    override func storyboardName() -> String {
-        return "ControlsList"
-    }
-    
-    override func identifier() -> String {
-        return "ControlsListViewController"
-    }
-    
     func pushFrom(_ parent: UINavigationController?,
                   moduleInput: inout ControlsListModuleInput?,
                   moduleOutput: ControlsListModuleOutput? = nil) {
@@ -56,7 +48,7 @@ final class ControlsListWireframe: BaseWireframe {
     
     func createModule(moduleInput: inout ControlsListModuleInput?,
                       moduleOutput: ControlsListModuleOutput?) -> ControlsListViewController? {
-        guard let view: ControlsListViewController = initializeController() else { return nil }
+        let view = ControlsListViewController()
         let presenter = ControlsListPresenter()
         let router = ControlsListRouter()
         let dataSource = TableViewDataSource()

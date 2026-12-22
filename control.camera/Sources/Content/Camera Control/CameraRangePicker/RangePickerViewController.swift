@@ -5,6 +5,7 @@
 //  Created by Vladyslav Vdovychenko on 25.02.2024.
 //
 
+import EZLayout
 import UIKit
 
 protocol RangePickerDelegate: AnyObject {
@@ -20,8 +21,13 @@ protocol RangePickerDataSource: AnyObject {
 
 class RangePickerViewController: BaseViewController {
     
-    @IBOutlet weak var valueLabel: UILabel!
-    @IBOutlet var panGestureRecognizer: UIPanGestureRecognizer!
+    private enum Constants {
+        static let valueFontSize: CGFloat = 16.0
+    }
+    
+    // MARK: - UI Elements
+    
+    private let valueLabel = UILabel()
     
     private var initialCenter = CGPoint(x: 0, y: 0)
     private var initialRow: Int = 0
@@ -52,12 +58,15 @@ class RangePickerViewController: BaseViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        setupUI()
+        setupSubviews()
+        setupLayout()
         reloadData()
     }
     
     public func reloadData() {
         let value = dataSource.rangePickerView(self, titleForRow: selectedRow)
-        valueLabel?.text = value
+        valueLabel.text = value
     }
     
     func preselectRow(at index: Range<Int>.Index) {
@@ -81,7 +90,26 @@ class RangePickerViewController: BaseViewController {
 
 private extension RangePickerViewController {
     
-    @IBAction func didChangePan(_ sender: UIPanGestureRecognizer) {
+    func setupUI() {
+        valueLabel.font = .touchSans(weight: .regular, size: Constants.valueFontSize)
+        valueLabel.textColor = .white
+        valueLabel.textAlignment = .center
+        
+        let panGestureRecognizer = UIPanGestureRecognizer(target: self, action: #selector(didChangePan))
+        panGestureRecognizer.maximumNumberOfTouches = 1
+        view.addGestureRecognizer(panGestureRecognizer)
+    }
+    
+    func setupSubviews() {
+        view.addSubview(valueLabel)
+    }
+    
+    func setupLayout() {
+        valueLabel.ezl.top(to: view, view.centerYAnchor, offset: BaseSwitchControlViewController.centerSpacing)
+        valueLabel.ezl.centerXToSuperview()
+    }
+    
+    @objc func didChangePan(_ sender: UIPanGestureRecognizer) {
         guard let piece = sender.view else { return }
         let translation = sender.translation(in: piece.superview)
         

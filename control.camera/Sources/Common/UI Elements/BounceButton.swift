@@ -11,8 +11,17 @@ class BounceButton: UIButton {
     
     var isCurrentOutside = false
     
-    override func awakeFromNib() {
-        super.awakeFromNib()
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        setupActions()
+    }
+    
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        setupActions()
+    }
+    
+    private func setupActions() {
         self.addTarget(self, action: #selector(shrinkAllowAnimation), for: .touchDown)
         self.addTarget(self, action: #selector(restoreAllowAnimation), for: .touchUpInside)
         self.addTarget(self, action: #selector(restoreAllowAnimation), for: .touchUpOutside)

@@ -8,9 +8,8 @@
 import UIKit
 
 protocol SwitchControlArrangeable where Self: UIViewController {
-    var arrangeButton: UIButton! { get set }
+    var arrangeButton: UIButton { get }
     
-    func didTapOnArrangeButton(_ sender: Any)
     func setArrangeModeActive(_ isActive: Bool)
     func changeAppearanceDuringArrangement(_ isActive: Bool)
     func setArrangeable(disabled: Bool)
@@ -19,7 +18,7 @@ protocol SwitchControlArrangeable where Self: UIViewController {
 extension SwitchControlArrangeable {
     
     func setArrangeModeActive(_ isActive: Bool) {
-        arrangeButton?.isHidden = !isActive
+        arrangeButton.isHidden = !isActive
     }
     
     func changeAppearanceDuringArrangement(_ isActive: Bool) { }

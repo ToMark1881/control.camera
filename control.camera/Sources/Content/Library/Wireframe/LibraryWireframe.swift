@@ -8,9 +8,6 @@ import UIKit
 
 final class LibraryWireframe: BaseWireframe {
 
-    // The screen is built in code with EZLayout,
-    // so the storyboard overrides are intentionally not provided
-
     /// - Parameter origin: nil when the library is opened from anywhere but the dock
     func presentIn(_ parent: UIViewController?,
                    origin: LibraryOrigin?,

@@ -11,14 +11,6 @@ import UIKit
 
 class SimpleSwitchControlWireframe: BaseWireframe {
     
-    override func storyboardName() -> String {
-        return "SimpleSwitchControl"
-    }
-    
-    override func identifier() -> String {
-        return "SimpleSwitchControlViewController"
-    }
-    
     func pushFrom(_ parent: UINavigationController?,
                   moduleInput: inout SimpleSwitchControlModuleInput?,
                   moduleOutput: SwitchControlModuleOutput? = nil) {
@@ -60,7 +52,7 @@ class SimpleSwitchControlWireframe: BaseWireframe {
     
     func createModule(moduleInput: inout SimpleSwitchControlModuleInput?,
                       moduleOutput: SwitchControlModuleOutput?) -> SimpleSwitchControlViewController? {
-        guard let view: SimpleSwitchControlViewController = initializeController() else { return nil }
+        let view = SimpleSwitchControlViewController()
         let presenter = SimpleSwitchControlPresenter()
         let router = SimpleSwitchControlRouter()
         

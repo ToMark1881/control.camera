@@ -9,9 +9,6 @@ import UIKit
 
 final class PaywallWireframe: BaseWireframe {
 
-    // The screen is built in code with Auto Layout,
-    // so the storyboard overrides are intentionally not provided
-
     /// - Parameter origin: the gate of the compact sheet this screen replaces
     func presentIn(_ parent: UIViewController?,
                    origin: PaywallGate? = nil,

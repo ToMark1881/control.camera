@@ -20,7 +20,7 @@ for these tasks:
 | Task | Skill |
 | --- | --- |
 | New screen / module / feature, navigation between modules, architecture review | `viper-module` |
-| Any UI: layout from a mockup or description, new view or cell, storyboard/XIB → code migration | `ezl-layout` |
+| Any UI: layout from a mockup or description, new view or cell | `ezl-layout` |
 | Output shaped for a reader with ADHD (action first, numbered steps) | `i-have-adhd` |
 
 Shared plugins are declared in `.claude/settings.json`. Personal settings go to `.claude/settings.local.json`,
@@ -45,11 +45,11 @@ file templates: `viper-module` skill. Do not add an Interactor layer or a DI fra
 
 ### UI
 
-- **New UI is written in code with the EZLayout SPM package** (`import EZLayout`, `.ezl` API). No new storyboards,
+- **All UI is written in code with the EZLayout SPM package** (`import EZLayout`, `.ezl` API). No storyboards,
   XIBs or `@IBOutlet`s, no raw anchors or `translatesAutoresizingMaskIntoConstraints` next to `.ezl`.
-- Existing storyboards and XIBs are legacy and are migrated gradually: **migrate a screen only when asked to**.
-  A task that only touches such a screen keeps it storyboard-based.
-- Reference code-only screen: `PaywallViewController`.
+- The only Interface Builder file is the system `LaunchScreen.storyboard`. `RootViewController` repeats its logo
+  metrics: change them together.
+- Reference screen: `PaywallViewController`.
 
 ### Project file and build
 

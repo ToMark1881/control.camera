@@ -8,9 +8,6 @@ import UIKit
 
 final class {{ name }}Wireframe: BaseWireframe {
 
-    // The screen is built in code with EZLayout,
-    // so the storyboard overrides are intentionally not provided
-
     func pushFrom(_ parent: UINavigationController?,
                   moduleOutput: {{ name }}ModuleOutput? = nil) {
         guard let parent = parent else { return }

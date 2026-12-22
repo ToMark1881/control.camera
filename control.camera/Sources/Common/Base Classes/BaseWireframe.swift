@@ -23,30 +23,6 @@ class BaseWireframe: NSObject {
         Logger.shared.log("🗑 \(self)", type: .lifecycle)
     }
 
-    func initializeController<T: UIViewController>() -> T? {
-        return self.storyboard.instantiateViewController(withIdentifier: identifier()) as? T
-    }
-    
-    func instantiateFromNib<T: UIViewController>() -> T? {
-        return T.init(nibName: String(describing: T.self), bundle: Bundle.init(for: Self.self))
-    }
-
-    var storyboard: UIStoryboard {
-        return UIStoryboard(name: storyboardName(), bundle: nil)
-    }
-
-    func storyboardName() -> String {
-        assert(false, "Must override")
-
-        return ""
-    }
-
-    func identifier() -> String {
-        assert(false, "Must override")
-
-        return ""
-    }
-
     var isShowed: Bool {
         return self.presentedViewController != nil
     }

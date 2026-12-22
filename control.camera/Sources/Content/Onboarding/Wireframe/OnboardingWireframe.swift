@@ -11,14 +11,6 @@ import UIKit
 
 class OnboardingWireframe: BaseWireframe {
     
-    override func storyboardName() -> String {
-        return "Onboarding"
-    }
-    
-    override func identifier() -> String {
-        return "OnboardingViewController"
-    }
-    
     func pushFrom(_ parent: UINavigationController?,
                   moduleOutput: OnboardingModuleOutput? = nil) {
         guard let viewController = self.createModule(moduleOutput: moduleOutput),
@@ -41,7 +33,7 @@ class OnboardingWireframe: BaseWireframe {
     }
     
     func createModule(moduleOutput: OnboardingModuleOutput?) -> OnboardingViewController? {
-        guard let view: OnboardingViewController = initializeController() else { return nil }
+        let view = OnboardingViewController()
         let presenter = OnboardingPresenter()
         let router = OnboardingRouter()
         let dataSource = CollectionViewDataSource()

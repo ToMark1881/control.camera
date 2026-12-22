@@ -6,6 +6,7 @@
 //  Created by Vladyslav Vdovychenko on 30.08.2022.
 //
 
+import EZLayout
 import UIKit
 
 class RootViewController: BaseViewController {
@@ -13,14 +14,20 @@ class RootViewController: BaseViewController {
     //MARK: - Injected
     var output: RootViewOutputProtocol!
     
-    // MARK: - Outlet
+    // MARK: - UI Elements
 
-    @IBOutlet private weak var logoImageView: UIImageView!
-    @IBOutlet private weak var logoEllipseImageView: UIImageView!
-    
+    private let logoEllipseImageView = UIImageView(image: UIImage(named: "Ellipse from Logo"))
+    private let logoImageView = UIImageView(image: UIImage(named: "Logo without Ellipse"))
+
+    // MARK: - Lifecycle
+
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        setupUI()
+        setupSubviews()
+        setupLayout()
+
         animateEllipse()
     }
 
@@ -31,7 +38,33 @@ extension RootViewController: RootViewInputProtocol {
 }
 
 private extension RootViewController {
-    
+
+    /// The same metrics as in the launch screen: the logo must not jump when the app starts
+    enum Constants {
+        static let logoEllipseSize = CGSize(width: 100.0, height: 100.0)
+        static let logoSize = CGSize(width: 164.0, height: 164.0)
+    }
+
+    func setupUI() {
+        view.backgroundColor = .black
+
+        logoEllipseImageView.contentMode = .scaleAspectFit
+        logoImageView.contentMode = .scaleAspectFit
+    }
+
+    func setupSubviews() {
+        view.addSubview(logoEllipseImageView)
+        view.addSubview(logoImageView)
+    }
+
+    func setupLayout() {
+        logoEllipseImageView.ezl.centerInSuperview()
+        logoEllipseImageView.ezl.size(Constants.logoEllipseSize)
+
+        logoImageView.ezl.centerInSuperview()
+        logoImageView.ezl.size(Constants.logoSize)
+    }
+
     func animateEllipse() {
         let startTransformation = CGAffineTransform(scaleX: 0.6, y: 0.6)
         let finalTransformation = CGAffineTransform(scaleX: 1.0, y: 1.0)

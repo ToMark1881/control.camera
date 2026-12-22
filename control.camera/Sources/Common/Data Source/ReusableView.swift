@@ -14,7 +14,7 @@ extension ReusableView {
 
 extension ReusableView where Self: UITableViewCell {
     static func registerFor(tableView: UITableView) {
-        tableView.register(nib, forCellReuseIdentifier: Self.reuseIdentifier())
+        tableView.register(Self.self, forCellReuseIdentifier: Self.reuseIdentifier())
     }
 }
 
@@ -24,7 +24,7 @@ extension UITableViewCell: ReusableView {}
 
 extension ReusableView where Self: UICollectionViewCell {
     static func registerFor(collectionView: UICollectionView) {
-        collectionView.register(nib, forCellWithReuseIdentifier: Self.reuseIdentifier())
+        collectionView.register(Self.self, forCellWithReuseIdentifier: Self.reuseIdentifier())
     }
 }
 

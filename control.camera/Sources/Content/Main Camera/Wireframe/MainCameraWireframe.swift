@@ -11,14 +11,6 @@ import UIKit
 
 class MainCameraWireframe: BaseWireframe {
     
-    override func storyboardName() -> String {
-        return "MainCamera"
-    }
-    
-    override func identifier() -> String {
-        return "MainCameraViewController"
-    }
-    
     func pushFrom(_ parent: UINavigationController?,
                   moduleOutput: MainCameraModuleOutput? = nil) {
         guard let viewController = self.createModule(moduleOutput: moduleOutput),

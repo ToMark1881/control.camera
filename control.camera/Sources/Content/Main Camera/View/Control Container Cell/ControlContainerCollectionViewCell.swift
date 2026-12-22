@@ -15,8 +15,4 @@ class ControlContainerCollectionViewCell: UICollectionViewCell {
         contentView.subviews.forEach({ $0.removeFromSuperview() })
     }
 
-    override func awakeFromNib() {
-        super.awakeFromNib()
-    }
-
 }

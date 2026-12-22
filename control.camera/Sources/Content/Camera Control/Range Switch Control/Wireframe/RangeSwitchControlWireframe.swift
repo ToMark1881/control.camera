@@ -11,14 +11,6 @@ import UIKit
 
 class RangeSwitchControlWireframe: BaseWireframe {
     
-    override func storyboardName() -> String {
-        return "RangeSwitchControl"
-    }
-    
-    override func identifier() -> String {
-        return "RangeSwitchControlViewController"
-    }
-    
     func pushFrom(_ parent: UINavigationController?,
                   moduleInput: inout RangeSwitchControlModuleInput?,
                   moduleOutput: SwitchControlModuleOutput? = nil) {
@@ -60,7 +52,7 @@ class RangeSwitchControlWireframe: BaseWireframe {
     
     func createModule(moduleInput: inout RangeSwitchControlModuleInput?,
                       moduleOutput: SwitchControlModuleOutput?) -> RangeSwitchControlViewController? {
-        guard let view: RangeSwitchControlViewController = initializeController() else { return nil }
+        let view = RangeSwitchControlViewController()
         let presenter = RangeSwitchControlPresenter()
         let router = RangeSwitchControlRouter()
         

@@ -95,8 +95,7 @@ The ViewController owns the module. Escaping closures and `Task`s capture `[weak
 
 ## Local conventions win
 
-Older modules differ: `…Protocol` suffixes (`MainCameraViewOutputProtocol`), storyboard-based Wireframes
-(`storyboardName()` / `identifier()` + `initializeController()`), XIB cells. In files you touch there, follow what
+Older modules differ: `…Protocol` suffixes (`MainCameraViewOutputProtocol`). In files you touch there, follow what
 is there. New modules follow the templates.
 
 ## Review checklist
@@ -106,6 +105,6 @@ is there. New modules follow the templates.
 - [ ] `weak` on view / output / moduleOutput; `[weak self]` in escaping closures and Tasks.
 - [ ] Presenter builds `ViewProps`; View does no formatting or business branching.
 - [ ] Navigation only in the Router, through Wireframes; result returned through `ModuleOutput`.
-- [ ] UI in code with EZLayout; no new storyboard/XIB; no raw anchors next to `.ezl`.
+- [ ] UI in code with EZLayout; no storyboard/XIB; no raw anchors next to `.ezl`.
 - [ ] No swallowed errors, no force unwraps beyond the injected-IUO convention.
 - [ ] New files are in both app targets; both schemes build.

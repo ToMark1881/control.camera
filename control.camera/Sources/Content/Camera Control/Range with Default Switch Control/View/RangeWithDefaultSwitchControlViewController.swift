@@ -6,32 +6,24 @@
 //  Created by Vladyslav Vdovychenko on 21.10.2022.
 //
 
+import EZLayout
 import UIKit
 
-class RangeWithDefaultSwitchControlViewController: BaseViewController {
-    
-    private enum Constants {
-        static let segueIdentifier = "RangePickerViewSegue"
-    }
+class RangeWithDefaultSwitchControlViewController: RangePickerSwitchControlViewController {
     
     //MARK: - Injected
     
     var output: RangeWithDefaultSwitchControlViewOutputProtocol!
     
 
-    @IBOutlet weak var rangePickerViewContainer: UIView!
-    @IBOutlet weak var switchNameLabel: UILabel!
-    @IBOutlet weak var switchDefaultValueLabel: UILabel!
-    @IBOutlet weak var backgroundImage: UIImageView!
-    @IBOutlet weak var linesImageView: UIImageView!
+    // MARK: - UI Elements
     
-    // MARK: - SwitchControlArrangeable
-    @IBOutlet weak var arrangeButton: UIButton!
+    private let switchDefaultValueLabel = UILabel()
     
+    // MARK: - Private variables
     
     private var rangeData: [String] = [String]()
     private var elementHeight: CGFloat?
-    private var rangePickerView: RangePickerViewController?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -40,20 +32,28 @@ class RangeWithDefaultSwitchControlViewController: BaseViewController {
         setupDoubleTapGesture()
     }
     
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        if segue.identifier == Constants.segueIdentifier,
-           let controller = segue.destination as? RangePickerViewController {
-            rangePickerView = controller
-            
-            rangePickerView?.delegate = self
-            rangePickerView?.dataSource = self
-        }
+    override func setupUI() {
+        super.setupUI()
         
-        super.prepare(for: segue, sender: sender)
+        rangePickerView.delegate = self
+        rangePickerView.dataSource = self
+        
+        setupLabel(switchDefaultValueLabel)
+        
+        arrangeButton.addAction(UIAction { [weak self] _ in self?.output.onArrangeButtonTap() }, for: .touchUpInside)
     }
     
-    @IBAction func didTapOnArrangeButton(_ sender: Any) {
-        output.onArrangeButtonTap()
+    override func setupSubviews() {
+        super.setupSubviews()
+        
+        view.insertSubview(switchDefaultValueLabel, belowSubview: arrangeButton)
+    }
+    
+    override func setupLayout() {
+        super.setupLayout()
+        
+        switchDefaultValueLabel.ezl.top(to: view, view.centerYAnchor, offset: Self.centerSpacing)
+        pinToFrameSides(switchDefaultValueLabel)
     }
     
     func setupDoubleTapGesture() {
@@ -77,26 +77,26 @@ extension RangeWithDefaultSwitchControlViewController: RangeWithDefaultSwitchCon
         rangeData = props.array
         elementHeight = props.elementHeight
         
-        rangePickerView?.isPanDirectionInverted = props.isPanDirectionInverted
-        rangePickerView?.reloadData()
-        rangePickerView?.setValueHidden(props.isDefaultValuePresented)
+        rangePickerView.isPanDirectionInverted = props.isPanDirectionInverted
+        rangePickerView.reloadData()
+        rangePickerView.setValueHidden(props.isDefaultValuePresented)
         switchDefaultValueLabel.isHidden = !props.isDefaultValuePresented
         switchDefaultValueLabel.text = props.defaultValue
         
         if let index = props.selectedIndex {
-            rangePickerView?.selectRow(at: index)
+            rangePickerView.selectRow(at: index)
         }
     }
     
     func setEnabled(_ isEnabled: Bool) {
         switchNameLabel.textColor = isEnabled ? .white : .gray
         switchDefaultValueLabel.textColor = isEnabled ? .white : .gray
-        rangePickerView?.setEnabled(isEnabled)
+        rangePickerView.setEnabled(isEnabled)
         view.isUserInteractionEnabled = isEnabled
     }
     
     func preselect(index: Range<Int>.Index) {
-        rangePickerView?.preselectRow(at: index)
+        rangePickerView.preselectRow(at: index)
     }
     
     func setArrangeable(disabled: Bool) {

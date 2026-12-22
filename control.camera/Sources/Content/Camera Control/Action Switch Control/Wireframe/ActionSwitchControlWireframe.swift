@@ -11,14 +11,6 @@ import UIKit
 
 class ActionSwitchControlWireframe: BaseWireframe {
     
-    override func storyboardName() -> String {
-        return "ActionSwitchControl"
-    }
-    
-    override func identifier() -> String {
-        return "ActionSwitchControlViewController"
-    }
-    
     func pushFrom(_ parent: UINavigationController?,
                   moduleInput: inout ActionSwitchControlModuleInput?,
                   moduleOutput: SwitchControlModuleOutput? = nil) {
@@ -60,7 +52,7 @@ class ActionSwitchControlWireframe: BaseWireframe {
     
     func createModule(moduleInput: inout ActionSwitchControlModuleInput?,
                       moduleOutput: SwitchControlModuleOutput?) -> ActionSwitchControlViewController? {
-        guard let view: ActionSwitchControlViewController = initializeController() else { return nil }
+        let view = ActionSwitchControlViewController()
         let presenter = ActionSwitchControlPresenter()
         let router = ActionSwitchControlRouter()
         

@@ -14,26 +14,36 @@ protocol ShutterButtonCellOutput: AnyObject {
 
 class ShutterButtonCollectionViewCell: UICollectionViewCell {
     
-    @IBOutlet weak var shutterButton: ShutterButton!
+    // MARK: - UI Elements
     
-    weak var output: ShutterButtonCellOutput?
-
+    let shutterButton = ShutterButton()
+    
     /// Replaces the shutter while the controls are arranged:
     /// a control dropped here is removed from the grid
     private lazy var trashImageView: UIImageView = {
-        let configuration = UIImage.SymbolConfiguration(pointSize: 34, weight: .light)
+        let configuration = UIImage.SymbolConfiguration(pointSize: Constants.trashPointSize, weight: .light)
         let imageView = UIImageView(image: UIImage(systemName: "trash", withConfiguration: configuration))
         imageView.tintColor = .white
         imageView.isHidden = true
         imageView.isAccessibilityElement = true
         imageView.accessibilityLabel = "Remove from Board"
 
-        contentView.addSubview(imageView)
-        imageView.ezl.centerXToSuperview()
-        imageView.ezl.centerYToSuperview()
-
         return imageView
     }()
+
+    weak var output: ShutterButtonCellOutput?
+
+    // MARK: - Lifecycle
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        commonInit()
+    }
+
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        commonInit()
+    }
 
     func setTrashMode(active: Bool) {
         shutterButton.isHidden = active
@@ -46,12 +56,42 @@ class ShutterButtonCollectionViewCell: UICollectionViewCell {
             self.trashImageView.transform = isHighlighted ? CGAffineTransform(scaleX: 1.3, y: 1.3) : .identity
         }
     }
-    
-    @IBAction func didTapOnShutterButton(_ sender: Any) {
-        // output?.onShutterButtonTap()
+
+}
+
+// MARK: - Private
+private extension ShutterButtonCollectionViewCell {
+
+    enum Constants {
+        static let shutterButtonSize = CGSize(width: 58.0, height: 58.0)
+        static let trashPointSize: CGFloat = 34.0
     }
-    
-    @IBAction func didTouchShutterButton(_ sender: Any) {
-        output?.onShutterButtonTap()
+
+    func commonInit() {
+        setupAppearance()
+        setupSubviews()
+        setupLayout()
     }
+
+    func setupAppearance() {
+        clipsToBounds = true
+        isMultipleTouchEnabled = true
+
+        shutterButton.setImage(UIImage(named: "Shutter Image"), for: .normal)
+        // The photo is taken on the touch itself, not when the finger goes up
+        shutterButton.addAction(UIAction { [weak self] _ in self?.output?.onShutterButtonTap() }, for: .touchDown)
+    }
+
+    func setupSubviews() {
+        contentView.addSubview(shutterButton)
+        contentView.addSubview(trashImageView)
+    }
+
+    func setupLayout() {
+        shutterButton.ezl.centerInSuperview()
+        shutterButton.ezl.size(Constants.shutterButtonSize)
+
+        trashImageView.ezl.centerInSuperview()
+    }
+
 }

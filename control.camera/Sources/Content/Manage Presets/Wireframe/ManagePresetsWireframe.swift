@@ -9,9 +9,6 @@ import UIKit
 
 final class ManagePresetsWireframe: BaseWireframe {
 
-    // The screen is built in code with Auto Layout,
-    // so the storyboard overrides are intentionally not provided
-
     func presentIn(_ parent: UIViewController?,
                    moduleOutput: ManagePresetsModuleOutput? = nil) {
         guard let viewController = self.createModule(moduleOutput: moduleOutput),

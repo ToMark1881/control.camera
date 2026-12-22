@@ -11,14 +11,6 @@ import UIKit
 
 class RangeWithDefaultSwitchControlWireframe: BaseWireframe {
     
-    override func storyboardName() -> String {
-        return "RangeWithDefaultSwitchControl"
-    }
-    
-    override func identifier() -> String {
-        return "RangeWithDefaultSwitchControlViewController"
-    }
-    
     func pushFrom(_ parent: UINavigationController?,
                   moduleInput: inout RangeWithDefaultSwitchControlModuleInput?,
                   moduleOutput: SwitchControlModuleOutput? = nil) {
@@ -60,7 +52,7 @@ class RangeWithDefaultSwitchControlWireframe: BaseWireframe {
     
     func createModule(moduleInput: inout RangeWithDefaultSwitchControlModuleInput?,
                       moduleOutput: SwitchControlModuleOutput?) -> RangeWithDefaultSwitchControlViewController? {
-        guard let view: RangeWithDefaultSwitchControlViewController = initializeController() else { return nil }
+        let view = RangeWithDefaultSwitchControlViewController()
         let presenter = RangeWithDefaultSwitchControlPresenter()
         let router = RangeWithDefaultSwitchControlRouter()
         
