@@ -2768,6 +2768,7 @@
         { "path": "PipelineKernelsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "PipelineTestSupport.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "PresetMapperTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "DefaultBoardTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "AnalyticsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "FilmPresetsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "LibraryStripLayoutTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },

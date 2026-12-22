@@ -56,8 +56,8 @@ extension ActionSwitchControlViewController: ActionSwitchControlViewInputProtoco
     }
     
     func changeAppearanceDuringArrangement(_ isActive: Bool) {
-        switchNameLabel.textColor = isActive ? ApplicationColors.orangeColor() : ApplicationColors.textLabelColor()
-        switchValueLabel.textColor = isActive ? ApplicationColors.orangeColor() : ApplicationColors.textLabelColor()
+        switchNameLabel.textColor = isActive ? UIColor.Control.yellow : ApplicationColors.textLabelColor()
+        switchValueLabel.textColor = isActive ? UIColor.Control.yellow : ApplicationColors.textLabelColor()
     }
     
     func updateTitle(_ title: String) {

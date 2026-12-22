@@ -24,7 +24,8 @@ class ControlArrangeServiceImplementation: ControlArrangeService {
     private enum Constants {
         static let userDefaultsArrangementKey = "userDefaultsArrangementKey"
         /// The sixth row of the screen is occupied by the fixed dock,
-        /// so the arrangeable grid is 3 columns by 5 rows
+        /// so the arrangeable grid is 3 columns by 5 rows. Slots go down
+        /// the columns: 0...4 is the left one, top to bottom
         static let controlsPerPage = 3 * 5
         static let pagesCount = 3
         static let totalControlsCount = controlsPerPage * pagesCount
