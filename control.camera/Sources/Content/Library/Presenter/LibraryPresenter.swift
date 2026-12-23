@@ -24,6 +24,8 @@ final class LibraryPresenter: BasePresenter {
     /// The photo being prepared for the share sheet
     private var sharedIdentifier: String?
     private var photosCount = 0
+    private var hasShownControlPhoto = false
+    private var hasFailed = false
     private var selectedDetails: PhotoDetails?
     private var detailsWorkItem: DispatchWorkItem?
     private var cancelDetailsRequest: (() -> Void)?
@@ -83,6 +85,7 @@ extension LibraryPresenter: LibraryViewOutput {
 
         selectedIndex = index
         selectedPhoto = photo
+        hasShownControlPhoto = hasShownControlPhoto || photoMarks(at: index).isShotWithControl
         view.setup(with: makeProps(for: photo))
         loadDetails(of: photo)
     }
@@ -130,6 +133,7 @@ extension LibraryPresenter: LibraryViewOutput {
             case .success(let url):
                 self.router.presentShareSheet(for: url, from: button)
             case .failure(let error):
+                self.hasFailed = true
                 Logger.shared.log(error, descriptions: "LibraryPresenter: cannot export the photo")
                 AlertController.alert("Couldn't share the photo", message: "Check your connection and try again.")
             }
@@ -137,7 +141,8 @@ extension LibraryPresenter: LibraryViewOutput {
     }
 
     func onDeleteButtonTap() {
-        photoLibraryService.deletePhoto(at: selectedIndex) { error in
+        photoLibraryService.deletePhoto(at: selectedIndex) { [weak self] error in
+            self?.hasFailed = true
             Logger.shared.log(error, descriptions: "LibraryPresenter: cannot delete the photo")
             AlertController.alert("Couldn't delete the photo", message: "Please try again.")
         }
@@ -148,8 +153,10 @@ extension LibraryPresenter: LibraryViewOutput {
     }
 
     func onClosed() {
+        let isGoodVisit = hasShownControlPhoto && !hasFailed
+
         router.dismiss { [moduleOutput] in
-            moduleOutput?.didCloseLibrary()
+            moduleOutput?.didCloseLibrary(isGoodVisit: isGoodVisit)
         }
     }
 

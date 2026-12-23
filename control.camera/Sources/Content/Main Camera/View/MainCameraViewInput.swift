@@ -25,4 +25,5 @@ protocol MainCameraViewInputProtocol: BaseViewControllerProtocol {
     func setFocusIndicator(at point: CGPoint?, isLocked: Bool)
     /// The newest photo takes the place of the arrange control on the Shoot page
     func setLastPhoto(_ image: UIImage?)
+    func showMessage(_ text: String)
 }

@@ -20,11 +20,13 @@ enum AnalyticsEvent: String {
     case paywallShown = "Paywall.shown"
     /// How a purchase, a restore or a redeemed code ended
     case purchaseFinished = "Purchase.finished"
+    /// Whether the user is satisfied with the app, see FeedbackReason
+    case feedbackFinished = "Feedback.finished"
 
     /// No more than this many in a session, the rest are dropped
     var sessionCap: Int {
         switch self {
-        case .onboardingFinished:
+        case .onboardingFinished, .feedbackFinished:
             return 1
         case .shootFinished, .paywallShown:
             return 5
@@ -46,6 +48,10 @@ enum AnalyticsError: String {
 /// Anonymous usage statistics through TelemetryDeck. Never pass photo
 /// content, metadata, preset names or anything else the user typed
 protocol AnalyticsService: AnyObject {
+    /// When something last failed, known even while the analytics is off.
+    /// Read it on the main thread
+    var lastErrorDate: Date? { get }
+
     /// Call once on app launch. Does nothing without Secrets.plist
     func start()
 
@@ -108,6 +114,8 @@ final class AnalyticsServiceImplementation: AnalyticsService {
     var presetsStorage: PresetsStorage!
     var arrangeService: ControlArrangeService!
 
+    private(set) var lastErrorDate: Date?
+
     // MARK: - Private
 
     /// nil until the start: the SDK refuses signals before it
@@ -158,6 +166,8 @@ final class AnalyticsServiceImplementation: AnalyticsService {
 
     func track(error: AnalyticsError) {
         DispatchQueue.main.async {
+            self.lastErrorDate = Date()
+
             guard self.config != nil,
                   self.isUnderCap(error.rawValue, cap: Constants.errorSessionCap) else {
                 return

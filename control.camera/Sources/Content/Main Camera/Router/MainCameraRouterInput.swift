@@ -103,6 +103,8 @@ protocol MainCameraRouterInputProtocol: AnyObject {
     func presentFullPaywall(moduleOutput: PaywallModuleOutput)
 
     func presentLibrary(origin: LibraryOrigin?, moduleOutput: LibraryModuleOutput)
+
+    func presentFeedback(moduleOutput: FeedbackModuleOutput)
     
     func setupEmptyControl(for view: UIView,
                            moduleInput: inout SwitchControlModuleInput?,

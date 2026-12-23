@@ -25,6 +25,7 @@ class MainCameraRouter: BaseRouter {
     private lazy var managePresetsWireframe = { ManagePresetsWireframe() }()
     private lazy var paywallWireframe = { PaywallWireframe() }()
     private lazy var libraryWireframe = { LibraryWireframe() }()
+    private lazy var feedbackWireframe = { FeedbackWireframe() }()
     
 }
 
@@ -172,6 +173,13 @@ extension MainCameraRouter: MainCameraRouterInputProtocol {
         guard !libraryWireframe.isShowed else { return }
 
         libraryWireframe.presentIn(view, origin: origin, moduleOutput: moduleOutput)
+    }
+
+    func presentFeedback(moduleOutput: FeedbackModuleOutput) {
+        // The question can wait, whatever is open now is more important
+        guard view.presentedViewController == nil else { return }
+
+        feedbackWireframe.presentIn(view, moduleOutput: moduleOutput)
     }
 
     func setupLibraryControl(for view: UIView,

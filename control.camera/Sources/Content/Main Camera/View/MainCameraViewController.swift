@@ -30,6 +30,11 @@ class MainCameraViewController: BaseViewController {
     private let lastPhotoContainerView = UIView()
     private let lastPhotoButton = UIButton()
 
+    private enum MessageConstants {
+        static let topOffset: CGFloat = 4.0
+        static let horizontalInset: CGFloat = 18.5
+    }
+
     private enum LastPhotoConstants {
         static let verticalInset: CGFloat = 14.0
         static let cornerRadius: CGFloat = 10.0
@@ -246,6 +251,15 @@ extension MainCameraViewController: MainCameraViewInputProtocol {
 
     func setLastPhoto(_ image: UIImage?) {
         lastPhotoButton.setImage(image, for: .normal)
+    }
+
+    func showMessage(_ text: String) {
+        let messageView = MessageView(text: text)
+
+        view.addSubview(messageView)
+        messageView.ezl.topToSuperview(offset: MessageConstants.topOffset, usingSafeArea: true)
+        messageView.ezl.horizontalToSuperview(insets: .horizontal(MessageConstants.horizontalInset))
+        messageView.showAndRemove()
     }
 
     func setArrangeMode(active: Bool) {

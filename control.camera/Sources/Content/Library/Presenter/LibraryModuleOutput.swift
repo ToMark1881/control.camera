@@ -7,5 +7,7 @@
 import Foundation
 
 protocol LibraryModuleOutput: AnyObject {
-    func didCloseLibrary()
+    /// - Parameter isGoodVisit: the user has seen a photo of their own shot
+    /// with the app, and nothing has failed
+    func didCloseLibrary(isGoodVisit: Bool)
 }

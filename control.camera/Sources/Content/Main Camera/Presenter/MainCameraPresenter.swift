@@ -68,10 +68,17 @@ class MainCameraPresenter: BasePresenter {
     var onboardingService: OnboardingService!
     var lastPhotoService: LastPhotoService!
     var analyticsService: AnalyticsService!
+    var feedbackService: FeedbackService!
 
     /// The photos of the current visit, sent as one event
     var shootSummary = ShootSummary()
     var captureTrigger = ShootSummary.Trigger.screen
+
+    /// A visit lasts until the app goes to the background
+    var visitStartDate = Date()
+    var lastPaywallDate: Date?
+    /// The question that is about to appear
+    var feedbackWorkItem: DispatchWorkItem?
 
     /// What the user did with the frame of the Shoot page
     enum FrameFocusState {
@@ -247,6 +254,8 @@ extension MainCameraPresenter: MainCameraViewOutputProtocol {
 
     func onApplicationDidEnterBackground() {
         trackShootSummary()
+        cancelFeedback()
+        visitStartDate = Date()
     }
     
 }
@@ -326,6 +335,7 @@ extension MainCameraPresenter: CameraConfigurationOutput {
     }
     
     func willCapture() {
+        cancelFeedback()
         view.setCaptureAnimation(active: true)
         soundService.play()
         shutterButtonInput?.setShutterButton(enabled: false)
@@ -335,6 +345,7 @@ extension MainCameraPresenter: CameraConfigurationOutput {
         view.setCaptureAnimation(active: false)
         shutterButtonInput?.setShutterButton(enabled: true)
         addPhotoToShootSummary()
+        feedbackService.didTakePhoto()
 
         presentFirstPhotoPaywallIfNeeded()
     }
@@ -353,6 +364,7 @@ extension MainCameraPresenter: CameraConfigurationOutput {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
             guard let self = self else { return }
 
+            self.lastPaywallDate = Date()
             self.router.presentFullPaywall(moduleOutput: self)
         }
     }
@@ -369,6 +381,7 @@ extension MainCameraPresenter: SwitchControlModuleOutput {
            !proSubscriptionService.isProUnlocked,
            hasActiveProValue(control) {
             revertProControl(control)
+            lastPaywallDate = Date()
             router.presentPaywall(gate: .control(control.controlType), moduleOutput: self)
             return
         }
@@ -902,6 +915,7 @@ private extension MainCameraPresenter {
             return
         }
 
+        lastPaywallDate = Date()
         router.presentPaywall(gate: .preset(film: film(in: preset.values)), moduleOutput: self)
     }
 
@@ -1076,6 +1090,7 @@ private extension MainCameraPresenter {
         // The camera stays on the screen under the library, but the volume
         // buttons must not take photos there
         captureEventService.stop()
+        cancelFeedback()
         router.presentLibrary(origin: view.libraryOrigin, moduleOutput: self)
     }
     
@@ -1093,10 +1108,14 @@ extension MainCameraPresenter: PaywallModuleOutput {
 
 extension MainCameraPresenter: LibraryModuleOutput {
 
-    func didCloseLibrary() {
+    func didCloseLibrary(isGoodVisit: Bool) {
         captureEventService.start()
         // The access to the photos can be given in the library
         lastPhotoService.start()
+
+        if isGoodVisit {
+            askForFeedbackIfNeeded()
+        }
     }
 
 }

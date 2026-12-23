@@ -647,6 +647,12 @@
                     "Staging/compile-sources",
                   ],
                 }, {
+                  "path": "FeedbackService.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
                   "path": "OnboardingService.swift",
                   "target-membership": [
                     "control.camera/compile-sources",
@@ -961,6 +967,12 @@
                             "Staging/compile-sources",
                           ],
                         }, {
+                          "path": "MessageView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
                           "path": "PipelinePreviewView.swift",
                           "target-membership": [
                             "control.camera/compile-sources",
@@ -1010,6 +1022,12 @@
                           ],
                         }, {
                           "path": "MainCameraPresenter+Analytics.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "MainCameraPresenter+Feedback.swift",
                           "target-membership": [
                             "control.camera/compile-sources",
                             "Staging/compile-sources",
@@ -1328,6 +1346,126 @@
                       "children": [
                         {
                           "path": "PaywallWireframe.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Feedback",
+                  "children": [
+                    {
+                      "kind": "group",
+                      "path": "Entities",
+                      "children": [
+                        {
+                          "path": "FeedbackReason.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "FeedbackReasonViewProps.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "FeedbackViewProps.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Presenter",
+                      "children": [
+                        {
+                          "path": "FeedbackModuleInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "FeedbackModuleOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "FeedbackPresenter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Router",
+                      "children": [
+                        {
+                          "path": "FeedbackRouter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "FeedbackRouterInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "FeedbackRouterOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "View",
+                      "children": [
+                        {
+                          "path": "FeedbackOptionButton.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "FeedbackViewController.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "FeedbackViewInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "FeedbackViewOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Wireframe",
+                      "children": [
+                        {
+                          "path": "FeedbackWireframe.swift",
                           "target-membership": [
                             "control.camera/compile-sources",
                             "Staging/compile-sources",
@@ -2617,6 +2755,7 @@
         { "path": "PresetMapperTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "DefaultBoardTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "AnalyticsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "FeedbackTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "FilmPresetsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "LibraryStripLayoutTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "ControlDrumViewTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
