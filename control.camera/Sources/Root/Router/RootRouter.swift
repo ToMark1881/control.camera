@@ -29,8 +29,8 @@ extension RootRouter: RootRouterInputProtocol {
                                       moduleOutput: moduleOutput)
     }
     
-    func presentMainCamera() {
-        mainCameraWireframe.presentIn(view)
+    func presentMainCamera(animated: Bool) {
+        mainCameraWireframe.presentIn(view, animated: animated)
     }
     
 }

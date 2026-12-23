@@ -9,5 +9,5 @@
 import UIKit
 
 protocol RootViewInputProtocol: BaseViewControllerProtocol {
-        
+    func playLogoAnimation()
 }

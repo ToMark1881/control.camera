@@ -19,6 +19,8 @@ class RootViewController: BaseViewController {
     private let logoEllipseImageView = UIImageView(image: UIImage(named: "Ellipse from Logo"))
     private let logoImageView = UIImageView(image: UIImage(named: "Logo without Ellipse"))
 
+    private var hasAppeared = false
+
     // MARK: - Lifecycle
 
     override func viewDidLoad() {
@@ -27,13 +29,25 @@ class RootViewController: BaseViewController {
         setupUI()
         setupSubviews()
         setupLayout()
+    }
 
-        animateEllipse()
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+
+        // Appears again when the onboarding closes
+        guard !hasAppeared else { return }
+
+        hasAppeared = true
+        output.onFirstAppearance()
     }
 
 }
 
 extension RootViewController: RootViewInputProtocol {
+
+    func playLogoAnimation() {
+        animateEllipse()
+    }
 
 }
 
@@ -85,7 +99,7 @@ private extension RootViewController {
                            animations: { [weak self] in
                 self?.logoEllipseImageView.transform = finalTransformation
             }) { [weak self] _ in
-                self?.output.didCompleteInitialisation()
+                self?.output.didFinishLogoAnimation()
             }
         }
     }

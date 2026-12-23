@@ -9,5 +9,6 @@
 import UIKit
 
 protocol RootViewOutputProtocol: AnyObject {
-    func didCompleteInitialisation()
+    func onFirstAppearance()
+    func didFinishLogoAnimation()
 }

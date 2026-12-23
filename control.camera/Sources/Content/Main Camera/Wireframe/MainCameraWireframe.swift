@@ -21,6 +21,7 @@ class MainCameraWireframe: BaseWireframe {
     }
     
     func presentIn(_ parent: UIViewController?,
+                   animated: Bool,
                    moduleOutput: MainCameraModuleOutput? = nil) {
         guard let viewController = self.createModule(moduleOutput: moduleOutput),
               let parent = parent else { return }
@@ -29,7 +30,7 @@ class MainCameraWireframe: BaseWireframe {
         self.presentedViewController = viewController
         
         navigationController.modalPresentationStyle = .fullScreen
-        parent.present(navigationController, animated: true, completion: nil)
+        parent.present(navigationController, animated: animated, completion: nil)
     }
     
     func createModule(moduleOutput: MainCameraModuleOutput?) -> MainCameraViewController? {

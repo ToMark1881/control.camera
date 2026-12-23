@@ -29,12 +29,18 @@ extension RootPresenter: RootModuleInput {
 // MARK: - View - Presenter
 extension RootPresenter: RootViewOutputProtocol {
     
-    func didCompleteInitialisation() {
+    func onFirstAppearance() {
+        // The camera must open at once: only the first launch shows
+        // the logo animation, before the onboarding
         if onboardingService.isOnboarded {
-            router.presentMainCamera()
+            router.presentMainCamera(animated: false)
         } else {
-            router.presentOnboarding(with: self)
+            view.playLogoAnimation()
         }
+    }
+
+    func didFinishLogoAnimation() {
+        router.presentOnboarding(with: self)
     }
     
 }
@@ -50,7 +56,7 @@ extension RootPresenter: OnboardingModuleOutput {
         onboardingService.mark()
         analyticsService.track(.onboardingFinished)
         
-        router.presentMainCamera()
+        router.presentMainCamera(animated: true)
     }
     
 }
