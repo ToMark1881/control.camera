@@ -71,7 +71,7 @@ final class ControlDrumView: UIView {
 
         // How long the drum stays after the finger is gone
         static let tapHoldTime: CFTimeInterval = 0.25
-        static let dragHoldTime: CFTimeInterval = 0.45
+        static let dragHoldTime: CFTimeInterval = 0.25
         static let returnHoldTime: CFTimeInterval = 0.6
     }
 
