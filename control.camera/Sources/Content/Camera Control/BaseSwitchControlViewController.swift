@@ -26,6 +26,11 @@ class BaseSwitchControlViewController: BaseViewController {
         static let arrangeButtonSize = CGSize(width: 22.0, height: 22.0)
         static let arrangeButtonOffset: CGFloat = 1.0
         static let yieldingPriority = UILayoutPriority(999)
+        /// The corner radius drawn in the frame image and the side of that image
+        static let frameCornerRadius: CGFloat = 10.0
+        static let frameImageSide: CGFloat = 114.0
+        static let backingFadeDuration: TimeInterval = 0.25
+        static let backingAlphaStep: CGFloat = 0.02
     }
 
     /// The title is right above the center of the control, the value is right below it
@@ -33,6 +38,8 @@ class BaseSwitchControlViewController: BaseViewController {
 
     // MARK: - UI Elements
 
+    /// Keeps the white parts of the control readable over a bright preview
+    private let backingView = UIView()
     /// Has to stay the first image of the view: the highlight and the PRO badge look for it there
     let frameImageView = UIImageView(image: UIImage(named: "Control Background (no lines)"))
     let linesImageView = UIImageView(image: UIImage(named: "Control Interactive Lines"))
@@ -58,6 +65,12 @@ class BaseSwitchControlViewController: BaseViewController {
         setupLayout()
     }
 
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+
+        backingView.layer.cornerRadius = Constants.frameCornerRadius * backingView.bounds.width / Constants.frameImageSide
+    }
+
     override func didMove(toParent parent: UIViewController?) {
         super.didMove(toParent: parent)
 
@@ -69,9 +82,24 @@ class BaseSwitchControlViewController: BaseViewController {
         drumView.setTitle(title)
     }
 
+    func setBacking(alpha: CGFloat) {
+        // The preview is never still: small changes are not worth an animation
+        guard abs(backingView.alpha - alpha) > Constants.backingAlphaStep else { return }
+
+        UIView.animate(withDuration: Constants.backingFadeDuration,
+                       delay: 0.0,
+                       options: [.beginFromCurrentState, .allowUserInteraction, .curveLinear]) {
+            self.backingView.alpha = alpha
+        }
+    }
+
     // MARK: - Setup
 
     func setupUI() {
+        backingView.backgroundColor = .black
+        backingView.alpha = 0.0
+        backingView.isUserInteractionEnabled = false
+
         [frameImageView, linesImageView].forEach({
             $0.contentMode = .scaleAspectFit
             $0.clipsToBounds = true
@@ -97,6 +125,7 @@ class BaseSwitchControlViewController: BaseViewController {
     }
 
     func setupSubviews() {
+        view.addSubview(backingView)
         view.addSubview(frameImageView)
         view.addSubview(linesImageView)
         view.addSubview(drumView)
@@ -111,6 +140,7 @@ class BaseSwitchControlViewController: BaseViewController {
         frameImageView.ezl.leading(to: view, offset: Constants.minimumSideInset, relation: .greaterThanOrEqual)
         frameImageView.ezl.aspectRatio(1.0, priority: Constants.yieldingPriority)
 
+        backingView.ezl.edges(to: frameImageView)
         linesImageView.ezl.edges(to: frameImageView)
         drumView.ezl.edges(to: frameImageView)
 

@@ -15,4 +15,6 @@ protocol CameraViewConfiguration where Self: BaseViewControllerProtocol {
     func setupCameraLayer(_ layer: CALayer)
     func showControlContainer(_ isActive: Bool)
     func setCameraLayer(hidden: Bool)
+    /// Darkens the place under the controls that lie on a bright part of the frame
+    func updateControlsBacking(with lumaMap: PreviewLumaMap)
 }
