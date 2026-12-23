@@ -292,6 +292,46 @@ extension MainCameraViewController: CameraViewConfiguration {
         }
     }
     
+    func updateControlsBacking(with lumaMap: PreviewLumaMap) {
+        let cameraSize = cameraContainerView.bounds.size
+
+        guard cameraSize.width > 0.0, cameraSize.height > 0.0 else { return }
+
+        children
+            .compactMap({ $0 as? BaseSwitchControlViewController })
+            .filter({ $0.view.window != nil })
+            .forEach { control in
+                let frame = restingCameraFrame(of: control.view)
+                let unitRect = CGRect(x: frame.minX / cameraSize.width,
+                                      y: frame.minY / cameraSize.height,
+                                      width: frame.width / cameraSize.width,
+                                      height: frame.height / cameraSize.height)
+
+                control.setBacking(alpha: lumaMap.backingAlpha(in: unitRect))
+            }
+    }
+    
+}
+
+// MARK: - Controls backing
+private extension MainCameraViewController {
+
+    /// The frame of a control over the camera. While the pager moves it is the
+    /// place where the control comes to rest, so the backing does not flicker
+    func restingCameraFrame(of controlView: UIView) -> CGRect {
+        var frame = controlView.convert(controlView.bounds, to: cameraContainerView)
+
+        if controlView.isDescendant(of: collectionView) {
+            let pageOffset = controlView.convert(controlView.bounds, to: collectionView).minX
+                .truncatingRemainder(dividingBy: collectionView.bounds.width)
+            let pageOrigin = cameraContainerView.convert(collectionView.frame.origin, from: view)
+
+            frame.origin.x = pageOrigin.x + pageOffset
+        }
+
+        return frame
+    }
+
 }
 
 // MARK: - Control adjusting

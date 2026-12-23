@@ -673,6 +673,12 @@
                             "Staging/compile-sources",
                           ],
                         }, {
+                          "path": "PreviewLumaMap.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
                           "path": "CroppingService.swift",
                           "target-membership": [
                             "control.camera/compile-sources",
@@ -2759,6 +2765,7 @@
         { "path": "FilmPresetsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "LibraryStripLayoutTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "ControlDrumViewTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "PreviewLumaMapTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "PhotoTimelineTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "PhotoDetailsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
       ],
