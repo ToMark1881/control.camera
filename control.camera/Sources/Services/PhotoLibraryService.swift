@@ -40,6 +40,10 @@ protocol PhotoLibraryService: AnyObject {
     /// answered. Without the access there are no photos
     func start(completion: @escaping (_ isAccessGranted: Bool) -> Void)
 
+    /// The app has just changed the library itself and does not wait to be told about it.
+    /// The output is not called
+    func refresh()
+
     func photo(at index: Int) -> LibraryPhoto?
     func marks(at index: Int) -> LibraryPhotoMarks
     func index(ofPhotoWith identifier: String) -> Int?
@@ -122,6 +126,12 @@ final class PhotoLibraryServiceImplementation: NSObject, PhotoLibraryService {
         }
     }
 
+    func refresh() {
+        if fetchResult != nil {
+            fetchPhotos()
+        }
+    }
+
     func photo(at index: Int) -> LibraryPhoto? {
         return asset(at: index).map({ LibraryPhoto(identifier: $0.localIdentifier, creationDate: $0.creationDate) })
     }
@@ -201,11 +211,13 @@ final class PhotoLibraryServiceImplementation: NSObject, PhotoLibraryService {
     func loadDetails(at index: Int, completion: @escaping (PhotoDetails) -> Void) -> (() -> Void) {
         guard let asset = asset(at: index) else { return {} }
 
-        var details = PhotoDetails(size: CGSize(width: asset.pixelWidth, height: asset.pixelHeight),
-                                   isRAW: marks(at: index).isRAW)
+        let isRAW = marks(at: index).isRAW
+        var details = PhotoDetails(size: CGSize(width: asset.pixelWidth, height: asset.pixelHeight), isRAW: isRAW)
         // Not worth downloading the original
         let options = PHContentEditingInputRequestOptions()
         options.isNetworkAccessAllowed = false
+        // An edited RAW is described by its own file, not by the JPEG that shows the edit
+        options.canHandleAdjustmentData = { _ in isRAW }
 
         let requestID = asset.requestContentEditingInput(with: options) { input, _ in
             DispatchQueue.global(qos: .userInitiated).async {

@@ -12,4 +12,6 @@ struct ShootSettingViewProps: Equatable {
     let value: String
     /// Auto and base values are shown dimmed
     let isDefault: Bool
+    /// The values changed by the editor are yellow
+    var isHighlighted = false
 }

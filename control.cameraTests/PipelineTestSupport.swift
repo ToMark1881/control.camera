@@ -48,10 +48,10 @@ enum TestImage {
 }
 
 /// A linear DNG of one gray level, like ProRAW: optionally with a profile
-/// gain map that multiplies every pixel
+/// gain map that multiplies every pixel, or with light above display white
 enum TestDNG {
 
-    static func make(level: Double, gain: Float? = nil) -> Data {
+    static func make(level: Double, gain: Float? = nil, baselineExposure: Int32 = 0) -> Data {
         let width = 240
         let height = 320
         let pixels = bytes([UInt16](repeating: UInt16(level * 65535), count: width * height * 3))
@@ -76,8 +76,9 @@ enum TestDNG {
             (50707, 1, 4, Data([1, 4, 0, 0])),
             (50708, 2, 5, Data("Test\0".utf8)),
             (50717, 4, 3, bytes([UInt32](repeating: 65535, count: 3))),
-            (50721, 10, 9, bytes(colorMatrix.flatMap({ [$0, 10000] }))),
+            (50721, 10, 9, bytes(colorMatrix.flatMap({ [$0, 10000] as [Int32] }))),
             (50728, 5, 3, bytes([UInt32](repeating: 1, count: 6))),
+            (50730, 10, 1, bytes([baselineExposure, 1])),
             (50778, 3, 1, bytes([UInt16(21)]))
         ]
 

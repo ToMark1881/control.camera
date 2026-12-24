@@ -55,3 +55,36 @@ extension CameraControl {
     }
 
 }
+
+// MARK: - Value for the settings strip
+extension CameraControl {
+
+    /// The text of the current value and whether it is the auto or base one;
+    /// nil for controls without a value
+    var valueDescription: (value: String, isDefault: Bool)? {
+        switch valueType {
+        case .simple(let value):
+            return (value.isActive ? "On" : "Off", !value.isActive)
+        case .array(let value):
+            return (value.selected ?? value.array.first ?? "", false)
+        case .arrayWithDefault(let value):
+            return (value.array.selected ?? value.defaultValue, value.isDefaultSelected)
+        case .range(let value):
+            return (rangeDescription(of: value.selected ?? value.min, isWhole: value.step > 1), false)
+        case .rangeWithDefault(let value):
+            guard let selected = value.range.selected else {
+                return (value.defaultValue, true)
+            }
+
+            return (rangeDescription(of: selected, isWhole: value.range.step >= 1), false)
+        case .action, .none:
+            return nil
+        }
+    }
+
+    /// The same rounding as in the range control modules
+    private func rangeDescription(of value: CGFloat, isWhole: Bool) -> String {
+        return isWhole ? Int(value).description : Double(value).rounded(toPlaces: 2).description
+    }
+
+}

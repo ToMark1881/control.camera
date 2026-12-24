@@ -40,6 +40,7 @@ final class ShootPageView: UIView {
     var onFrameTap: ((CGPoint) -> Void)?
     /// The same for a long press
     var onFrameHold: ((CGPoint) -> Void)?
+    var onFrameHoldEnd: (() -> Void)?
 
     // MARK: - UI Elements
 
@@ -199,10 +200,15 @@ private extension ShootPageView {
     }
 
     @objc func didHoldFrame(_ recognizer: UILongPressGestureRecognizer) {
-        guard recognizer.state == .began else { return }
-
-        TapticEngineGenerator.generateFeedback(.medium)
-        onFrameHold?(recognizer.location(in: self))
+        switch recognizer.state {
+        case .began:
+            TapticEngineGenerator.generateFeedback(.medium)
+            onFrameHold?(recognizer.location(in: self))
+        case .ended, .cancelled, .failed:
+            onFrameHoldEnd?()
+        default:
+            break
+        }
     }
 
     /// The reticle closes in on the point, blinks while the camera
@@ -313,7 +319,9 @@ private final class ShootSettingItemView: UIControl {
     func setup(with props: ShootSettingViewProps) {
         titleLabel.text = props.title
         valueLabel.text = props.value
-        valueLabel.textColor = UIColor.white.withAlphaComponent(props.isDefault ? Constants.dimmedAlpha : 1.0)
+        valueLabel.textColor = props.isHighlighted
+            ? UIColor.Control.yellow
+            : UIColor.white.withAlphaComponent(props.isDefault ? Constants.dimmedAlpha : 1.0)
 
         accessibilityLabel = props.title
         accessibilityValue = props.value

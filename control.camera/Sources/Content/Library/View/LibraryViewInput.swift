@@ -13,4 +13,6 @@ protocol LibraryViewInput: BaseViewControllerProtocol {
     func showPhotos(count: Int, selectedIndex: Int, isSelectedRemoved: Bool)
     /// Reloads the grid. Until then it can not be opened
     func showGrid(with sections: [LibraryGridSectionViewProps], isScrolledToSelected: Bool)
+    /// A line over the photo that goes away by itself
+    func showToast(_ text: String)
 }

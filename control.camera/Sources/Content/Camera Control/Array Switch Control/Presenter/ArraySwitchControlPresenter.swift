@@ -60,6 +60,10 @@ extension ArraySwitchControlPresenter: ArraySwitchControlModuleInput {
     func setEnabled(_ isEnabled: Bool) {
         view.setEnabled(isEnabled)
     }
+
+    func setValueHighlighted(_ isHighlighted: Bool) {
+        view.setValueHighlighted(isHighlighted)
+    }
     
     func updateTitle(_ title: String) {
         view.updateTitle(title)

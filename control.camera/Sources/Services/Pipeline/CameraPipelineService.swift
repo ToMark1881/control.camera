@@ -106,11 +106,8 @@ class CameraPipelineServiceImplementation: CameraPipelineService {
     func makeImage(from source: PipelineSource, settings: PipelineSettings) -> CIImage {
         // The crop goes first, so the grain and the glow are scaled by the
         // final composition and not by the full sensor frame
-        let sourceExtent = source.image.extent
-        let cropRect = croppingService.crop(size: sourceExtent.size, for: settings.aspectRatio)
-            .offsetBy(dx: sourceExtent.minX, dy: sourceExtent.minY)
-
-        var image = makeImage(from: source.cropped(to: cropRect), recipe: settings.recipe)
+        var image = makeImage(from: source.cropped(to: cropRect(in: source.image.extent, settings: settings)),
+                              recipe: settings.recipe)
 
         if !settings.channels.isNeutral || settings.isBlackWhiteActive {
             // These effects were designed for the 0...1 range, and from
@@ -273,6 +270,21 @@ class CameraPipelineServiceImplementation: CameraPipelineService {
 }
 
 private extension CameraPipelineServiceImplementation {
+
+    func cropRect(in extent: CGRect, settings: PipelineSettings) -> CGRect {
+        guard let rect = settings.cropRect else {
+            return croppingService.crop(size: extent.size, for: settings.aspectRatio)
+                .offsetBy(dx: extent.minX, dy: extent.minY)
+        }
+
+        // Core Image counts from the bottom. Whole pixels keep the edges sharp
+        return CGRect(x: extent.minX + rect.minX * extent.width,
+                      y: extent.maxY - rect.maxY * extent.height,
+                      width: rect.width * extent.width,
+                      height: rect.height * extent.height)
+            .integral
+            .intersection(extent)
+    }
 
     func applyLook(to image: CIImage, recipe: Recipe) -> CIImage {
         guard let look = recipe.look, recipe.lookStrength > 0 else {

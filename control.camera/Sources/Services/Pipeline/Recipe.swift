@@ -101,6 +101,44 @@ extension Recipe {
         }
     }
 
+    /// The dial level that gives the current value, the reverse of `setLevel`.
+    /// nil for a control type that is not a recipe dial
+    func level(for type: ControlType) -> Float? {
+        let level: Float
+
+        switch type {
+        case .exposureValue:
+            level = exposure * 5
+        case .gamma:
+            level = -log2f(gamma) * 10
+        case .shoulder:
+            level = shoulder * 10
+        case .lift:
+            level = log2f(lift) * 10
+        case .highlights:
+            level = highlights * 10
+        case .shadows:
+            level = shadows * 10
+        case .chrome:
+            level = chrome * 10
+        case .look:
+            // A film in full strength needs no dial, the neutral look does
+            level = look == nil || (look != .neutral && lookStrength == 1) ? 0 : lookStrength * 10
+        case .bloomLevel:
+            level = 10 - bloomThreshold * 10
+        case .bloom:
+            level = bloomAmount * 10
+        case .halation:
+            level = halationAmount * 10
+        case .grainSize:
+            level = grainSize
+        default:
+            return nil
+        }
+
+        return level.rounded()
+    }
+
 }
 
 /// The app's own looks. The film looks are .cube resources named after the

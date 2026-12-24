@@ -25,6 +25,9 @@ class RangePickerSwitchControlViewController: BaseSwitchControlViewController {
         super.setupUI()
 
         rangePickerView.drumView = drumView
+        // Read together with the value
+        rangePickerView.titleLabel = switchNameLabel
+        switchNameLabel.isAccessibilityElement = false
         drumView.fadingViews.append(rangePickerView.valueLabel)
     }
 
@@ -46,6 +49,10 @@ class RangePickerSwitchControlViewController: BaseSwitchControlViewController {
         rangePickerViewContainer.ezl.trailing(to: frameImageView)
 
         rangePickerView.view.ezl.edgesToSuperview()
+    }
+
+    override func setValueHighlighted(_ isHighlighted: Bool) {
+        rangePickerView.setValueHighlighted(isHighlighted)
     }
 
 }

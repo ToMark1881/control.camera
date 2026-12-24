@@ -10,6 +10,8 @@ struct PresetWheelViewProps: Equatable {
     let title: String
     let names: [String]
     let selectedIndex: Int
+    /// The rows with the PRO mark
+    var lockedIndexes = Set<Int>()
 }
 
 /// The preset picker of the dock. Collapsed, it is an invisible touch area
@@ -24,6 +26,9 @@ final class PresetWheelView: UIView {
         static let markerOffset: CGFloat = 10.0
         static let listOffset: CGFloat = 14.0
         static let fontSize: CGFloat = 13.0
+        static let badgeText = "PRO"
+        static let badgeFontSize: CGFloat = 8.0
+        static let badgeOffset: CGFloat = 8.0
 
         /// The part of the dock that opens the wheel: the preset cell
         static let touchAreaWidthRatio: CGFloat = 1.0 / 3.0
@@ -126,18 +131,27 @@ final class PresetWheelView: UIView {
         return isExpanded || point.x >= bounds.width * (1.0 - Constants.touchAreaWidthRatio)
     }
 
+    /// The same as a tap on the preset cell
+    func expand() {
+        guard !isExpanded else { return }
+
+        collapseWorkItem?.cancel()
+        setExpanded(true)
+        settle(to: nearestRow, collapseAfter: Constants.tapCollapseDelay)
+    }
+
     func setup(with props: PresetWheelViewProps) {
         guard props != self.props else { return }
 
-        let didChangeNames = props.names != self.props?.names
+        let didChangeRows = props.names != self.props?.names || props.lockedIndexes != self.props?.lockedIndexes
         self.props = props
 
         titleLabel.text = props.title.uppercased()
         selectionWorkItem?.cancel()
         selectedIndex = props.selectedIndex
 
-        if didChangeNames {
-            rebuildRows(with: props.names)
+        if didChangeRows {
+            rebuildRows(with: props)
         }
 
         if isExpanded {
@@ -340,15 +354,23 @@ private extension PresetWheelView {
 // MARK: - Rows
 private extension PresetWheelView {
 
-    func rebuildRows(with names: [String]) {
+    func rebuildRows(with props: PresetWheelViewProps) {
         rowLabels.forEach({ $0.removeFromSuperview() })
 
-        rowLabels = names.map { name in
+        rowLabels = props.names.enumerated().map { index, name in
             let label = UILabel()
             label.text = name.uppercased()
             label.textColor = .white
-            label.font = .touchSans(weight: .regular, size: Constants.fontSize)
+            // The widest state of the row: the mark must not move with the wheel
+            label.font = .touchSans(weight: .bold, size: Constants.fontSize)
             listView.addSubview(label)
+
+            if props.lockedIndexes.contains(index) {
+                let badgeView = PaywallBadgeView(text: Constants.badgeText, style: .filled, fontSize: Constants.badgeFontSize)
+                label.addSubview(badgeView)
+                badgeView.ezl.centerYToSuperview()
+                badgeView.ezl.leadingToSuperview(offset: label.intrinsicContentSize.width + Constants.badgeOffset)
+            }
 
             return label
         }

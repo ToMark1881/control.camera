@@ -13,4 +13,8 @@ enum FeatureFlags {
     /// same UserDefaults key
     static let isNewPipelineEnabled = !UserDefaults.standard.bool(forKey: "feature.legacyPipeline")
 
+    /// The Edit button of the library. The editor draws with the new
+    /// pipeline only
+    static let isPhotoEditorEnabled = isNewPipelineEnabled
+
 }

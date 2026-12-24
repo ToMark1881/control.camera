@@ -1006,9 +1006,7 @@ private extension MainCameraPresenter {
             return false
         }
 
-        return values.keys.contains(where: {
-            $0 == PresetConstants.filmKey || ControlType(rawValue: $0)?.isProControl == true
-        })
+        return values.keys.contains(where: PresetConstants.isProKey)
     }
 
     func updateModuleInput(for type: ControlType, with control: CameraControl) {

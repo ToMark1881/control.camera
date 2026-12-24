@@ -481,6 +481,18 @@
                   "children": [
                     {
                       "kind": "group",
+                      "path": "Control Board",
+                      "children": [
+                        {
+                          "path": "ControlBoardView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
                       "path": "Alert Controller",
                       "children": [
                         {
@@ -512,6 +524,12 @@
                         "Staging/compile-sources",
                       ],
                     }, {
+                      "path": "HintView.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
                       "path": "TapticEngineGenerator.swift",
                       "encoding": "utf8",
                       "target-membership": [
@@ -533,10 +551,40 @@
               "path": "Services",
               "children": [
                 {
+                  "path": "PhotoEditingInputService.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
+                  "path": "PhotoSavingService.swift",
+                  "target-membership": [
+                    "control.camera/compile-sources",
+                    "Staging/compile-sources",
+                  ],
+                }, {
                   "kind": "group",
                   "path": "Pipeline",
                   "children": [
                     {
+                      "path": "PhotoEditControls.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "PhotoEditHistory.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "PhotoPreviewService.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
                       "path": "CameraPipelineService.swift",
                       "target-membership": [
                         "control.camera/compile-sources",
@@ -550,6 +598,24 @@
                       ],
                     }, {
                       "path": "CubeLUT.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "PhotoAdjustment.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "PhotoRenderingService.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    }, {
+                      "path": "PhotoSource.swift",
                       "target-membership": [
                         "control.camera/compile-sources",
                         "Staging/compile-sources",
@@ -791,6 +857,186 @@
               "path": "Content",
               "children": [
                 {
+                  "kind": "group",
+                  "path": "Photo Editor",
+                  "children": [
+                    {
+                      "kind": "group",
+                      "path": "Entities",
+                      "children": [
+                        {
+                          "path": "EditSummary.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PhotoEditorHintViewProps.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PhotoEditorStartOptionViewProps.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PhotoEditorStartViewProps.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PhotoEditorViewProps.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "SavePhotoCopyViewProps.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "SavePhotoViewProps.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Presenter",
+                      "children": [
+                        {
+                          "path": "PhotoEditorModuleOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PhotoEditorPresenter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Router",
+                      "children": [
+                        {
+                          "path": "PhotoEditorRouter.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PhotoEditorRouterInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PhotoEditorRouterOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "View",
+                      "children": [
+                        {
+                          "path": "DiscardEditsViewController.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PhotoEditorCropView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PhotoEditorPageView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PhotoEditorSheetViewController.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PhotoEditorStartViewController.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PhotoEditorViewController.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "SaveFailureViewController.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "SavePhotoViewController.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "SavingRingView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PhotoEditorViewInput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
+                          "path": "PhotoEditorViewOutput.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    }, {
+                      "kind": "group",
+                      "path": "Wireframe",
+                      "children": [
+                        {
+                          "path": "PhotoEditorWireframe.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                }, {
                   "kind": "group",
                   "path": "Onboarding",
                   "children": [
@@ -1795,6 +2041,12 @@
                       "path": "CameraRangePicker",
                       "children": [
                         {
+                          "path": "RangePickerAccessibleView.swift",
+                          "target-membership": [
+                            "control.camera/compile-sources",
+                            "Staging/compile-sources",
+                          ],
+                        }, {
                           "path": "RangePickerSwitchControlViewController.swift",
                           "target-membership": [
                             "control.camera/compile-sources",
@@ -2447,6 +2699,12 @@
                   "path": "DefaultControlArrangement",
                   "children": [
                     {
+                      "path": "DefaultEditorArrangement.json",
+                      "target-membership": [
+                        "control.camera/resources",
+                        "Staging/resources",
+                      ],
+                    }, {
                       "path": "DefaultControlArrangement.json",
                       "target-membership": [
                         "control.camera/resources",
@@ -2766,6 +3024,9 @@
         { "path": "LibraryStripLayoutTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "ControlDrumViewTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "PreviewLumaMapTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "PhotoAdjustmentTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "PhotoRenderingServiceTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "PhotoEditTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "PhotoTimelineTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "PhotoDetailsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
       ],
@@ -2817,7 +3078,7 @@
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.photography",
         "INFOPLIST_KEY_NSCameraUsageDescription": "To take pictures with a new style",
-        "INFOPLIST_KEY_NSPhotoLibraryUsageDescription": "To save your photos and show them in the library",
+        "INFOPLIST_KEY_NSPhotoLibraryUsageDescription": "To save your photos, show them in the library and edit them",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchStoryboardName": "LaunchScreen",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait",
@@ -2826,7 +3087,7 @@
           "$(inherited)",
           "@executable_path/Frameworks",
         ],
-        "MARKETING_VERSION": "1.1",
+        "MARKETING_VERSION": "1.2",
         "PRODUCT_BUNDLE_IDENTIFIER": "tomark.controlcamera",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "PROVISIONING_PROFILE_SPECIFIER": "",
@@ -2870,7 +3131,7 @@
         "INFOPLIST_FILE": "control.camera/Supporting Files/StagingInfo.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "staging.camera",
         "INFOPLIST_KEY_NSCameraUsageDescription": "To take pictures with a new style",
-        "INFOPLIST_KEY_NSPhotoLibraryUsageDescription": "To save your photos and show them in the library",
+        "INFOPLIST_KEY_NSPhotoLibraryUsageDescription": "To save your photos, show them in the library and edit them",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchStoryboardName": "LaunchScreen",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
@@ -2880,7 +3141,7 @@
           "$(inherited)",
           "@executable_path/Frameworks",
         ],
-        "MARKETING_VERSION": "1.1",
+        "MARKETING_VERSION": "1.2",
         "OTHER_SWIFT_FLAGS": "$(inherited) -D DEBUG",
         "PRODUCT_BUNDLE_IDENTIFIER": "tomark.controlcamera.staging",
         "PRODUCT_NAME": "$(TARGET_NAME)",

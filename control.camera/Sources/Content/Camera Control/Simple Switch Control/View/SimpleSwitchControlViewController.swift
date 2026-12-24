@@ -21,6 +21,11 @@ class SimpleSwitchControlViewController: BaseSwitchControlViewController {
     // MARK: - UI Elements
     
     private let switchValueLabel = UILabel()
+
+    // MARK: - Private variables
+
+    private var isEnabled = true
+    private var isValueHighlighted = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -52,6 +57,11 @@ class SimpleSwitchControlViewController: BaseSwitchControlViewController {
         switchValueLabel.ezl.bottom(to: view, offset: -Constants.valueMinimumBottomOffset, relation: .lessThanOrEqual)
         pinToFrameSides(switchValueLabel)
     }
+
+    override func setValueHighlighted(_ isHighlighted: Bool) {
+        isValueHighlighted = isHighlighted
+        updateValueColor()
+    }
     
 }
 
@@ -64,7 +74,8 @@ extension SimpleSwitchControlViewController: SimpleSwitchControlViewInputProtoco
     }
     
     func setEnabled(_ isEnabled: Bool) {
-        switchValueLabel.textColor = isEnabled ? .white : .gray
+        self.isEnabled = isEnabled
+        updateValueColor()
         switchNameLabel.textColor = isEnabled ? .white : .gray
         view.isUserInteractionEnabled = isEnabled
     }
@@ -84,6 +95,10 @@ extension SimpleSwitchControlViewController: SimpleSwitchControlViewInputProtoco
 }
 
 private extension SimpleSwitchControlViewController {
+
+    func updateValueColor() {
+        switchValueLabel.textColor = isEnabled ? (isValueHighlighted ? UIColor.Control.yellow : .white) : .gray
+    }
     
     func setupControllerForSimpleSwitch() {
         let tap = UITapGestureRecognizer(target: self, action: #selector(didTapOnSwitch))

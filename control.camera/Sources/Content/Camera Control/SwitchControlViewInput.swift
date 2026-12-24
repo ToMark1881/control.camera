@@ -9,6 +9,8 @@ import Foundation
 
 protocol SwitchControlViewInput {
     func setEnabled(_ isEnabled: Bool)
+    /// The value is drawn in yellow
+    func setValueHighlighted(_ isHighlighted: Bool)
     func updateTitle(_ title: String)
     func reactOnControlChange()
 }

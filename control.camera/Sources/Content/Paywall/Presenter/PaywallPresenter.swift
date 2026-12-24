@@ -240,15 +240,17 @@ private extension PaywallPresenter {
             return PaywallGateViewProperties(tileTitle: type.title,
                                              title: "\(type.title) is a PRO control",
                                              description: type == .format
-                                                ? "Save photos as HEIC, RAW or ProRAW."
-                                                : "Adjust it live in the viewfinder, before you shoot.",
+                                                ? "Save photos as HEIC, RAW or ProRAW. JPEG stays free."
+                                                : "Use it in the camera and on any photo in your library.",
                                              unlocksText: "PRO also unlocks \(otherControlsCount) more controls "
                                                 + unlocksSuffix,
                                              allPlansTitle: allPlansTitle)
-        case .preset:
+        case .preset(let film):
             return PaywallGateViewProperties(tileTitle: "Preset",
                                              title: "This preset uses PRO controls",
-                                             description: "It is applied without them until you unlock PRO.",
+                                             description: film == nil
+                                                ? "It is applied without them until you unlock PRO."
+                                                : "A film look is applied after you unlock PRO.",
                                              unlocksText: "PRO unlocks \(ControlType.proControlTypes.count) controls "
                                                 + unlocksSuffix,
                                              allPlansTitle: allPlansTitle)

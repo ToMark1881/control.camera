@@ -32,7 +32,7 @@ extension MainCameraPresenter {
     func reloadShootSettings() {
         let props: [ShootSettingViewProps] = MainCameraPresenter.shootSettingsOrder.compactMap { type in
             guard let control = storedControl(for: type),
-                  let (value, isDefault) = valueDescription(of: control),
+                  let (value, isDefault) = control.valueDescription,
                   !value.isEmpty else {
                 return nil
             }
@@ -218,34 +218,6 @@ private extension MainCameraPresenter {
         default:
             return settingsStorage.recipeControls[type]
         }
-    }
-
-    /// - Returns: the text of the current value and whether it is the
-    /// auto or base one; nil for controls without a value
-    func valueDescription(of control: CameraControl) -> (value: String, isDefault: Bool)? {
-        switch control.valueType {
-        case .simple(let value):
-            return (value.isActive ? "On" : "Off", !value.isActive)
-        case .array(let value):
-            return (value.selected ?? value.array.first ?? "", false)
-        case .arrayWithDefault(let value):
-            return (value.array.selected ?? value.defaultValue, value.isDefaultSelected)
-        case .range(let value):
-            return (rangeDescription(of: value.selected ?? value.min, step: value.step), false)
-        case .rangeWithDefault(let value):
-            guard let selected = value.range.selected else {
-                return (value.defaultValue, true)
-            }
-
-            return (rangeDescription(of: selected, step: value.range.step), false)
-        case .action, .none:
-            return nil
-        }
-    }
-
-    /// The same rounding as in the range control modules
-    func rangeDescription(of value: CGFloat, step: CGFloat) -> String {
-        return step > 1 ? Int(value).description : Double(value).rounded(toPlaces: 2).description
     }
 
 }

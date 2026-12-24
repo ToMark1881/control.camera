@@ -22,6 +22,11 @@ enum PresetConstants {
     /// A preset with a film is PRO as a whole
     static let filmKey = "film"
 
+    /// - Parameter key: of a value in a preset or in the edit of a photo
+    static func isProKey(_ key: String) -> Bool {
+        return key == filmKey || ControlType(rawValue: key)?.isProControl == true
+    }
+
 }
 
 /// A saved look. Only the values that differ from the base

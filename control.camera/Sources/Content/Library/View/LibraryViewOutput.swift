@@ -19,6 +19,7 @@ protocol LibraryViewOutput: AnyObject {
     func onFilterButtonTap()
     func onShareButtonTap(_ button: UIView)
     func onDeleteButtonTap()
+    func onEditButtonTap()
     func onMessageButtonTap()
     /// The closing animation has finished
     func onClosed()

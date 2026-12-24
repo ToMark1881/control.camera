@@ -82,6 +82,9 @@ class BaseSwitchControlViewController: BaseViewController {
         drumView.setTitle(title)
     }
 
+    /// Only the controls that show a value have something to mark
+    func setValueHighlighted(_ isHighlighted: Bool) {}
+
     func setBacking(alpha: CGFloat) {
         // The preview is never still: small changes are not worth an animation
         guard abs(backingView.alpha - alpha) > Constants.backingAlphaStep else { return }

@@ -19,6 +19,9 @@ struct PipelineSettings {
 
     /// Width / height of the selected form
     var aspectRatio: CGFloat = FormCameraControl.PhotoAspectRatio.threeByFour.aspectRatio
+    /// The part of the photo to keep, 0...1 from the top left corner.
+    /// nil takes the middle of the photo in `aspectRatio`
+    var cropRect: CGRect?
     /// Percent of the shorter side, 0 when the frame is off
     var frameRelativeWidth: CGFloat = 0
     var frameColor: CGColor = BorderColorCameraControl.BorderColor.white.cgColor
@@ -32,6 +35,7 @@ struct PipelineSettings {
             && channels.isNeutral
             && !isBlackWhiteActive
             && frameRelativeWidth == 0
+            && cropRect == nil
             && aspectRatio == FormCameraControl.PhotoAspectRatio.threeByFour.aspectRatio
     }
 

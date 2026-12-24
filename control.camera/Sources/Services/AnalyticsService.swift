@@ -15,6 +15,8 @@ enum AnalyticsEvent: String {
     case onboardingFinished = "Onboarding.finished"
     /// One visit with at least one photo, see ShootSummary
     case shootFinished = "Shoot.finished"
+    /// A saved edit of a photo from the library, see EditSummary
+    case editFinished = "Edit.finished"
     /// A control was added to the board or removed from it
     case boardChanged = "Board.changed"
     case paywallShown = "Paywall.shown"
@@ -28,7 +30,7 @@ enum AnalyticsEvent: String {
         switch self {
         case .onboardingFinished, .feedbackFinished:
             return 1
-        case .shootFinished, .paywallShown:
+        case .shootFinished, .editFinished, .paywallShown:
             return 5
         case .boardChanged, .purchaseFinished:
             return 10
@@ -42,6 +44,7 @@ enum AnalyticsError: String {
     case processingFailed = "Photo.processingFailed"
     case saveFailed = "Photo.saveFailed"
     case editFailed = "Photo.editFailed"
+    case editorSaveFailed = "Editor.saveFailed"
     case noPlans = "Store.noPlans"
 }
 

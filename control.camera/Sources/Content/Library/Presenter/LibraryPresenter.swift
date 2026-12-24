@@ -148,6 +148,12 @@ extension LibraryPresenter: LibraryViewOutput {
         }
     }
 
+    func onEditButtonTap() {
+        guard let photo = selectedPhoto else { return }
+
+        router.presentPhotoEditor(forPhotoWith: photo.identifier, moduleOutput: self)
+    }
+
     func onMessageButtonTap() {
         router.openApplicationSettings()
     }
@@ -164,6 +170,17 @@ extension LibraryPresenter: LibraryViewOutput {
 
 // MARK: - LibraryModuleInput
 extension LibraryPresenter: LibraryModuleInput {
+
+}
+
+// MARK: - PhotoEditorModuleOutput
+extension LibraryPresenter: PhotoEditorModuleOutput {
+
+    func didSavePhoto(with identifier: String, isCopy: Bool) {
+        photoLibraryService.refresh()
+        showPhotos(selecting: photoLibraryService.index(ofPhotoWith: identifier) ?? selectedIndex)
+        view.showToast(isCopy ? "Saved as a copy" : "Replaced. The original is kept")
+    }
 
 }
 
@@ -262,14 +279,19 @@ private extension LibraryPresenter {
     }
 
     func makeProps(for photo: LibraryPhoto) -> LibraryViewProps {
+        let counter = "\(selectedIndex + 1) of \(photoLibraryService.photosCount)"
+        let isEditAvailable = FeatureFlags.isPhotoEditorEnabled
+        let subtitle = [timeText(of: photo), isEditAvailable ? counter : ""].filter({ !$0.isEmpty })
+
         return LibraryViewProps(title: dateText(of: photo),
-                                subtitle: timeText(of: photo),
-                                counter: "\(selectedIndex + 1) of \(photoLibraryService.photosCount)",
+                                subtitle: subtitle.joined(separator: " · "),
+                                counter: isEditAvailable ? nil : counter,
                                 total: totalText(),
                                 filterTitle: filterTitle(),
                                 details: makeDetailsProps(),
                                 isSharing: sharedIdentifier != nil,
                                 isDeleteEnabled: photoLibraryService.canDeletePhoto(at: selectedIndex),
+                                isEditAvailable: isEditAvailable,
                                 message: nil)
     }
 
@@ -298,6 +320,7 @@ private extension LibraryPresenter {
                                 details: nil,
                                 isSharing: false,
                                 isDeleteEnabled: false,
+                                isEditAvailable: false,
                                 message: LibraryMessageViewProps(title: isFiltered ? "No Control photos yet" : "No photos yet",
                                                                  text: "Everything you shoot will show up here.",
                                                                  buttonTitle: nil))
@@ -312,6 +335,7 @@ private extension LibraryPresenter {
                                 details: nil,
                                 isSharing: false,
                                 isDeleteEnabled: false,
+                                isEditAvailable: false,
                                 message: LibraryMessageViewProps(title: "Allow access to Photos",
                                                                  text: "Control saves your shots to Photos. Allow full access to browse them here.",
                                                                  buttonTitle: "Open Settings"))
