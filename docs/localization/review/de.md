@@ -64,3 +64,19 @@
 - Eigene Regler, RAW & Filmlooks (підзаголовок)
 - Schulter як назва регулятора
 - Lichthof: ореол навколо вогнів
+
+## Підписи скріншотів 1.2 (етап 6)
+
+Перевірив окремий субагент. Змінено (номер кадру, було, стало):
+
+| Кадр | Було | Стало |
+| --- | --- | --- |
+| 1 | Leg deine Regler fest. / Blende den Rest aus. | Leg sie auf den Bildschirm. / Blende den Rest aus. |
+| 2 | Zeit. ISO. / Fokus. Alles / in deiner Hand. | Verschlusszeit. / ISO. Fokus. / Alles deins. |
+| 3 | Sechs Looks mit Körnung und Halation. / In PRO enthalten. | Sechs Looks mit eigener Farbe und Körnung. / In PRO enthalten. |
+| 5 | Das Foto, das / du gemacht hast. | Das Foto, das du / gemacht hast. |
+| 6 | Regler ziehen, tauschen und ablegen. | Regler hinzufügen, verschieben, entfernen. |
+
+Показати носієві мови:
+
+- «Alles deins.» (2)

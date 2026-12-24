@@ -23,7 +23,7 @@ class RangePickerViewController: BaseViewController {
     
     private enum Constants {
         static let valueFontSize: CGFloat = 16.0
-        static let valueMinimumScaleFactor: CGFloat = 0.7
+        static let valueMinimumScaleFactor: CGFloat = 0.6
 
         /// The lines of the drum are closer than the rows of the old picker:
         /// one line has to stay exactly under the finger

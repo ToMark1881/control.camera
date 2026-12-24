@@ -18,7 +18,7 @@ class BaseSwitchControlViewController: BaseViewController {
 
     private enum Constants {
         static let titleFontSize: CGFloat = 16.0
-        static let labelMinimumScaleFactor: CGFloat = 0.7
+        static let labelMinimumScaleFactor: CGFloat = 0.6
         static let titleInset: CGFloat = 2.0
         static let titleMinimumTopOffset: CGFloat = 4.0
         static let minimumSideInset: CGFloat = 2.0

@@ -52,3 +52,21 @@
 - Pokrętła, RAW i looki filmowe
 - PRO co miesiąc, PRO co rok
 - halacja
+
+## Підписи скріншотів 1.2 (етап 6)
+
+Перевірив окремий субагент. Змінено (номер кадру, було, стало):
+
+| Кадр | Було | Стало |
+| --- | --- | --- |
+| 1 | Ustaw pokrętła, których używasz. / Resztę ukryj. | Dodaj pokrętła, których używasz. / Resztę ukryj. |
+| 3 | Sześć looków z ziarnem i halacją. / Dostępne w PRO. | Sześć looków z własnym kolorem i ziarnem. / Dostępne w PRO. |
+| 5 | Zdjęcie, które / robisz Ty. | Zdjęcie zrobione / przez Ciebie. |
+| 5 | Bez przeróbek AI. Nic zmyślonego. | Bez przeróbek AI. Bez zmyślonych detali. |
+| 6 | Przeciągaj, zamieniaj i upuszczaj narzędzia. | Dodawaj, przesuwaj i usuwaj narzędzia. |
+| 8, стрічка | WYŁĄCZONE | WYŁ. |
+
+Показати носієві мови:
+
+- Стрічка «WYŁ.» (8): рецензент радив WYŁĄCZONA
+- «Celowo.» (8)

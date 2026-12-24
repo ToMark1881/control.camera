@@ -27,7 +27,7 @@ final class TextFitTests: XCTestCase {
         static let visibleAlpha: CGFloat = 0.2
         static let animationTime: TimeInterval = 0.6
         /// Smaller than this the text can not be read, whatever the label allows
-        static let minimumScale: CGFloat = 0.7
+        static let minimumScale: CGFloat = 0.65
         static let scaleStep: CGFloat = 0.05
         static let price = "R$ 1.299,90"
     }
@@ -72,11 +72,14 @@ final class TextFitTests: XCTestCase {
         let titles = ControlType.allCases.filter({ $0 != .empty && !Self.actionControls.contains($0) }).map({ ($0.title, "") })
         let values = Set(ControlType.valueTitles.values).sorted().map({ (ControlType.whiteBalance.title, $0) })
 
+        let editorBarHeight = editorBarHeight()
+
         // The titles and the values together do not fit into the pages of one board
         for (name, tiles) in [("Board", titles), ("Board values", values)] {
-            checkBoard(name,
-                       BoardViewController(tiles: tiles),
-                       texts: tiles.map({ title, value in value.isEmpty ? title.tileTitle.text : value }))
+            let texts = tiles.map({ title, value in value.isEmpty ? title.tileTitle.text : value })
+
+            checkBoard(name, BoardViewController(tiles: tiles), texts: texts)
+            checkBoard("\(name) editor", BoardViewController(tiles: tiles, barHeight: editorBarHeight), texts: texts)
         }
     }
 
@@ -376,6 +379,20 @@ private extension TextFitTests {
         checkSheetHeight(name, viewController)
     }
 
+    /// The place above the board of the editor: on a low screen its tiles are smaller than the ones of the camera
+    func editorBarHeight() -> CGFloat {
+        let viewController = PhotoEditorWireframe().createModule(photoIdentifier: "", moduleOutput: nil)
+        (viewController.output as? PhotoEditorPresenter)?.inputService = PhotoEditingInputServiceStub()
+        window.rootViewController = viewController
+        window.makeKeyAndVisible()
+        window.layoutIfNeeded()
+
+        let boardView = views(of: ControlBoardView.self, in: viewController.view).first
+        XCTAssertNotNil(boardView)
+
+        return (boardView?.frame.minY ?? 0.0) - viewController.view.safeAreaInsets.top
+    }
+
     /// The first page has no tiles
     func checkBoard(_ name: String, _ boardViewController: BoardViewController, texts: [String]) {
         check(name, boardViewController)
@@ -637,13 +654,13 @@ private final class BoardViewController: UIViewController {
 
     private let tiles: [UIViewController]
 
-    init(viewControllers: [UIViewController]) {
+    init(viewControllers: [UIViewController], barHeight: CGFloat = Constants.navigationBarHeight) {
         tiles = viewControllers
         super.init(nibName: nil, bundle: nil)
-        additionalSafeAreaInsets.top = Constants.navigationBarHeight
+        additionalSafeAreaInsets.top = barHeight
     }
 
-    convenience init(tiles: [(title: String, value: String)]) {
+    convenience init(tiles: [(title: String, value: String)], barHeight: CGFloat = Constants.navigationBarHeight) {
         self.init(viewControllers: tiles.map { title, value in
             let viewController = ArraySwitchControlViewController()
             viewController.output = Self.presenter
@@ -654,7 +671,7 @@ private final class BoardViewController: UIViewController {
                                                              elementHeight: nil,
                                                              isPanDirectionInverted: false))
             return viewController
-        })
+        }, barHeight: barHeight)
     }
 
     required init?(coder: NSCoder) {

@@ -39,3 +39,18 @@
 - Ghiere, RAW e look pellicola: чи зрозуміло, що ghiere на екрані
 - L’ORIGINALE RESTA
 - una tantum в описі покупки
+
+## Підписи скріншотів 1.2 (етап 6)
+
+Перевірив окремий субагент. Змінено (номер кадру, було, стало):
+
+| Кадр | Було | Стало |
+| --- | --- | --- |
+| 1 | Controlla / solo ciò che / ti serve. | Solo / i controlli / che ti servono. |
+| 3 | Sei look con grana e alone. / Inclusi in PRO. | Sei look, ognuno con colori e grana propri. / Inclusi in PRO. |
+| 6 | Trascina, scambia e rilascia i controlli. | Aggiungi, sposta o togli i controlli. |
+| 7 | Nessun account. Nessuna foto caricata. | Senza account. Senza caricare foto. |
+
+Показати носієві мови:
+
+- «Solo i controlli che ti servono.» (1)

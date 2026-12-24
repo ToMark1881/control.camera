@@ -62,8 +62,10 @@ ISO, EV, RAW, ProRAW, HEIC, JPEG. "Tungsten" the white balance preset is transla
 5. **Independent review** (below), then fix, then run step 4 again.
 6. **Screens.** Run `TextFitTests` in the language on the smallest iPhone (`-testLanguage de
    -only-testing:control.cameraTests/TextFitTests`, iPhone SE): it fails on text that is cut, broken inside of a word or
-   covered. Then look at its screenshots in the result bundle for odd wraps and mixed languages. The camera screen and
-   the drum callout are not covered: check them on a device.
+   covered. Run `testBoard` on a closed iPhone Duo too: the tiles of its editor are the smallest. Then look at the
+   screenshots in the result bundle for odd wraps and mixed languages, and that they are in the right language at all:
+   with `-xctestrun` the option `-testLanguage` was ignored. The camera screen and the drum callout are not covered:
+   check them on a device.
 7. Only now set the state to `translated`.
 
 App Store text goes through the same steps. Its keywords are researched per country, not translated, and must keep the

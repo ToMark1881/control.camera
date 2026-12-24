@@ -51,3 +51,19 @@
 - Hombro
 - halación як ключове слово
 - altas luces: у «Фото» iOS «Zonas claras»
+
+## Підписи скріншотів 1.2 (етап 6)
+
+Перевірив окремий субагент. Змінено (номер кадру, було, стало):
+
+| Кадр | Було | Стало |
+| --- | --- | --- |
+| 3 | Seis looks de película con grano y halo. / Incluidos en PRO. | Seis looks con color y grano propios. / Incluidos en PRO. |
+| 5 | La foto / que hiciste tú. | La foto / que tú tomaste. |
+| 6 | Arrastra, cambia y suelta cualquier control. | Añade, mueve o quita cualquier control. |
+| 8 | Sin IA. / A propósito. | Sin IA. / Por principio. |
+| 8 | Solo tu cámara y tu ojo. | Solo tu cámara y tu mirada. |
+
+Показати носієві мови:
+
+- «Por principio.» (8)

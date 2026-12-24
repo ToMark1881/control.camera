@@ -54,3 +54,18 @@
 - Diais, RAW e looks de filme: filme це ще й кіно
 - SEU PAINEL
 - Ombro
+
+## Підписи скріншотів 1.2 (етап 6)
+
+Перевірив окремий субагент. Змінено (номер кадру, було, стало):
+
+| Кадр | Було | Стало |
+| --- | --- | --- |
+| 3 | Seis looks com granulação e halo. / Incluídos no PRO. | Seis looks com cor e granulação próprias. / Incluídos no PRO. |
+| 6 | Arraste, troque e solte qualquer controle. | Arraste, solte e troque os controles. |
+| 7 | Sem conta. Sem envio de fotos. | Sem conta. Sem upload de fotos. |
+
+Показати носієві мови:
+
+- «De propósito.» (8)
+- «Controle» (1): може читатися як «перевіряти»

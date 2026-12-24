@@ -55,3 +55,19 @@
 - Control, appareil photo manuel: кома замість двокрапки, з двокрапкою 31 знак
 - Épaule поруч із Lift
 - Molettes, RAW, look argentique
+
+## Підписи скріншотів 1.2 (етап 6)
+
+Перевірив окремий субагент. Змінено (номер кадру, було, стало):
+
+| Кадр | Було | Стало |
+| --- | --- | --- |
+| 1 | Affichez vos molettes. / Masquez les autres. | Affichez les molettes utiles. / Masquez les autres. |
+| 2 | Vitesse. ISO. / Mise au point. / Tout à vous. | Obturation. ISO. / Mise au point. / Vous décidez. |
+| 3 | Six rendus avec grain et halo. / Inclus dans PRO. | À chacun ses couleurs et son grain. / Six rendus inclus dans PRO. |
+| 4 | Modifiez / n’importe / quelle photo. | Modifiez toutes / vos photos. |
+| 6 | Glissez, échangez et déposez les commandes. | Déplacez ou échangez les commandes. |
+
+Показати носієві мови:
+
+- «Contrôlez seulement l’essentiel.» (1): contrôler може читатися як «перевіряти»
