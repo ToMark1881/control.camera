@@ -21,6 +21,7 @@ for these tasks:
 | --- | --- |
 | New screen / module / feature, navigation between modules, architecture review | `viper-module` |
 | Any UI: layout from a mockup or description, new view or cell | `ezl-layout` |
+| Translations, a new language, glossary terms, App Store texts in other languages | `localization` |
 | Output shaped for a reader with ADHD (action first, numbered steps) | `i-have-adhd` |
 
 Shared plugins are declared in `.claude/settings.json`. Personal settings go to `.claude/settings.local.json`,
@@ -69,8 +70,12 @@ file templates: `viper-module` skill. Do not add an Interactor layer or a DI fra
 
 - Logging in new code: `Logger.shared.log(_:type:)`, not `print`.
 - Fonts: `.touchSans(weight:size:)`; colors: `Assets/Colors.xcassets`.
-- User-facing strings are English literals for now (there are no `Localizable` files); keep them out of Views when
-  they depend on state: the Presenter passes final strings in `ViewProps`.
+- User-facing strings, VoiceOver texts included, live in `control.camera/Assets/Localization/Localizable.xcstrings` and
+  are used as `LS.<Feature>.<key>` (`Sources/Common/Localization/LocalizedStrings.swift`). A new string goes into both,
+  with a comment for the translator; `python3 tools/l10n.py check` compares them. No glued sentences and no `count == 1`:
+  one key with arguments and plural forms. Strings that depend on state come from the Presenter in `ViewProps`.
+- Values of controls ("Tungsten", "Off", "Original") are identifiers stored in presets and photos: they stay English,
+  `ControlType.title(ofValue:)` gives the text for the screen.
 - In-app purchases: StoreKit 2 through `ProSubscriptionService`; local testing with `Configuration.storekit`.
 
 ---

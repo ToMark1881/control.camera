@@ -155,7 +155,7 @@ private extension ShootPageView {
         lockBadgeView.backgroundColor = UIColor.Control.yellow
         lockBadgeView.layer.cornerRadius = Constants.lockBadgeCornerRadius
 
-        lockBadgeLabel.text = "AE/AF LOCK"
+        lockBadgeLabel.text = LS.Camera.focusLock
         lockBadgeLabel.font = .touchSans(weight: .bold, size: Constants.lockBadgeFontSize)
         lockBadgeLabel.textColor = .black
 

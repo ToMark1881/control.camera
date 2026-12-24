@@ -497,7 +497,7 @@ private extension LibraryViewController {
             self.stripCollectionView.visibleCells.forEach({ $0.contentView.alpha = 1.0 })
 
             self.photosCollectionView.accessibilityElementsHidden = isRaised
-            self.handleButton.accessibilityLabel = isRaised ? "Hide All Photos" : "Show All Photos"
+            self.handleButton.accessibilityLabel = isRaised ? LS.Library.hideAllPhotos : LS.Library.showAllPhotos
             UIAccessibility.post(notification: .screenChanged, argument: nil)
         }
     }
@@ -673,7 +673,7 @@ private extension LibraryViewController {
         paragraphStyle.alignment = .center
         paragraphStyle.lineSpacing = Constants.filterLineSpacing
 
-        let title = NSMutableAttributedString(string: "Show\n",
+        let title = NSMutableAttributedString(string: LS.Library.filter + "\n",
                                               attributes: [.font: UIFont.touchSans(weight: .bold, size: Constants.fontSize)])
         title.append(NSAttributedString(string: value,
                                         attributes: [.font: UIFont.touchSans(weight: .extraLight, size: Constants.fontSize)]))
@@ -725,6 +725,7 @@ private extension LibraryViewController {
         static let reconfiguredReach = 20
 
         static let toastOffset: CGFloat = -16.0
+        static let toastMinimumInset: CGFloat = 8.0
         static let toastDuration: TimeInterval = 2.5
         static let toastAnnouncementDelay: TimeInterval = 0.6
 
@@ -754,7 +755,7 @@ private extension LibraryViewController {
     func setupUI() {
         view.accessibilityViewIsModal = true
 
-        gridTitleLabel.text = "Library"
+        gridTitleLabel.text = LS.Library.title
         [titleStackView, gridTitleStackView].forEach {
             $0.axis = .vertical
             $0.spacing = Constants.headerSpacing
@@ -776,32 +777,32 @@ private extension LibraryViewController {
             $0.borderWidth = Constants.borderWidth
             $0.borderColor = UIColor.white.withAlphaComponent(Constants.borderAlpha)
         }
-        closeButton.accessibilityLabel = "Close Library"
+        closeButton.accessibilityLabel = LS.Library.close
         closeButton.addAction(UIAction { [weak self] _ in
             self?.close()
         }, for: .touchUpInside)
 
         shareActivityIndicator.color = .white
-        shareButton.accessibilityLabel = "Share"
+        shareButton.accessibilityLabel = LS.Library.share
         shareButton.addAction(UIAction { [weak self] _ in
             guard let self = self else { return }
 
             self.output.onShareButtonTap(self.shareButton)
         }, for: .touchUpInside)
 
-        deleteButton.accessibilityLabel = "Delete"
+        deleteButton.accessibilityLabel = LS.Common.delete
         deleteButton.addAction(UIAction { [weak self] _ in
             self?.output.onDeleteButtonTap()
         }, for: .touchUpInside)
 
-        editButton.setTitle("Edit", for: .normal)
+        editButton.setTitle(LS.Library.edit, for: .normal)
         editButton.titleLabel?.font = .touchSans(weight: .bold, size: Constants.editFontSize)
         editButton.addAction(UIAction { [weak self] _ in
             self?.output.onEditButtonTap()
         }, for: .touchUpInside)
 
         filterButton.titleLabel?.numberOfLines = 0
-        filterButton.accessibilityLabel = "Show"
+        filterButton.accessibilityLabel = LS.Library.filter
         filterButton.addAction(UIAction { [weak self] _ in
             self?.output.onFilterButtonTap()
         }, for: .touchUpInside)
@@ -809,7 +810,7 @@ private extension LibraryViewController {
         handleView.backgroundColor = UIColor.white.withAlphaComponent(Constants.handleAlpha)
         handleView.cornerRadius = Constants.handleSize.height / 2.0
         handleView.isUserInteractionEnabled = false
-        handleButton.accessibilityLabel = "Show All Photos"
+        handleButton.accessibilityLabel = LS.Library.showAllPhotos
         handleButton.addAction(UIAction { [weak self] _ in
             self?.toggleGrid()
         }, for: .touchUpInside)
@@ -924,6 +925,7 @@ private extension LibraryViewController {
         photosCollectionView.ezl.trailingToSuperview(offset: -Self.pageInsets.right, usingSafeArea: true)
 
         toastView.ezl.centerX(to: stripCollectionView)
+        toastView.ezl.leadingToSuperview(offset: Constants.toastMinimumInset, relation: .greaterThanOrEqual)
         toastView.ezl.bottom(to: photosCollectionView, offset: Constants.toastOffset)
 
         detailsView.ezl.bottomToTop(of: stripCollectionView, offset: Constants.detailsBottomOffset)

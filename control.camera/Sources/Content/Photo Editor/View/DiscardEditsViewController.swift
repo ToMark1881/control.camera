@@ -19,12 +19,12 @@ final class DiscardEditsViewController: PhotoEditorSheetViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        setTitle("Discard edits?")
+        setTitle(LS.Editor.discardTitle)
 
-        let textLabel = makeTextLabel("The photo in your library stays as it was.")
+        let textLabel = makeTextLabel(LS.Editor.discardText)
         let buttonsStackView = UIStackView(arrangedSubviews: [
-            makeButton("Discard", style: .destructive, action: onDiscard),
-            makeButton("Keep Editing", style: .accent, action: nil)
+            makeButton(LS.Editor.discard, style: .destructive, action: onDiscard),
+            makeButton(LS.Editor.keepEditing, style: .accent, action: nil)
         ])
         buttonsStackView.spacing = Constants.buttonsSpacing
         buttonsStackView.distribution = .fillEqually

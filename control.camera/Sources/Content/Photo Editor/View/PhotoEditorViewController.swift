@@ -190,17 +190,20 @@ private extension PhotoEditorViewController {
 
         static let originalSize = CGSize(width: 80.0, height: 80.0)
         static let originalLabelHeight: CGFloat = 24.0
+        static let minimumScaleFactor: CGFloat = 0.7
         static let originalLabelAlpha: CGFloat = 0.55
         static let originalHoldDuration: TimeInterval = 0.18
 
         static let saveButtonSize = CGSize(width: 66.0, height: 66.0)
+        /// The title stays inside of the ring
+        static let saveTitleInset: CGFloat = 5.0
         static let savingBoardAlpha: CGFloat = 0.15
         static let savingFadeDuration: TimeInterval = 0.2
         static let savingHintOffset: CGFloat = 10.0
         static let saveRingWidth: CGFloat = 4.0
         static let saveFontSize: CGFloat = 14.0
-        static let saveTitle = "Save"
-        static let savingTitle = "Saving…"
+        static let saveTitle = LS.Common.save
+        static let savingTitle = LS.Editor.saving
         static let saveRingColor = UIColor(white: 0.92, alpha: 1.0)
         static let inactiveSaveColor = UIColor(white: 0.165, alpha: 1.0)
         static let inactiveSaveRingColor = UIColor(white: 0.42, alpha: 1.0)
@@ -270,7 +273,7 @@ private extension PhotoEditorViewController {
 
     func toggleCompare() {
         output.onCompareChange(!isComparing)
-        UIAccessibility.post(notification: .announcement, argument: isComparing ? "Original" : "Edited")
+        UIAccessibility.post(notification: .announcement, argument: isComparing ? LS.Editor.original : LS.Editor.edited)
     }
 
     @objc func didTapOriginal() {
@@ -325,7 +328,7 @@ private extension PhotoEditorViewController {
             self?.output.onCropChangeEnd()
         }
 
-        resetButton.setTitle("Reset", for: .normal)
+        resetButton.setTitle(LS.Common.reset, for: .normal)
         resetButton.setTitleColor(.white, for: .normal)
         resetButton.titleLabel?.font = .touchSans(weight: .regular, size: Constants.saveFontSize)
         resetButton.cornerRadius = Constants.buttonCornerRadius
@@ -335,18 +338,21 @@ private extension PhotoEditorViewController {
             self?.output.onCropResetButtonTap()
         }, for: .touchUpInside)
 
-        setupRoundButton(doneButton, title: "Done") { [weak self] in
+        setupRoundButton(doneButton, title: LS.Common.done) { [weak self] in
             self?.output.onCropDoneButtonTap()
         }
         doneButton.backgroundColor = UIColor.Control.yellow
         doneButton.borderColor = Constants.saveRingColor
-        doneButton.accessibilityLabel = "Done with the crop"
+        doneButton.accessibilityLabel = LS.Editor.cropDone
     }
 
     func setupRoundButton(_ button: UIButton, title: String, action: @escaping () -> Void) {
         button.setTitle(title, for: .normal)
         button.setTitleColor(.black, for: .normal)
         button.titleLabel?.font = .touchSans(weight: .bold, size: Constants.saveFontSize)
+        button.titleLabel?.adjustsFontSizeToFitWidth = true
+        button.titleLabel?.minimumScaleFactor = Constants.minimumScaleFactor
+        button.contentEdgeInsets = .horizontal(Constants.saveTitleInset)
         button.cornerRadius = Constants.saveButtonSize.height / 2.0
         button.borderWidth = Constants.saveRingWidth
         button.addAction(UIAction { _ in action() }, for: .touchUpInside)
@@ -368,15 +374,19 @@ private extension PhotoEditorViewController {
         titleLabel.font = .touchSans(weight: .bold, size: Constants.fontSize)
         titleLabel.accessibilityTraits = .header
         subtitleLabel.font = .touchSans(weight: .extraLight, size: Constants.fontSize)
-        [titleLabel, subtitleLabel].forEach({ $0.textColor = .white })
+        [titleLabel, subtitleLabel].forEach({
+            $0.textColor = .white
+            $0.adjustsFontSizeToFitWidth = true
+            $0.minimumScaleFactor = Constants.minimumScaleFactor
+        })
 
-        setupButton(undoButton, iconName: "arrow.uturn.backward", title: "Undo") { [weak self] in
+        setupButton(undoButton, iconName: "arrow.uturn.backward", title: LS.Editor.undo) { [weak self] in
             self?.output.onUndoButtonTap()
         }
-        setupButton(redoButton, iconName: "arrow.uturn.forward", title: "Redo") { [weak self] in
+        setupButton(redoButton, iconName: "arrow.uturn.forward", title: LS.Editor.redo) { [weak self] in
             self?.output.onRedoButtonTap()
         }
-        setupButton(closeButton, iconName: "xmark", title: "Close Editor") { [weak self] in
+        setupButton(closeButton, iconName: "xmark", title: LS.Editor.close) { [weak self] in
             self?.output.onCloseButtonTap()
         }
 
@@ -396,11 +406,11 @@ private extension PhotoEditorViewController {
         originalImageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapOriginal)))
         originalImageView.isAccessibilityElement = true
         originalImageView.accessibilityTraits = .button
-        originalImageView.accessibilityLabel = "Original"
-        originalImageView.accessibilityHint = "Chooses what the edit starts from"
+        originalImageView.accessibilityLabel = LS.Editor.original
+        originalImageView.accessibilityHint = LS.Editor.originalHint
         // The hold of the photo has no other way for VoiceOver
         originalImageView.accessibilityCustomActions = [
-            UIAccessibilityCustomAction(name: "Show or hide the original") { [weak self] _ in
+            UIAccessibilityCustomAction(name: LS.Editor.toggleOriginal) { [weak self] _ in
                 self?.toggleCompare()
                 return true
             }
@@ -410,10 +420,12 @@ private extension PhotoEditorViewController {
         originalImageView.clipsToBounds = true
         originalImageView.cornerRadius = Constants.buttonCornerRadius
 
-        originalLabel.text = "Original"
+        originalLabel.text = LS.Editor.original
         originalLabel.textColor = .white
         originalLabel.textAlignment = .center
         originalLabel.font = .touchSans(weight: .bold, size: Constants.fontSize)
+        originalLabel.adjustsFontSizeToFitWidth = true
+        originalLabel.minimumScaleFactor = Constants.minimumScaleFactor
         originalLabel.backgroundColor = UIColor.black.withAlphaComponent(Constants.originalLabelAlpha)
 
         savingHintView.isHidden = true

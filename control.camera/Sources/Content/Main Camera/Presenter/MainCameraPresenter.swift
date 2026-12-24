@@ -851,7 +851,7 @@ private extension MainCameraPresenter {
         let presetNames = controlValue.controlValue.array
         let selectedIndex = controlValue.controlValue.selected.flatMap({ presetNames.firstIndex(of: $0) })
         let props = PresetWheelViewProps(title: controlValue.title,
-                                         names: presetNames,
+                                         names: presetNames.map(controlValue.controlType.title(ofValue:)),
                                          selectedIndex: selectedIndex ?? 0)
         view.setupPresetWheel(with: props)
     }

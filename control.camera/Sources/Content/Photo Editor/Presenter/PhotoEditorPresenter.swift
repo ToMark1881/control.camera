@@ -82,7 +82,7 @@ final class PhotoEditorPresenter: BasePresenter {
                                                       .format, .library, .ui]
         static let reducedCopyQuality: CGFloat = 0.95
         static let proportionsTolerance: CGFloat = 0.01
-        static let openingText = "Opening the photo…"
+        static let openingText = LS.Editor.opening
     }
 
     /// nil until the original is on the device
@@ -523,13 +523,13 @@ private extension PhotoEditorPresenter {
 
     func presentBaseSheet(isFromOriginal: Bool) {
         let props = PhotoEditorStartViewProps(
-            title: "Start from",
-            text: "This photo was edited in another app. Your dials work on top of the look you choose.",
-            options: [PhotoEditorStartOptionViewProps(title: "Current Look",
-                                                      text: "Keeps the edit made in Photos.",
+            title: LS.Editor.startTitle,
+            text: LS.Editor.startOtherAppText,
+            options: [PhotoEditorStartOptionViewProps(title: LS.Editor.startCurrent,
+                                                      text: LS.Editor.startCurrentText,
                                                       isHighlighted: !isFromOriginal),
-                      PhotoEditorStartOptionViewProps(title: "Original",
-                                                      text: "Starts from the photo as it was shot.",
+                      PhotoEditorStartOptionViewProps(title: LS.Editor.startOriginal,
+                                                      text: LS.Editor.startOriginalText,
                                                       isHighlighted: isFromOriginal)])
 
         router.presentStartSheet(with: props) { [weak self] index in
@@ -543,13 +543,13 @@ private extension PhotoEditorPresenter {
 
     func presentShotSheet(shotValues: [String: PresetValue], controls: PhotoEditControls) {
         let props = PhotoEditorStartViewProps(
-            title: "Start from",
-            text: "Control remembers how this photo was shot.",
-            options: [PhotoEditorStartOptionViewProps(title: "As Shot",
-                                                      text: "The preset and dials you had in the camera.",
+            title: LS.Editor.startTitle,
+            text: LS.Editor.startShotText,
+            options: [PhotoEditorStartOptionViewProps(title: LS.Editor.startAsShot,
+                                                      text: LS.Editor.startAsShotText,
                                                       isHighlighted: true),
-                      PhotoEditorStartOptionViewProps(title: "Clean Original",
-                                                      text: "All dials at zero, no preset.",
+                      PhotoEditorStartOptionViewProps(title: LS.Editor.startClean,
+                                                      text: LS.Editor.startCleanText,
                                                       isHighlighted: false)])
 
         router.presentStartSheet(with: props) { [weak self] index in
@@ -562,10 +562,10 @@ private extension PhotoEditorPresenter {
 
     func presentResetSheet(controls: PhotoEditControls) {
         let props = PhotoEditorStartViewProps(
-            title: "Reset all edits?",
-            text: "Every dial goes back to zero. You can undo this.",
-            options: [PhotoEditorStartOptionViewProps(title: "Reset", text: nil, isHighlighted: true),
-                      PhotoEditorStartOptionViewProps(title: "Cancel", text: nil, isHighlighted: false)])
+            title: LS.Editor.resetTitle,
+            text: LS.Editor.resetText,
+            options: [PhotoEditorStartOptionViewProps(title: LS.Common.reset, text: nil, isHighlighted: true),
+                      PhotoEditorStartOptionViewProps(title: LS.Common.cancel, text: nil, isHighlighted: false)])
 
         router.presentStartSheet(with: props) { [weak self] index in
             if index == 0 {
@@ -599,7 +599,7 @@ private extension PhotoEditorPresenter {
             self.input = previousInput
             (self.title, self.subtitle) = previousTitles
             self.reloadView()
-            AlertController.alert("Couldn't open the photo", message: "Check your connection and try again.")
+            AlertController.alert(LS.Editor.openFailed, message: LS.Common.checkConnection)
         }
     }
 
@@ -612,10 +612,10 @@ private extension PhotoEditorPresenter {
         cancelLoading = inputService.loadInput(ofPhotoWith: photoIdentifier, fromOriginal: fromOriginal, progress: { [weak self] progress in
             guard let self = self, self.input == nil else { return }
 
-            let percent = "\(Int(progress * 100.0))%"
-            self.loadingText = "Downloading the original from iCloud… \(percent)"
+            let percent = Int(progress * 100.0)
+            self.loadingText = LS.Editor.downloading(percent: percent)
             self.title = "iCloud"
-            self.subtitle = "Downloading… \(percent)"
+            self.subtitle = LS.Editor.downloadingShort(percent: percent)
             self.reloadView()
             self.openReducedCopyIfPossible()
         }, completion: { [weak self] result in
@@ -693,7 +693,7 @@ private extension PhotoEditorPresenter {
     func closeAfterFailure(_ error: Error) {
         Logger.shared.log(error, descriptions: "PhotoEditorPresenter: cannot open the photo")
         router.dismiss()
-        AlertController.alert("Couldn't open the photo", message: "Check your connection and try again.")
+        AlertController.alert(LS.Editor.openFailed, message: LS.Common.checkConnection)
     }
 
     func setupTitles(for input: PhotoEditingInput, photo: PreviewedPhoto) {
@@ -709,21 +709,21 @@ private extension PhotoEditorPresenter {
         if photo.isRAW {
             title = "RAW"
         } else {
-            title = input.isLivePhoto ? "Live Photo" : details.format ?? "Photo"
+            title = input.isLivePhoto ? LS.Editor.livePhoto : details.format ?? LS.Library.photo
         }
 
         if input.isFromSharedAlbum {
-            subtitle = "Shared album"
+            subtitle = LS.Editor.sharedAlbum
         } else if input.isShotWithControl {
-            subtitle = "Shot with Control"
+            subtitle = LS.Library.shotWithControl
         } else if input.isFromOriginal {
-            subtitle = "From the original"
+            subtitle = LS.Editor.fromOriginal
         } else if input.isEditedElsewhere {
-            subtitle = "Edited in Photos"
+            subtitle = LS.Editor.editedInPhotos
         } else if let cameraName = details.cameraName {
-            subtitle = cameraName.hasPrefix("iPhone") ? "iPhone Camera" : cameraName
+            subtitle = cameraName.hasPrefix("iPhone") ? LS.Editor.iPhoneCamera : cameraName
         } else {
-            subtitle = "Imported"
+            subtitle = LS.Editor.imported
         }
     }
 
@@ -739,39 +739,39 @@ private extension PhotoEditorPresenter {
             let isLocked = !proSubscriptionService.isProUnlocked
 
             return [(.copy, SavePhotoCopyViewProps(format: "RAW",
-                                                   buttonTitle: "Save RAW Copy",
-                                                   text: "The RAW with your edit on top. You can come back to its full range later.",
+                                                   buttonTitle: LS.Editor.saveFormatCopy(format: "RAW"),
+                                                   text: LS.Editor.copyRAWText,
                                                    isLocked: isLocked)),
                     (.convertedCopy(.heic), SavePhotoCopyViewProps(format: "HEIC",
-                                                                   buttonTitle: "Save HEIC Copy",
-                                                                   text: "A finished photo in a small file. The RAW stays next to it.",
+                                                                   buttonTitle: LS.Editor.saveFormatCopy(format: "HEIC"),
+                                                                   text: LS.Editor.copyHEICText,
                                                                    isLocked: isLocked)),
                     (.convertedCopy(.jpeg), SavePhotoCopyViewProps(format: "JPEG",
-                                                                   buttonTitle: "Save JPEG Copy",
-                                                                   text: "A finished photo that opens everywhere. The RAW stays next to it.",
+                                                                   buttonTitle: LS.Editor.saveFormatCopy(format: "JPEG"),
+                                                                   text: LS.Editor.copyJPEGText,
                                                                    isLocked: false))]
         }
 
         // Photos shows the edit of any other file as a JPEG
-        let name = format.flatMap({ ["HEIC", "JPEG"].contains($0) ? $0 : nil }) ?? "photo"
+        let name = format.flatMap({ ["HEIC", "JPEG"].contains($0) ? $0 : nil })
         let text = input.isLivePhoto
-            ? "A still \(name) next to this one. The Live Photo keeps its motion."
-            : "A new \(name) next to this one. This photo stays as it is."
+            ? name.map(LS.Editor.copyLiveFormatText) ?? LS.Editor.copyLiveText
+            : name.map(LS.Editor.copyFormatText) ?? LS.Editor.copyText
 
-        return [(.copy, SavePhotoCopyViewProps(format: name, buttonTitle: "Save as Copy", text: text, isLocked: false))]
+        return [(.copy, SavePhotoCopyViewProps(format: name ?? "", buttonTitle: LS.Editor.saveCopy, text: text, isLocked: false))]
     }
 
     func makeSaveProps(for input: PhotoEditingInput, copies: [SavePhotoCopyViewProps]) -> SavePhotoViewProps {
         let replaceText: String
 
         if input.isLivePhoto {
-            replaceText = "Replacing would lose the motion. Save a copy instead."
+            replaceText = LS.Editor.replaceLivePhotoText
         } else if input.isFromSharedAlbum {
-            replaceText = "This photo is from a shared album, so it can't be changed. Save a copy instead."
+            replaceText = LS.Editor.replaceSharedText
         } else if !input.isEditable {
-            replaceText = "This photo can't be changed. Save a copy instead."
+            replaceText = LS.Editor.replaceLockedText
         } else {
-            replaceText = "The photo in your library changes. The original is kept, and you can revert to it any time."
+            replaceText = LS.Editor.replaceText
         }
 
         return SavePhotoViewProps(copies: copies,
@@ -956,14 +956,14 @@ private extension PhotoEditorPresenter {
 
     func makeHint(isEdited: Bool) -> PhotoEditorHintViewProps {
         if isComparing {
-            return PhotoEditorHintViewProps(text: "Original", isHighlighted: true)
+            return PhotoEditorHintViewProps(text: LS.Editor.original, isHighlighted: true)
         }
 
         if input == nil {
             return PhotoEditorHintViewProps(text: loadingText, isHighlighted: false)
         }
 
-        return PhotoEditorHintViewProps(text: isEdited ? "Hold to see the original" : "Swipe for controls",
+        return PhotoEditorHintViewProps(text: isEdited ? LS.Editor.holdHint : LS.Editor.swipeHint,
                                         isHighlighted: false)
     }
 
@@ -979,7 +979,7 @@ private extension PhotoEditorPresenter {
             .map({ $0 + 1 }))
 
         return PresetWheelViewProps(title: ControlType.selectPreset.title,
-                                    names: [PresetConstants.virtualOffPresetName] + presets.map({ $0.name }),
+                                    names: [LS.Value.off] + presets.map({ $0.name }),
                                     selectedIndex: selectedIndex.map({ $0 + 1 }) ?? 0,
                                     lockedIndexes: lockedIndexes)
     }

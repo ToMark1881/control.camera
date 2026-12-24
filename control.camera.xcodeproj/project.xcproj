@@ -8,6 +8,18 @@
     "development": "en",
     "supported": [
       "Base",
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "pl",
+      "pt-BR",
+      "uk",
+      "zh-Hans",
+      "zh-Hant",
     ],
   },
   "packages": [
@@ -85,6 +97,24 @@
               "target-membership": [
                 "control.camera/resources",
                 "Staging/resources",
+              ],
+            }, {
+              "kind": "group",
+              "path": "Localization",
+              "children": [
+                {
+                  "path": "InfoPlist.xcstrings",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                }, {
+                  "path": "Localizable.xcstrings",
+                  "target-membership": [
+                    "control.camera/resources",
+                    "Staging/resources",
+                  ],
+                },
               ],
             }, {
               "kind": "group",
@@ -469,6 +499,18 @@
                       ],
                     }, {
                       "path": "UIColor+Extensions.swift",
+                      "target-membership": [
+                        "control.camera/compile-sources",
+                        "Staging/compile-sources",
+                      ],
+                    },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Localization",
+                  "children": [
+                    {
+                      "path": "LocalizedStrings.swift",
                       "target-membership": [
                         "control.camera/compile-sources",
                         "Staging/compile-sources",
@@ -3029,6 +3071,8 @@
         { "path": "PhotoEditTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "PhotoTimelineTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
         { "path": "PhotoDetailsTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "LocalizationTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
+        { "path": "TextFitTests.swift", "target-membership": [ "control.cameraTests/compile-sources" ] },
       ],
     },
     { "kind": "group", "name": "Frameworks" },

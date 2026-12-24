@@ -14,7 +14,7 @@ class ArrangeCameraControl: CameraControl {
     }
     
     var arrangementModeTitle: String {
-        return "Save\nArrange"
+        return LS.Control.saveArrange
     }
     
     var valueType: CameraControlValueType!

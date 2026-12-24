@@ -41,7 +41,6 @@ final class PresetsStorageImplementation: PresetsStorage {
     private enum Constants {
         static let presetsKey = "userDefaultsPresetsKey"
         static let selectedPresetKey = "userDefaultsSelectedPresetKey"
-        static let defaultNamePrefix = "Preset"
     }
 
     static let `default` = PresetsStorageImplementation()
@@ -141,11 +140,11 @@ private extension PresetsStorageImplementation {
     func nextAvailableName() -> String {
         var number = presets.count + 1
 
-        while preset(named: "\(Constants.defaultNamePrefix) \(number)") != nil {
+        while preset(named: LS.Presets.defaultName(number: number)) != nil {
             number += 1
         }
 
-        return "\(Constants.defaultNamePrefix) \(number)"
+        return LS.Presets.defaultName(number: number)
     }
 
 }

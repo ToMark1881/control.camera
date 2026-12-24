@@ -97,7 +97,7 @@ private extension ControlsListPresenter {
         let controls = ControlType.allCases
             .filter({ !$0.isDockControl && !excludedControls.contains($0) })
             .filter({ !$0.isRecipeControl || FeatureFlags.isNewPipelineEnabled })
-            .sorted(by: { $0.title < $1.title })
+            .sorted(by: { $0.title.localizedStandardCompare($1.title) == .orderedAscending })
         
         let sections = builder.buildSections(for: controls,
                                              selectedControl: selectedControl,
@@ -114,7 +114,7 @@ private extension ControlsListPresenter {
             return nil
         }
 
-        return isAddingControl ? "Add to Board" : "Remove from Board"
+        return isAddingControl ? LS.ControlsList.add : LS.ControlsList.remove
     }
 
     func add(control: ControlType) {

@@ -64,16 +64,16 @@ extension CameraControl {
     var valueDescription: (value: String, isDefault: Bool)? {
         switch valueType {
         case .simple(let value):
-            return (value.isActive ? "On" : "Off", !value.isActive)
+            return (value.isActive ? LS.Value.on : LS.Value.off, !value.isActive)
         case .array(let value):
-            return (value.selected ?? value.array.first ?? "", false)
+            return (controlType.title(ofValue: value.selected ?? value.array.first ?? ""), false)
         case .arrayWithDefault(let value):
-            return (value.array.selected ?? value.defaultValue, value.isDefaultSelected)
+            return (controlType.title(ofValue: value.array.selected ?? value.defaultValue), value.isDefaultSelected)
         case .range(let value):
             return (rangeDescription(of: value.selected ?? value.min, isWhole: value.step > 1), false)
         case .rangeWithDefault(let value):
             guard let selected = value.range.selected else {
-                return (value.defaultValue, true)
+                return (controlType.title(ofValue: value.defaultValue), true)
             }
 
             return (rangeDescription(of: selected, isWhole: value.range.step >= 1), false)
@@ -84,7 +84,7 @@ extension CameraControl {
 
     /// The same rounding as in the range control modules
     private func rangeDescription(of value: CGFloat, isWhole: Bool) -> String {
-        return isWhole ? Int(value).description : Double(value).rounded(toPlaces: 2).description
+        return isWhole ? Int(value).description : Double(value).controlDescription
     }
 
 }

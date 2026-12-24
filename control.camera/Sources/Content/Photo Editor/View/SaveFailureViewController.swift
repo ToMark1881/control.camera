@@ -19,12 +19,12 @@ final class SaveFailureViewController: PhotoEditorSheetViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        setTitle("Couldn't save the photo")
+        setTitle(LS.Editor.saveFailedTitle)
 
-        let textLabel = makeTextLabel("Your edits are still here. Check the free space on this iPhone and try again.")
+        let textLabel = makeTextLabel(LS.Editor.saveFailedText)
         [textLabel,
-         makeButton("Try Again", style: .accent, action: onRetry),
-         makeButton("Back to Editing", style: .plain, action: nil)].forEach(contentStackView.addArrangedSubview)
+         makeButton(LS.Editor.tryAgain, style: .accent, action: onRetry),
+         makeButton(LS.Editor.backToEditing, style: .plain, action: nil)].forEach(contentStackView.addArrangedSubview)
         contentStackView.setCustomSpacing(Self.buttonsTopOffset, after: textLabel)
     }
 

@@ -6,7 +6,7 @@
 import EZLayout
 import UIKit
 
-/// A short line over a photo
+/// A short text over a photo
 final class HintView: UIView {
 
     private enum Constants {
@@ -53,6 +53,8 @@ private extension HintView {
         isUserInteractionEnabled = false
         cornerRadius = Constants.cornerRadius
         label.font = .touchSans(weight: .regular, size: Constants.fontSize)
+        label.textAlignment = .center
+        label.numberOfLines = 0
     }
 
     func setupSubviews() {

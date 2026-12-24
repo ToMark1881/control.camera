@@ -16,6 +16,7 @@ final class PhotoEditorCropView: UIView {
         static let gridAlpha: CGFloat = 0.5
         static let cellsCount = 3
         static let hintTopOffset: CGFloat = 12.0
+        static let hintMinimumInset: CGFloat = 8.0
         /// One step of VoiceOver
         static let accessibleMove: CGFloat = 0.1
         static let accessibleZoom: CGFloat = 1.2
@@ -166,17 +167,17 @@ private extension PhotoEditorCropView {
         borderLayer.lineWidth = Constants.borderWidth
         [gridLayer, borderLayer].forEach({ $0.fillColor = nil })
 
-        hintView.setup(text: "Drag to move, pinch to zoom", isHighlighted: false)
+        hintView.setup(text: LS.Editor.cropHint, isHighlighted: false)
 
         isAccessibilityElement = true
         accessibilityTraits = .adjustable
-        accessibilityLabel = "Crop"
-        accessibilityHint = "Swipe up or down to zoom. The actions move the photo."
+        accessibilityLabel = LS.Editor.crop
+        accessibilityHint = LS.Editor.cropAccessibilityHint
         accessibilityCustomActions = [
-            makeMoveAction("Move photo left", CGPoint(x: -Constants.accessibleMove, y: 0.0)),
-            makeMoveAction("Move photo right", CGPoint(x: Constants.accessibleMove, y: 0.0)),
-            makeMoveAction("Move photo up", CGPoint(x: 0.0, y: -Constants.accessibleMove)),
-            makeMoveAction("Move photo down", CGPoint(x: 0.0, y: Constants.accessibleMove))
+            makeMoveAction(LS.Editor.moveLeft, CGPoint(x: -Constants.accessibleMove, y: 0.0)),
+            makeMoveAction(LS.Editor.moveRight, CGPoint(x: Constants.accessibleMove, y: 0.0)),
+            makeMoveAction(LS.Editor.moveUp, CGPoint(x: 0.0, y: -Constants.accessibleMove)),
+            makeMoveAction(LS.Editor.moveDown, CGPoint(x: 0.0, y: Constants.accessibleMove))
         ]
 
         [panRecognizer, pinchRecognizer].forEach({
@@ -193,6 +194,7 @@ private extension PhotoEditorCropView {
 
     func setupLayout() {
         hintView.ezl.centerXToSuperview()
+        hintView.ezl.leadingToSuperview(offset: Constants.hintMinimumInset, relation: .greaterThanOrEqual)
         hintView.ezl.topToSuperview(offset: Constants.hintTopOffset)
     }
 

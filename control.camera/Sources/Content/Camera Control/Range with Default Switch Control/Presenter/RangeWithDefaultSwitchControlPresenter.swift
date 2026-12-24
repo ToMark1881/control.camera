@@ -174,7 +174,7 @@ private extension RangeWithDefaultSwitchControlPresenter {
             }
         } else {
             arrayOfStrings =  controlValue.range.range.map { value in
-                let rounded = Double(value).rounded(toPlaces: 2).description
+                let rounded = Double(value).controlDescription
                 
                 return rounded
             }
@@ -186,7 +186,7 @@ private extension RangeWithDefaultSwitchControlPresenter {
                                                            selectedIndex: selectedIndex,
                                                            elementHeight: switchControl.elementHeight,
                                                            isDefaultValuePresented: controlValue.isDefaultSelected,
-                                                           defaultValue: liveDefaultValue ?? controlValue.defaultValue,
+                                                           defaultValue: liveDefaultValue ?? switchControl.controlType.title(ofValue: controlValue.defaultValue),
                                                            isPanDirectionInverted: switchControl.isPanDirectionInverted)
         view?.update(with: props)
     }

@@ -3,6 +3,7 @@
 //  control.camera
 //
 
+import EZLayout
 import UIKit
 
 /// An answer or a reason of the feedback sheet
@@ -16,6 +17,7 @@ final class FeedbackOptionButton: UIButton {
         static let backgroundAlpha: CGFloat = 0.06
         static let selectedBackgroundAlpha: CGFloat = 0.12
         static let highlightedAlpha: CGFloat = 0.6
+        static let titleInset: CGFloat = 6.0
     }
 
     override var isSelected: Bool {
@@ -36,6 +38,7 @@ final class FeedbackOptionButton: UIButton {
         titleLabel?.font = .touchSans(weight: .bold, size: fontSize)
         titleLabel?.numberOfLines = 0
         titleLabel?.textAlignment = .center
+        contentEdgeInsets = .horizontal(Constants.titleInset)
         cornerRadius = Constants.cornerRadius
         updateAppearance()
     }

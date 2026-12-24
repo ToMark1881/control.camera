@@ -46,7 +46,7 @@ extension MainCameraPresenter {
 extension MainCameraPresenter: FeedbackModuleOutput {
 
     func didSendFeedback() {
-        view.showMessage("Thanks for telling us")
+        view.showMessage(LS.Camera.feedbackThanks)
     }
 
 }

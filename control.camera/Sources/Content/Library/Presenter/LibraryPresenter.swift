@@ -37,15 +37,13 @@ final class LibraryPresenter: BasePresenter {
 
     private lazy var dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "d MMM yyyy"
+        formatter.setLocalizedDateFormatFromTemplate("dMMMyyyy")
         return formatter
     }()
 
     private lazy var shortDateFormatter: DateFormatter = {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "d MMM"
+        formatter.setLocalizedDateFormatFromTemplate("dMMM")
         return formatter
     }()
 
@@ -101,10 +99,10 @@ extension LibraryPresenter: LibraryViewOutput {
 
         let marks = photoMarks(at: index)
 
-        return ["Photo",
+        return [LS.Library.photo,
                 dateText(of: photo),
                 timeText(of: photo),
-                marks.isShotWithControl ? "shot with Control" : nil,
+                marks.isShotWithControl ? LS.Library.shotWithControlInline : nil,
                 marks.isRAW ? "RAW" : nil].compactMap({ $0 }).joined(separator: ", ")
     }
 
@@ -135,7 +133,7 @@ extension LibraryPresenter: LibraryViewOutput {
             case .failure(let error):
                 self.hasFailed = true
                 Logger.shared.log(error, descriptions: "LibraryPresenter: cannot export the photo")
-                AlertController.alert("Couldn't share the photo", message: "Check your connection and try again.")
+                AlertController.alert(LS.Library.shareFailed, message: LS.Common.checkConnection)
             }
         }
     }
@@ -144,7 +142,7 @@ extension LibraryPresenter: LibraryViewOutput {
         photoLibraryService.deletePhoto(at: selectedIndex) { [weak self] error in
             self?.hasFailed = true
             Logger.shared.log(error, descriptions: "LibraryPresenter: cannot delete the photo")
-            AlertController.alert("Couldn't delete the photo", message: "Please try again.")
+            AlertController.alert(LS.Library.deleteFailed, message: LS.Library.tryAgain)
         }
     }
 
@@ -179,7 +177,7 @@ extension LibraryPresenter: PhotoEditorModuleOutput {
     func didSavePhoto(with identifier: String, isCopy: Bool) {
         photoLibraryService.refresh()
         showPhotos(selecting: photoLibraryService.index(ofPhotoWith: identifier) ?? selectedIndex)
-        view.showToast(isCopy ? "Saved as a copy" : "Replaced. The original is kept")
+        view.showToast(isCopy ? LS.Library.savedCopy : LS.Library.replaced)
     }
 
 }
@@ -263,14 +261,14 @@ private extension LibraryPresenter {
     }
 
     func title(of day: PhotoDay) -> String {
-        guard let date = day.date else { return "No date" }
+        guard let date = day.date else { return LS.Library.noDate }
 
         let calendar = Calendar.current
 
         if calendar.isDateInToday(date) {
-            return "Today"
+            return LS.Library.today
         } else if calendar.isDateInYesterday(date) {
-            return "Yesterday"
+            return LS.Library.yesterday
         }
 
         let isThisYear = calendar.isDate(date, equalTo: Date(), toGranularity: .year)
@@ -279,7 +277,7 @@ private extension LibraryPresenter {
     }
 
     func makeProps(for photo: LibraryPhoto) -> LibraryViewProps {
-        let counter = "\(selectedIndex + 1) of \(photoLibraryService.photosCount)"
+        let counter = LS.Library.counter(number: selectedIndex + 1, count: photoLibraryService.photosCount)
         let isEditAvailable = FeatureFlags.isPhotoEditorEnabled
         let subtitle = [timeText(of: photo), isEditAvailable ? counter : ""].filter({ !$0.isEmpty })
 
@@ -301,7 +299,7 @@ private extension LibraryPresenter {
             ? photoLibraryService.presetName(at: selectedIndex)
             : selectedDetails?.cameraName
         let details = isShotWithControl ? selectedDetails?.shotDescription : selectedDetails?.fileDescription
-        let description = [isShotWithControl ? "Shot with Control" : nil, source, details]
+        let description = [isShotWithControl ? LS.Library.shotWithControl : nil, source, details]
 
         return LibraryDetailsViewProps(isShotWithControl: isShotWithControl,
                                        source: source,
@@ -312,7 +310,7 @@ private extension LibraryPresenter {
     func makeEmptyProps() -> LibraryViewProps {
         let isFiltered = photoLibraryService.filter == .control
 
-        return LibraryViewProps(title: "Library",
+        return LibraryViewProps(title: LS.Library.title,
                                 subtitle: totalText(),
                                 counter: nil,
                                 total: totalText(),
@@ -321,14 +319,14 @@ private extension LibraryPresenter {
                                 isSharing: false,
                                 isDeleteEnabled: false,
                                 isEditAvailable: false,
-                                message: LibraryMessageViewProps(title: isFiltered ? "No Control photos yet" : "No photos yet",
-                                                                 text: "Everything you shoot will show up here.",
+                                message: LibraryMessageViewProps(title: isFiltered ? LS.Library.emptyControlTitle : LS.Library.emptyTitle,
+                                                                 text: LS.Library.emptyText,
                                                                  buttonTitle: nil))
     }
 
     func makeNoAccessProps() -> LibraryViewProps {
-        return LibraryViewProps(title: "Library",
-                                subtitle: "No access",
+        return LibraryViewProps(title: LS.Library.title,
+                                subtitle: LS.Library.noAccess,
                                 counter: nil,
                                 total: "",
                                 filterTitle: filterTitle(),
@@ -336,9 +334,9 @@ private extension LibraryPresenter {
                                 isSharing: false,
                                 isDeleteEnabled: false,
                                 isEditAvailable: false,
-                                message: LibraryMessageViewProps(title: "Allow access to Photos",
-                                                                 text: "Control saves your shots to Photos. Allow full access to browse them here.",
-                                                                 buttonTitle: "Open Settings"))
+                                message: LibraryMessageViewProps(title: LS.Library.noAccessTitle,
+                                                                 text: LS.Library.noAccessText,
+                                                                 buttonTitle: LS.Library.openSettings))
     }
 
     func totalText() -> String {
@@ -346,18 +344,18 @@ private extension LibraryPresenter {
 
         switch photoLibraryService.filter {
         case .all:
-            return count == 1 ? "1 photo" : "\(count) photos"
+            return LS.Library.photosCount(count: count)
         case .control:
-            return "\(count) with Control"
+            return LS.Library.controlPhotosCount(count: count)
         }
     }
 
     func filterTitle() -> String {
-        return photoLibraryService.filter == .all ? "All" : "Control"
+        return photoLibraryService.filter == .all ? LS.Library.filterAll : "Control"
     }
 
     func dateText(of photo: LibraryPhoto) -> String {
-        return photo.creationDate.map({ dateFormatter.string(from: $0) }) ?? "No date"
+        return photo.creationDate.map({ dateFormatter.string(from: $0) }) ?? LS.Library.noDate
     }
 
     func timeText(of photo: LibraryPhoto) -> String {

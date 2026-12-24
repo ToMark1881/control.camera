@@ -59,6 +59,7 @@ struct AvailableVideoDevice {
         case ultraWide
         case front
         
+        /// Identifies the lens in the control, ControlType.title(ofValue:) is for the screen
         var title: String {
             switch self {
             case .wide:

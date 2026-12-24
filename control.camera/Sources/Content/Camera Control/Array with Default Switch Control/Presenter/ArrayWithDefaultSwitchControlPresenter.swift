@@ -157,14 +157,14 @@ private extension ArrayWithDefaultSwitchControlPresenter {
     
     func reloadView() {
         let selectedIndex = controlValue.array.array.firstIndex(where: { $0 == controlValue.array.selected })
-        let arrayOfStrings = controlValue.array.array.map({ $0 })
+        let arrayOfStrings = controlValue.array.array.map(switchControl.controlType.title(ofValue:))
         
         let props: ArrayWithDefaultSwitchViewProps = .init(title: switchControl.title,
                                                            array: arrayOfStrings,
                                                            selectedIndex: selectedIndex,
                                                            elementHeight: switchControl.elementHeight,
                                                            isDefaultValuePresented: controlValue.isDefaultSelected,
-                                                           defaultValue: liveDefaultValue ?? controlValue.defaultValue,
+                                                           defaultValue: liveDefaultValue ?? switchControl.controlType.title(ofValue: controlValue.defaultValue),
                                                            isPanDirectionInverted: switchControl.isPanDirectionInverted)
         view?.update(with: props)
     }

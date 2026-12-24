@@ -13,6 +13,7 @@ final class PhotoEditorPageView: UIView {
 
     private enum Constants {
         static let hintBottomOffset: CGFloat = -16.0
+        static let hintMinimumInset: CGFloat = 8.0
     }
 
     var onSettingTap: ((ControlType) -> Void)?
@@ -87,6 +88,7 @@ private extension PhotoEditorPageView {
         settingsView.ezl.edgesToSuperview(excluding: .top)
 
         hintView.ezl.centerXToSuperview()
+        hintView.ezl.leadingToSuperview(offset: Constants.hintMinimumInset, relation: .greaterThanOrEqual)
         hintView.ezl.bottomToSuperview(offset: Constants.hintBottomOffset)
     }
 

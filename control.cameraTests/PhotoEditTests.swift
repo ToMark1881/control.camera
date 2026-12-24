@@ -371,7 +371,7 @@ final class PhotoEditTests: XCTestCase {
 }
 
 /// The presets of the app stay as they are
-private final class PresetsStorageStub: PresetsStorage {
+final class PresetsStorageStub: PresetsStorage {
 
     private(set) var presets = [CameraPreset]()
     let builtInPresets = CameraPreset.films

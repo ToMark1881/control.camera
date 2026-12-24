@@ -19,7 +19,7 @@ This is the Zakaz.UA VIPER (`viper-uikit-architecture` skill) reduced for a smal
 | Swinject `Assembly` + `ControllersFactory` | `<Module>Wireframe.createModule()` wires everything by hand |
 | Router creates VCs through a factory | Router owns the destination's `Wireframe` and calls `pushFrom` / `presentIn` |
 | Manager → Service → APIRequest | `Sources/Services` (storage, camera configuration, StoreKit); no network layer |
-| `LS.<Feature>.<key>` strings | no localization files yet: English literals, built in the Presenter |
+| `LS.<Feature>.<key>` strings | the same, in `Sources/Common/Localization/LocalizedStrings.swift` and `Localizable.xcstrings`; texts that depend on state are built in the Presenter |
 
 Do not add an Interactor, Swinject, factories or a network layer unless asked.
 

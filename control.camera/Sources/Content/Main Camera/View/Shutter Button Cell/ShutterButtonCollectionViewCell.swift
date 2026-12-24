@@ -26,7 +26,7 @@ class ShutterButtonCollectionViewCell: UICollectionViewCell {
         imageView.tintColor = .white
         imageView.isHidden = true
         imageView.isAccessibilityElement = true
-        imageView.accessibilityLabel = "Remove from Board"
+        imageView.accessibilityLabel = LS.ControlsList.remove
 
         return imageView
     }()
@@ -78,6 +78,7 @@ private extension ShutterButtonCollectionViewCell {
         isMultipleTouchEnabled = true
 
         shutterButton.setImage(UIImage(named: "Shutter Image"), for: .normal)
+        shutterButton.accessibilityLabel = LS.Camera.takePhoto
         // The photo is taken on the touch itself, not when the finger goes up
         shutterButton.addAction(UIAction { [weak self] _ in self?.output?.onShutterButtonTap() }, for: .touchDown)
     }

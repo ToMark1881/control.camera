@@ -171,9 +171,9 @@ private extension MainCameraPresenter {
         case .none:
             return nil
         case .point:
-            return "Tap"
+            return LS.Value.focusTap
         case .locked:
-            return "Locked"
+            return LS.Value.focusLocked
         }
     }
 

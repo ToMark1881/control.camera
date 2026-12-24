@@ -262,7 +262,7 @@ private extension MainCameraViewController {
         lastPhotoButton.layer.cornerRadius = LastPhotoConstants.cornerRadius
         lastPhotoButton.layer.borderWidth = LastPhotoConstants.borderWidth
         lastPhotoButton.layer.borderColor = UIColor.white.withAlphaComponent(LastPhotoConstants.borderAlpha).cgColor
-        lastPhotoButton.accessibilityLabel = "Library"
+        lastPhotoButton.accessibilityLabel = LS.Library.title
         lastPhotoButton.addAction(UIAction { [weak self] _ in
             self?.output.didTapLastPhoto()
         }, for: .touchUpInside)

@@ -24,8 +24,8 @@ final class FeedbackViewController: BaseViewController {
     private let contentStackView = UIStackView()
     private let subtitleLabel = UILabel()
     private let answersStackView = UIStackView()
-    private let yesButton = FeedbackOptionButton(title: "Yes", fontSize: 16.0)
-    private let noButton = FeedbackOptionButton(title: "Not really", fontSize: 16.0)
+    private let yesButton = FeedbackOptionButton(title: LS.Feedback.yes, fontSize: 16.0)
+    private let noButton = FeedbackOptionButton(title: LS.Feedback.no, fontSize: 16.0)
     private let reasonsStackView = UIStackView()
     private let sendButton = ControlCameraButton()
 
@@ -129,7 +129,7 @@ private extension FeedbackViewController {
         let closeIconConfiguration = UIImage.SymbolConfiguration(pointSize: Constants.closeIconSize, weight: .bold)
         closeButton.setImage(UIImage(systemName: "xmark", withConfiguration: closeIconConfiguration), for: .normal)
         closeButton.tintColor = .white
-        closeButton.accessibilityLabel = "Not now"
+        closeButton.accessibilityLabel = LS.Common.notNow
         closeButton.addAction(UIAction { [weak self] _ in
             self?.output.onCloseTap()
         }, for: .touchUpInside)
@@ -156,7 +156,7 @@ private extension FeedbackViewController {
         reasonsStackView.isHidden = true
 
         sendButton.setup(with: .accentYellow)
-        sendButton.setTitle("Send", for: .normal)
+        sendButton.setTitle(LS.Feedback.send, for: .normal)
         sendButton.titleLabel?.font = .touchSans(weight: .bold, size: 16.0)
         sendButton.addAction(UIAction { [weak self] _ in
             self?.output.onSendTap()

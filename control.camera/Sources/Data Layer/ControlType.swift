@@ -50,84 +50,114 @@ enum ControlType: String, CaseIterable, Codable {
     var title: String {
         switch self {
         case .flash:
-            "Light"
+            LS.Control.flash
         case .form:
-            "Form"
+            LS.Control.form
         case .device:
-            "Lens"
+            LS.Control.device
         case .zoom:
-            "Zoom"
+            LS.Control.zoom
         case .ui:
-            "UI"
+            LS.Control.ui
         case .library:
-            "Library"
+            LS.Control.library
         case .focus:
-            "Focus"
+            LS.Control.focus
         case .exposure:
-            "Shutter Speed"
+            LS.Control.exposure
         case .iso:
-            "ISO"
+            LS.Control.iso
         case .whiteBalance:
-            "WB Temp"
+            LS.Control.whiteBalance
         case .whiteBalancePreset:
-            "White Balance"
+            LS.Control.whiteBalancePreset
         case .shutter:
-            "Shutter"
+            LS.Control.shutter
         case .arrange:
-            "Arrange"
+            LS.Control.arrange
         case .format:
-            "File Format"
+            LS.Control.format
         case .frame:
-            "Border"
+            LS.Control.frame
         case .borderColor:
-            "Border Color"
+            LS.Control.borderColor
         case .noise:
-            "Noise"
+            LS.Control.noise
         case .contrast:
-            "Contrast"
+            LS.Control.contrast
         case .red:
-            "Red"
+            LS.Control.red
         case .green:
-            "Green"
+            LS.Control.green
         case .blue:
-            "Blue"
+            LS.Control.blue
         case .blackWhite:
-            "B&W"
+            LS.Control.blackWhite
         case .exposureValue:
-            "EV"
+            LS.Control.exposureValue
         case .gamma:
-            "Gamma"
+            LS.Control.gamma
         case .shoulder:
-            "Shoulder"
+            LS.Control.shoulder
         case .lift:
-            "Lift"
+            LS.Control.lift
         case .highlights:
-            "Highlights"
+            LS.Control.highlights
         case .shadows:
-            "Shadows"
+            LS.Control.shadows
         case .chrome:
-            "Chrome"
+            LS.Control.chrome
         case .look:
-            "Look"
+            LS.Control.look
         case .bloomLevel:
-            "Bloom Level"
+            LS.Control.bloomLevel
         case .bloom:
-            "Bloom"
+            LS.Control.bloom
         case .halation:
-            "Halation"
+            LS.Control.halation
         case .grainSize:
-            "Grain Size"
+            LS.Control.grainSize
         case .savePreset:
-            "Save Preset"
+            LS.Control.savePreset
         case .selectPreset:
-            "Preset"
+            LS.Control.selectPreset
         case .managePresets:
-            "Manage Presets"
+            LS.Control.managePresets
         case .empty:
             ""
         }
     }
     
+    /// The values of the controls are English in the presets, in the edits of
+    /// photos and in the analytics. Only the text on the screen is translated
+    func title(ofValue value: String) -> String {
+        // The rest of the values are names of presets, "Daylight" can be one too
+        if self == .selectPreset, value != PresetConstants.virtualOffPresetName {
+            return value
+        }
+
+        return ControlType.valueTitles[value] ?? value
+    }
+
+    static let valueTitles: [String: String] = [
+        "Auto": LS.Value.auto,
+        PresetConstants.virtualOffPresetName: LS.Value.off,
+        WhiteBalancePresetCameraControl.customTitle: LS.Value.custom,
+        PhotoEditControls.originalForm: LS.Value.original,
+        PhotoEditControls.asShotTitle: LS.Value.asShot,
+        WhiteBalancePreset.tungsten.rawValue: LS.Value.tungsten,
+        WhiteBalancePreset.fluorescent.rawValue: LS.Value.fluorescent,
+        WhiteBalancePreset.daylight.rawValue: LS.Value.daylight,
+        WhiteBalancePreset.cloudy.rawValue: LS.Value.cloudy,
+        WhiteBalancePreset.shade.rawValue: LS.Value.shade,
+        BorderColorCameraControl.BorderColor.white.rawValue: LS.Value.white,
+        BorderColorCameraControl.BorderColor.black.rawValue: LS.Value.black,
+        AvailableVideoDevice.DeviceType.wide.title: LS.Value.lensWide,
+        AvailableVideoDevice.DeviceType.telephoto.title: LS.Value.lensTele,
+        AvailableVideoDevice.DeviceType.ultraWide.title: LS.Value.lensUltraWide,
+        AvailableVideoDevice.DeviceType.front.title: LS.Value.lensFront
+    ]
+
     /// Controls pinned to the dock row below the grid, always in this
     /// order. They can not be removed, rearranged or hidden, and they
     /// never appear in the controls list or in stored arrangements

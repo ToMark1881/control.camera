@@ -18,7 +18,7 @@ final class PaywallProTileView: UIView {
 
     var title: String? {
         didSet {
-            titleLabel.text = title
+            (titleLabel.text, titleLabel.numberOfLines) = title?.tileTitle ?? (nil, 1)
             titleLabel.accessibilityLabel = title.map({ "\($0), \(Constants.proBadgeText)" })
         }
     }

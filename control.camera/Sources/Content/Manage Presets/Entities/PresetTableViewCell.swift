@@ -134,7 +134,7 @@ private extension PresetTableViewCell {
         nameTextField.returnKeyType = .done
         nameTextField.autocorrectionType = .no
         nameTextField.delegate = self
-        nameTextField.accessibilityHint = "Double tap to rename the preset"
+        nameTextField.accessibilityHint = LS.Presets.renameHint
         nameTextField.addAction(UIAction { [weak self] _ in self?.updateEditingState() }, for: .editingChanged)
 
         detailLabel.font = .touchSans(weight: .extraLight, size: 12.0)
@@ -147,6 +147,7 @@ private extension PresetTableViewCell {
 
         baseSettingsLabel.textColor = Constants.secondaryTextColor
         baseSettingsLabel.font = .touchSans(weight: .extraLight, size: 12.0)
+        baseSettingsLabel.numberOfLines = 0
     }
 
     func setupSubviews() {

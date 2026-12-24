@@ -78,6 +78,7 @@ extension OnboardingViewController: UICollectionViewDelegateFlowLayout {
 private extension OnboardingViewController {
 
     enum Constants {
+        static let appName = "control.camera"
         static let horizontalInset: CGFloat = 20.0
         static let titleTopOffset: CGFloat = 40.0
         static let titleFontSize: CGFloat = 28.0
@@ -103,19 +104,17 @@ private extension OnboardingViewController {
 
     func setupLabels() {
         let titleFont = UIFont.touchSans(weight: .semiBold, size: Constants.titleFontSize)
-        let title = NSMutableAttributedString(string: "Welcome to\n",
+        let title = NSMutableAttributedString(string: LS.Onboarding.title(app: Constants.appName),
                                               attributes: [.font: titleFont, .foregroundColor: UIColor.white])
-        title.append(NSAttributedString(string: "control.camera",
-                                        attributes: [.font: titleFont, .foregroundColor: UIColor.Control.yellow]))
+        title.addAttribute(.foregroundColor,
+                           value: UIColor.Control.yellow,
+                           range: title.mutableString.range(of: Constants.appName))
         titleLabel.attributedText = title
         titleLabel.numberOfLines = 0
 
-        descriptionLabel.text = "Create new visual style with custom camera control modules and effect presets."
-        hintLabel.text = "Slide to change it on the fly to get that desired look and feel."
-        featuresLabel.text = """
-        • Each state can be saved as a new camera preset to use it later.
-        • Get more modules in PRO version.
-        """
+        descriptionLabel.text = LS.Onboarding.description
+        hintLabel.text = LS.Onboarding.hint
+        featuresLabel.text = LS.Onboarding.features
 
         [descriptionLabel, hintLabel, featuresLabel].forEach({
             $0.font = .touchSans(weight: .regular, size: Constants.textFontSize)
@@ -144,14 +143,14 @@ private extension OnboardingViewController {
         permissionsStackView.axis = .vertical
         permissionsStackView.spacing = Constants.permissionsSpacing
 
-        cameraPermissionButton.setTitle("Give camera permission", for: .normal)
-        galleryPermissionButton.setTitle("Give gallery permission", for: .normal)
+        cameraPermissionButton.setTitle(LS.Onboarding.cameraPermission, for: .normal)
+        galleryPermissionButton.setTitle(LS.Onboarding.galleryPermission, for: .normal)
         [cameraPermissionButton, galleryPermissionButton].forEach({
             $0.titleLabel?.font = .touchSans(weight: .semiBold, size: Constants.permissionFontSize)
             $0.setTitleColor(UIColor.Control.yellow, for: .normal)
         })
 
-        openCameraButton.setTitle("Go to Camera", for: .normal)
+        openCameraButton.setTitle(LS.Onboarding.openCamera, for: .normal)
         openCameraButton.titleLabel?.font = .touchSans(weight: .semiBold, size: Constants.buttonFontSize)
 
         cameraPermissionButton.addAction(UIAction { [weak self] _ in

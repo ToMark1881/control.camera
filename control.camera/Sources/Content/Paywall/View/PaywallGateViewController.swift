@@ -106,6 +106,8 @@ private extension PaywallGateViewController {
         static let purchaseTopOffset: CGFloat = 20.0
         static let purchaseHeight: CGFloat = 56.0
         static let buttonsTopOffset: CGFloat = 4.0
+        static let buttonsSpacing: CGFloat = -12.0
+        static let allPlansMinimumScaleFactor: CGFloat = 0.7
         static let footerTopOffset: CGFloat = 4.0
         static let legalLinksSpacing: CGFloat = 24.0
         static let secondaryTextAlpha: CGFloat = 0.7
@@ -142,13 +144,16 @@ private extension PaywallGateViewController {
 
         allPlansButton.setTitleColor(.white, for: .normal)
         allPlansButton.titleLabel?.font = .touchSans(weight: .bold, size: 12.0)
+        allPlansButton.titleLabel?.adjustsFontSizeToFitWidth = true
+        allPlansButton.titleLabel?.minimumScaleFactor = Constants.allPlansMinimumScaleFactor
         allPlansButton.addAction(UIAction { [weak self] _ in
             self?.output.onAllPlansTap()
         }, for: .touchUpInside)
 
-        closeButton.setTitle("Not now", for: .normal)
+        closeButton.setTitle(LS.Common.notNow, for: .normal)
         closeButton.setTitleColor(tertiaryColor, for: .normal)
         closeButton.titleLabel?.font = .touchSans(weight: .bold, size: 12.0)
+        closeButton.setContentCompressionResistancePriority(.required, for: .horizontal)
         closeButton.addAction(UIAction { [weak self] _ in
             self?.output.onCloseTap()
         }, for: .touchUpInside)
@@ -162,7 +167,7 @@ private extension PaywallGateViewController {
             $0.numberOfLines = 0
         }
 
-        restoreButton.setTitle("Restore Purchases", for: .normal)
+        restoreButton.setTitle(LS.Paywall.restorePurchases, for: .normal)
         restoreButton.setTitleColor(tertiaryColor, for: .normal)
         restoreButton.titleLabel?.font = .touchSans(weight: .bold, size: 12.0)
         restoreButton.addAction(UIAction { [weak self] _ in
@@ -172,12 +177,12 @@ private extension PaywallGateViewController {
         legalLinksStackView.axis = .horizontal
         legalLinksStackView.spacing = Constants.legalLinksSpacing
 
-        privacyPolicyButton.setTitle("Privacy Policy", for: .normal)
+        privacyPolicyButton.setTitle(LS.Paywall.privacyPolicy, for: .normal)
         privacyPolicyButton.addAction(UIAction { [weak self] _ in
             self?.output.onPrivacyPolicyTap()
         }, for: .touchUpInside)
 
-        termsOfUseButton.setTitle("Terms of Use", for: .normal)
+        termsOfUseButton.setTitle(LS.Paywall.termsOfUse, for: .normal)
         termsOfUseButton.addAction(UIAction { [weak self] _ in
             self?.output.onTermsOfUseTap()
         }, for: .touchUpInside)
@@ -226,11 +231,14 @@ private extension PaywallGateViewController {
         tileView.ezl.leadingToSuperview(offset: Constants.horizontalInset)
         tileView.ezl.size(Constants.tileSize)
 
-        headerStackView.ezl.centerY(to: tileView)
+        // A header that is higher than the tile grows down and moves the text under it
+        headerStackView.ezl.topToSuperview(offset: Constants.topOffset, relation: .greaterThanOrEqual)
+        headerStackView.ezl.centerY(to: tileView, priority: .defaultLow)
         headerStackView.ezl.leadingToTrailing(of: tileView, offset: Constants.headerLeadingOffset)
         headerStackView.ezl.trailingToSuperview(offset: Constants.horizontalInset)
 
-        unlocksLabel.ezl.topToBottom(of: tileView, offset: Constants.unlocksTopOffset)
+        unlocksLabel.ezl.topToBottom(of: tileView, offset: Constants.unlocksTopOffset, relation: .greaterThanOrEqual)
+        unlocksLabel.ezl.topToBottom(of: tileView, offset: Constants.unlocksTopOffset, priority: .defaultLow)
         unlocksLabel.ezl.topToBottom(of: headerStackView, offset: Constants.unlocksTopOffset, relation: .greaterThanOrEqual)
         unlocksLabel.ezl.horizontalToSuperview(insets: horizontalInsets)
 
@@ -240,6 +248,7 @@ private extension PaywallGateViewController {
 
         allPlansButton.ezl.topToBottom(of: purchaseButton, offset: Constants.buttonsTopOffset)
         allPlansButton.ezl.leadingToSuperview(offset: Constants.horizontalInset)
+        allPlansButton.ezl.trailingToLeading(of: closeButton, offset: Constants.buttonsSpacing, relation: .lessThanOrEqual)
         allPlansButton.ezl.height(Constants.tapTargetSize)
 
         closeButton.ezl.topToBottom(of: purchaseButton, offset: Constants.buttonsTopOffset)

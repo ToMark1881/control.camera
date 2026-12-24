@@ -127,7 +127,7 @@ private extension RangeSwitchControlPresenter {
             }
         } else {
             arrayOfStrings = controlValue.range.map { value in
-                let rounded = Double(value).rounded(toPlaces: 2).description
+                let rounded = Double(value).controlDescription
                 
                 return rounded
             }

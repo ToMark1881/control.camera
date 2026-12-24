@@ -34,6 +34,8 @@ class PhotoEditorSheetViewController: BaseViewController {
         fileprivate static let closeIconSize: CGFloat = 14.0
         fileprivate static let contentTopOffset: CGFloat = 8.0
         fileprivate static let buttonHeight: CGFloat = 56.0
+        fileprivate static let buttonInsets = UIEdgeInsets.horizontal(8.0)
+        fileprivate static let minimumScaleFactor: CGFloat = 0.7
     }
 
     /// The height the sheet needs to show the whole content
@@ -96,7 +98,10 @@ class PhotoEditorSheetViewController: BaseViewController {
         }
 
         button.setTitle(title, for: .normal)
+        button.contentEdgeInsets = Constants.buttonInsets
         button.titleLabel?.font = .touchSans(weight: .bold, size: 16.0)
+        button.titleLabel?.adjustsFontSizeToFitWidth = true
+        button.titleLabel?.minimumScaleFactor = Constants.minimumScaleFactor
         button.ezl.height(Constants.buttonHeight)
         button.addAction(UIAction { [weak self] _ in
             self?.dismiss(animated: true, completion: action)
@@ -114,12 +119,14 @@ private extension PhotoEditorSheetViewController {
 
         titleLabel.textColor = .white
         titleLabel.font = .touchSans(weight: .bold, size: 20.0)
+        titleLabel.adjustsFontSizeToFitWidth = true
+        titleLabel.minimumScaleFactor = Constants.minimumScaleFactor
         titleLabel.accessibilityTraits = .header
 
         let iconConfiguration = UIImage.SymbolConfiguration(pointSize: Constants.closeIconSize, weight: .bold)
         closeButton.setImage(UIImage(systemName: "xmark", withConfiguration: iconConfiguration), for: .normal)
         closeButton.tintColor = .white
-        closeButton.accessibilityLabel = "Close"
+        closeButton.accessibilityLabel = LS.Common.close
         closeButton.addAction(UIAction { [weak self] _ in
             self?.dismiss(animated: true)
         }, for: .touchUpInside)

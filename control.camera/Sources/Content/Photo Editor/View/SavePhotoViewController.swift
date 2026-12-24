@@ -42,7 +42,7 @@ final class SavePhotoViewController: PhotoEditorSheetViewController {
 
         self.onCopy?(self.selectedIndex)
     }
-    private lazy var replaceButton = makeButton("Replace", style: .plain, action: onReplace)
+    private lazy var replaceButton = makeButton(LS.Editor.replace, style: .plain, action: onReplace)
     private lazy var replaceTextLabel = makeTextLabel(props.replaceText)
 
     // MARK: - Private variables
@@ -54,7 +54,7 @@ final class SavePhotoViewController: PhotoEditorSheetViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        setTitle("Save")
+        setTitle(LS.Common.save)
         replaceButton.isEnabled = props.isReplaceEnabled
 
         if props.copies.count > 1 {
@@ -78,7 +78,7 @@ final class SavePhotoViewController: PhotoEditorSheetViewController {
 private extension SavePhotoViewController {
 
     func setupFormats() {
-        let captionLabel = makeTextLabel("Copy format")
+        let captionLabel = makeTextLabel(LS.Editor.copyFormat)
         captionLabel.font = .touchSans(weight: .bold, size: Layout.captionFontSize)
 
         formatsStackView.spacing = Layout.formatSpacing

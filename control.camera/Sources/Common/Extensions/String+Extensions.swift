@@ -109,8 +109,20 @@ extension String {
         return string as String
     }
     
-    var localized: String {
-        return NSLocalizedString(self, tableName: nil, bundle: Bundle.main, value: "", comment: "")
+    /// The text for the key in the language of the app. A text that is not
+    /// translated yet is shown in English and not as its key
+    func localized() -> String {
+        let value = NSLocalizedString(self, comment: "")
+
+        guard value == self,
+              let path = Bundle.main.path(forResource: "en", ofType: "lproj"),
+              let english = Bundle(path: path) else { return value }
+
+        return english.localizedString(forKey: self, value: self, table: nil)
+    }
+
+    func localizedFormat(_ arguments: CVarArg...) -> String {
+        return String(format: localized(), arguments: arguments)
     }
     
     func insert(_ string: String, ind: Int) -> String {
@@ -276,4 +288,18 @@ extension String {
         return dateFormatter.date(from: self)
     }
     
+}
+
+// MARK: - Titles of narrow tiles
+extension String {
+
+    /// A long word gets smaller in one line instead of being broken. A translation without spaces can allow a second line
+    /// with a zero width space, or with a soft hyphen if the word needs a hyphen there. They are not seen on the other screens
+    var tileTitle: (text: String, numberOfLines: Int) {
+        let text = replacingOccurrences(of: "\u{200B}", with: "\n")
+            .replacingOccurrences(of: "\u{AD}", with: "-\n")
+
+        return (text, text.contains(where: { $0.isWhitespace }) ? 2 : 1)
+    }
+
 }

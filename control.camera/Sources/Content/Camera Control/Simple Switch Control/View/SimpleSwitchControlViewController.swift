@@ -38,7 +38,6 @@ class SimpleSwitchControlViewController: BaseSwitchControlViewController {
         super.setupUI()
         
         setupLabel(switchValueLabel)
-        switchValueLabel.numberOfLines = 0
         drumView.fadingViews.append(switchValueLabel)
         
         arrangeButton.addAction(UIAction { [weak self] _ in self?.output.onArrangeButtonTap() }, for: .touchUpInside)

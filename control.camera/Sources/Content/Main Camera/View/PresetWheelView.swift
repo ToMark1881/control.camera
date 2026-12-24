@@ -146,7 +146,7 @@ final class PresetWheelView: UIView {
         let didChangeRows = props.names != self.props?.names || props.lockedIndexes != self.props?.lockedIndexes
         self.props = props
 
-        titleLabel.text = props.title.uppercased()
+        titleLabel.text = props.title.uppercased(with: .current)
         selectionWorkItem?.cancel()
         selectedIndex = props.selectedIndex
 
@@ -359,7 +359,7 @@ private extension PresetWheelView {
 
         rowLabels = props.names.enumerated().map { index, name in
             let label = UILabel()
-            label.text = name.uppercased()
+            label.text = name.uppercased(with: .current)
             label.textColor = .white
             // The widest state of the row: the mark must not move with the wheel
             label.font = .touchSans(weight: .bold, size: Constants.fontSize)

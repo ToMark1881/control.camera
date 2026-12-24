@@ -23,6 +23,7 @@ class RangePickerViewController: BaseViewController {
     
     private enum Constants {
         static let valueFontSize: CGFloat = 16.0
+        static let valueMinimumScaleFactor: CGFloat = 0.7
 
         /// The lines of the drum are closer than the rows of the old picker:
         /// one line has to stay exactly under the finger
@@ -146,7 +147,7 @@ class RangePickerViewController: BaseViewController {
 
     /// The double tap of the control, for VoiceOver
     func setAccessibleReset(_ action: @escaping () -> Void) {
-        view.accessibilityCustomActions = [UIAccessibilityCustomAction(name: "Reset") { [weak self] _ in
+        view.accessibilityCustomActions = [UIAccessibilityCustomAction(name: LS.Common.reset) { [weak self] _ in
             guard let self = self, self.isInteractive else { return false }
 
             action()
@@ -219,6 +220,8 @@ private extension RangePickerViewController {
         valueLabel.font = .touchSans(weight: .regular, size: Constants.valueFontSize)
         valueLabel.textColor = .white
         valueLabel.textAlignment = .center
+        valueLabel.adjustsFontSizeToFitWidth = true
+        valueLabel.minimumScaleFactor = Constants.valueMinimumScaleFactor
         
         panGestureRecognizer.maximumNumberOfTouches = 1
         // The end of the touch releases the drum
@@ -243,6 +246,7 @@ private extension RangePickerViewController {
     func setupLayout() {
         valueLabel.ezl.top(to: view, view.centerYAnchor, offset: BaseSwitchControlViewController.centerSpacing)
         valueLabel.ezl.centerXToSuperview()
+        valueLabel.ezl.leadingToSuperview(relation: .greaterThanOrEqual)
     }
 
     func updateValue() {

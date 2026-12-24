@@ -37,7 +37,7 @@ final class PaywallPresenter: BasePresenter {
 extension PaywallPresenter: PaywallViewOutput {
 
     func onViewDidLoad() {
-        reloadUI(statusMessage: "Loading plans...", isInteractionEnabled: false)
+        reloadUI(statusMessage: LS.Paywall.loading, isInteractionEnabled: false)
         loadProducts()
 
         // "All plans" continues the visit the compact sheet has started
@@ -73,7 +73,7 @@ extension PaywallPresenter: PaywallViewOutput {
         }
 
         isPurchasing = true
-        reloadUI(statusMessage: "Purchasing...", isInteractionEnabled: false)
+        reloadUI(statusMessage: LS.Paywall.purchasing, isInteractionEnabled: false)
 
         Task { @MainActor [weak self] in
             guard let self = self else { return }
@@ -91,7 +91,7 @@ extension PaywallPresenter: PaywallViewOutput {
             } catch {
                 self.isPurchasing = false
                 self.trackPurchase(plan: product.plan.rawValue, result: "failed")
-                self.reloadUI(statusMessage: "Purchase failed. Try again later.",
+                self.reloadUI(statusMessage: LS.Paywall.purchaseFailed,
                               isInteractionEnabled: true)
             }
         }
@@ -126,7 +126,7 @@ extension PaywallPresenter: PaywallViewOutput {
         guard !isPurchasing else { return }
 
         isRedeemingCode = false
-        reloadUI(statusMessage: "Restoring...", isInteractionEnabled: false)
+        reloadUI(statusMessage: LS.Paywall.restoring, isInteractionEnabled: false)
 
         Task { @MainActor [weak self] in
             guard let self = self else { return }
@@ -139,7 +139,7 @@ extension PaywallPresenter: PaywallViewOutput {
             if isUnlocked {
                 self.finishWithUnlock()
             } else {
-                self.reloadUI(statusMessage: "Nothing to restore.",
+                self.reloadUI(statusMessage: LS.Paywall.nothingToRestore,
                               isInteractionEnabled: true)
             }
         }
@@ -163,7 +163,7 @@ private extension PaywallPresenter {
 
                 guard !self.products.isEmpty else {
                     self.analyticsService.track(error: .noPlans)
-                    self.reloadUI(statusMessage: "Plans are unavailable. Try again later.",
+                    self.reloadUI(statusMessage: LS.Paywall.plansUnavailable,
                                   isInteractionEnabled: false)
                     return
                 }
@@ -171,7 +171,7 @@ private extension PaywallPresenter {
                 self.reloadUI(statusMessage: nil, isInteractionEnabled: true)
             } catch {
                 self.analyticsService.track(error: .noPlans)
-                self.reloadUI(statusMessage: "Plans are unavailable. Try again later.",
+                self.reloadUI(statusMessage: LS.Paywall.plansUnavailable,
                               isInteractionEnabled: false)
             }
         }
@@ -187,14 +187,13 @@ private extension PaywallPresenter {
                                                              badge: $0.plan == .yearly ? badge : nil,
                                                              isSelected: $0.plan == selected?.plan) })
 
-        let subtitle = "\(ControlType.proControlTypes.count) PRO controls for your board "
-            + "and \(CameraPreset.films.count) film looks, plus every PRO control we add."
+        let subtitle = LS.Paywall.subtitle(controls: ControlType.proControlTypes.count, films: CameraPreset.films.count)
 
         let properties = PaywallViewProperties(gate: gateProperties(),
                                                subtitle: subtitle,
-                                               proFeatureTitles: ControlType.proControlTypes.map({ $0.title }) + ["Film Looks"],
+                                               proFeatureTitles: ControlType.proControlTypes.map({ $0.title }) + [LS.Paywall.filmLooks],
                                                plans: plans,
-                                               purchaseTitle: selected.map({ purchaseTitle(for: $0) }) ?? "Continue",
+                                               purchaseTitle: selected.map({ purchaseTitle(for: $0) }) ?? LS.Paywall.continueTitle,
                                                legalText: selected.map({ legalText(for: $0) }),
                                                statusMessage: statusMessage,
                                                isInteractionEnabled: isInteractionEnabled)
@@ -204,25 +203,25 @@ private extension PaywallPresenter {
     func period(for product: ProProduct) -> String {
         switch product.plan {
         case .monthly:
-            return "per month"
+            return LS.Paywall.perMonth
         case .yearly:
             let monthlyPrice = product.storeProduct.price / 12
-            return "\(monthlyPrice.formatted(product.storeProduct.priceFormatStyle)) / month"
+            return LS.Paywall.pricePerMonth(price: monthlyPrice.formatted(product.storeProduct.priceFormatStyle))
         case .lifetime:
-            return "pay once"
+            return LS.Paywall.payOnce
         }
     }
 
     func purchaseTitle(for product: ProProduct) -> String {
-        let action = gate == nil ? "Subscribe" : "Unlock PRO"
+        let price = product.displayPrice
 
         switch product.plan {
         case .monthly:
-            return "\(action) — \(product.displayPrice) / month"
+            return gate == nil ? LS.Paywall.subscribeMonthly(price: price) : LS.Paywall.unlockMonthly(price: price)
         case .yearly:
-            return "\(action) — \(product.displayPrice) / year"
+            return gate == nil ? LS.Paywall.subscribeYearly(price: price) : LS.Paywall.unlockYearly(price: price)
         case .lifetime:
-            return "Buy once — \(product.displayPrice)"
+            return LS.Paywall.buyOnce(price: price)
         }
     }
 
@@ -230,29 +229,28 @@ private extension PaywallPresenter {
         guard let gate = gate else { return nil }
 
         let lifetimePrice = products.first(where: { $0.plan == .lifetime })?.displayPrice
-        let allPlansTitle = lifetimePrice.map({ "All plans · Lifetime \($0)" }) ?? "All plans"
-        let unlocksSuffix = "and \(CameraPreset.films.count) film looks, plus every PRO control we add."
+        let allPlansTitle = lifetimePrice.map(LS.Paywall.allPlansLifetime) ?? LS.Paywall.allPlans
+        let filmsCount = CameraPreset.films.count
 
         switch gate {
         case .control(let type):
             let otherControlsCount = ControlType.proControlTypes.filter({ $0 != type }).count
 
             return PaywallGateViewProperties(tileTitle: type.title,
-                                             title: "\(type.title) is a PRO control",
+                                             title: LS.Paywall.gateControlTitle(control: type.title),
                                              description: type == .format
-                                                ? "Save photos as HEIC, RAW or ProRAW. JPEG stays free."
-                                                : "Use it in the camera and on any photo in your library.",
-                                             unlocksText: "PRO also unlocks \(otherControlsCount) more controls "
-                                                + unlocksSuffix,
+                                                ? LS.Paywall.gateFormatText
+                                                : LS.Paywall.gateControlText,
+                                             unlocksText: LS.Paywall.gateUnlocksMore(controls: otherControlsCount, films: filmsCount),
                                              allPlansTitle: allPlansTitle)
         case .preset(let film):
-            return PaywallGateViewProperties(tileTitle: "Preset",
-                                             title: "This preset uses PRO controls",
+            return PaywallGateViewProperties(tileTitle: ControlType.selectPreset.title,
+                                             title: LS.Paywall.gatePresetTitle,
                                              description: film == nil
-                                                ? "It is applied without them until you unlock PRO."
-                                                : "A film look is applied after you unlock PRO.",
-                                             unlocksText: "PRO unlocks \(ControlType.proControlTypes.count) controls "
-                                                + unlocksSuffix,
+                                                ? LS.Paywall.gatePresetText
+                                                : LS.Paywall.gateFilmText,
+                                             unlocksText: LS.Paywall.gateUnlocks(controls: ControlType.proControlTypes.count,
+                                                                                    films: filmsCount),
                                              allPlansTitle: allPlansTitle)
         }
     }
@@ -260,11 +258,11 @@ private extension PaywallPresenter {
     func legalText(for product: ProProduct) -> String {
         switch product.plan {
         case .monthly:
-            return "Renews monthly until cancelled. Cancel anytime in Settings."
+            return LS.Paywall.legalMonthly
         case .yearly:
-            return "Billed \(product.displayPrice) yearly, renews until cancelled. Cancel anytime in Settings."
+            return LS.Paywall.legalYearly(price: product.displayPrice)
         case .lifetime:
-            return "One-time purchase. No subscription, nothing renews."
+            return LS.Paywall.legalLifetime
         }
     }
 
@@ -279,7 +277,7 @@ private extension PaywallPresenter {
         let saving = 1 - yearlyPrice / (monthlyPrice * 12)
         let percent = Int((NSDecimalNumber(decimal: saving).doubleValue * 100).rounded())
 
-        return percent > 0 ? "SAVE \(percent)%" : nil
+        return percent > 0 ? LS.Paywall.saving(percent: percent) : nil
     }
 
     /// What led to the paywall and which of its two screens it is

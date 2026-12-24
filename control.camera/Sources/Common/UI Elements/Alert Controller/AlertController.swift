@@ -21,7 +21,7 @@ class AlertController {
 
     @discardableResult
     open class func alert(_ title: String, message: String) -> UIAlertController {
-        return alert(title, message: message, acceptMessage: "OK", acceptBlock: {
+        return alert(title, message: message, acceptMessage: LS.Common.ok, acceptBlock: {
             // Do nothing
         })
     }
@@ -157,7 +157,7 @@ class AlertController {
     
     open class func alert(_ error: NSError?) {
         Logger.shared.log(error)
-        AlertController.alert("Error", message: error?.localizedDescription ?? "Error", acceptMessage: "OK", acceptBlock: {})
+        AlertController.alert(LS.Common.error, message: error?.localizedDescription ?? LS.Common.error, acceptMessage: LS.Common.ok, acceptBlock: {})
     }
 
     @discardableResult
