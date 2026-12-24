@@ -41,3 +41,16 @@
 - Lift: darktable і Kdenlive пишуть Elevação
 - Ultra wide: Ultra-Angular з iOS довше за ліміт
 - Ativado / Desativado не узгоджено з жіночим родом Moldura та Interface: ключ спільний для всіх
+
+## Тексти App Store 1.2 (етап 6)
+
+Два кола: повна перевірка, потім речення про редактор, переписані після звірки з кодом. Правок рецензента внесено майже всі.
+
+- halação у ключових словах замінено на vintage.
+- Підзаголовок лишився.
+
+Показати носієві мови:
+
+- Diais, RAW e looks de filme: filme це ще й кіно
+- SEU PAINEL
+- Ombro

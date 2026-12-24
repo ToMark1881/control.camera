@@ -9,6 +9,7 @@
                                             (LANG = comment writes translator comments instead)
   tools/l10n.py promote LANG                after review: every needs_review string of LANG becomes translated
   tools/l10n.py apple TERM                  how Apple's iOS 27 translates a term (applelocalization.com)
+  tools/l10n.py store                       limits, names and links of the App Store texts in docs/app-store
   tools/l10n.py selftest
 
 Translation forms in FILE: "text" | {"one": "...", "few": "...", "other": "..."} (plural) |
@@ -267,6 +268,64 @@ def cmd_apple(args):
         print(f"Apple iOS 27 has no string exactly «{term}». Try a shorter or differently cased term.")
 
 
+STORE = ROOT / "docs/app-store"
+STORE_LIMITS = {"Name": 30, "Subtitle": 30, "Promotional Text": 170, "Keywords": 100, "Description": 4000, "What's New": 4000}
+FILMS = ["Portrait 400", "Golden 200", "Max 400", "Vivid 100", "Tungsten 800", "Verde 400"]
+# Trade marks that App Review rejects in any field (guideline 2.3.7)
+TRADE_MARKS = ["kodak", "portra ", "fuji", "leica", "halide", "vsco", "lightroom", "コダック", "富士", "柯达", "柯達", "徕卡", "徠卡", "코닥", "후지"]
+
+
+def store_fields(text):
+    """{field: text}. es.md has the keywords of two countries under "Keywords" and "Keywords (Mexico)"."""
+    return {m[1]: m[2] for m in re.finditer(r"^## (.+?)\n+```\n(.*?)\n```", text, re.M | re.S)}
+
+
+def check_store(text, english):
+    errors, fields = [], store_fields(text)
+    for name, limit in STORE_LIMITS.items():
+        if name not in fields:
+            errors.append(f"{name}: missing")
+        for key, value in fields.items():
+            if (key == name or key.startswith(name + " (")) and len(value) > limit:
+                errors.append(f"{key}: {len(value)} of {limit} characters")
+    everything = "\n".join(fields.values())
+    errors += [f"trade mark «{t.strip()}»" for t in TRADE_MARKS if t in everything.lower()]
+    description, original = fields.get("Description", ""), store_fields(english)["Description"]
+    errors += [f"Description: no «{t}»" for t in FILMS + re.findall(r"https://\S+", original) if t not in description]
+    if "Portrait 400" in description and description.count("•") != original.count("•"):
+        errors.append("Description: another number of list items than in English")
+    if description.count("\n\n") != original.count("\n\n"):
+        errors.append("Description: another number of sections than in English")
+    taken = set(re.findall(r"\w+", (fields.get("Name", "") + " " + fields.get("Subtitle", "")).lower()))
+    for key in [k for k in fields if k.startswith("Keywords")]:
+        words = fields[key].lower().split(",")
+        errors += [f"{key}: space around a comma" for w in words if w != w.strip()][:1]
+        errors += [f"{key}: «{w}» twice" for w, n in Counter(words).items() if n > 1]
+        errors += [f"{key}: «{w}» is already in the name or subtitle" for w in words if w in taken]
+    rows = re.findall(r"^\| (monthly|yearly|lifetime) \| (.+?) \| (.+?) \|$", text, re.M)
+    if len(rows) != 3:
+        errors.append("In-App Purchases: needs three rows")
+    for product, title, about in rows:
+        if len(title) > 30 or len(about) > 45:
+            errors.append(f"In-App Purchases {product}: {len(title)} of 30, {len(about)} of 45 characters")
+    return errors
+
+
+def cmd_store(_):
+    english, failed = (STORE / "en-US.md").read_text(encoding="utf-8"), False
+    for lang in ["en-US"] + LANGS:
+        path = STORE / f"{lang}.md"
+        text = path.read_text(encoding="utf-8") if path.exists() else ""
+        errors = check_store(text, english) if text else ["no file"]
+        sizes = " · ".join(f"{k} {len(v)}" for k, v in store_fields(text).items())
+        print(f"{lang}: {len(errors)} errors · {sizes}")
+        for error in errors:
+            print(f"  {error}")
+        failed |= bool(errors)
+    if failed:
+        sys.exit(1)
+
+
 def cmd_selftest(_):
     en = {"stringUnit": {"value": "%1$d of %2$d frames"}}
     assert signature("%1$d of %2$d frames", {}) == [(1, "d"), (2, "d")]
@@ -296,12 +355,17 @@ def cmd_selftest(_):
     strings["Control.flash"]["localizations"]["de"] = to_localization("Licht", "translated")
     assert "glossary «Blitz», catalog «Licht»" in check_glossary([row], strings, ["de"])[0]
     assert len(check_glossary([row | {"uk": "", "key": "Control.none"}], strings, ["uk"])) == 2
+    store = (STORE / "en-US.md").read_text(encoding="utf-8")
+    assert check_store(store, store) == []
+    assert "31 of 30" in check_store(store.replace("Control: Manual Camera", "x" * 31), store)[0]
+    assert any("Tungsten 800" in e for e in check_store(store.replace("Tungsten 800", "Lamp 800"), store))
+    assert any("already in the name" in e for e in check_store(store.replace("iso,", "iso,camera,"), store))
     print("selftest ok")
 
 
 if __name__ == "__main__":
     commands = {"check": cmd_check, "status": cmd_status, "export": cmd_export, "apply": cmd_apply,
-                "promote": cmd_promote, "apple": cmd_apple, "selftest": cmd_selftest}
+                "promote": cmd_promote, "apple": cmd_apple, "store": cmd_store, "selftest": cmd_selftest}
     if len(sys.argv) < 2 or sys.argv[1] not in commands:
         sys.exit(__doc__)
     commands[sys.argv[1]](sys.argv[2:])

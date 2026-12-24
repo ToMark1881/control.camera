@@ -37,3 +37,17 @@
 - Chrome як назва регулятора
 - Altas luces: в Apple Photos «Zonas claras»
 - Objetivo, Añadir, Mantén pulsado: у Мексиці частіше lente, agregar, presionado. Зрозуміло в обох регіонах
+
+## Тексти App Store 1.2 (етап 6)
+
+Два кола: повна перевірка, потім речення про редактор, переписані після звірки з кодом. Правок рецензента внесено майже всі.
+
+- Підзаголовок: look de película → look analógico, бо película це передусім кіно. В описі лишився термін із застосунку.
+- Кнопку повернення оригіналу не названо: в Іспанії вона «Revertir», у Латинській Америці «Restaurar».
+
+Показати носієві мови:
+
+- look analógico в підзаголовку
+- Hombro
+- halación як ключове слово
+- altas luces: у «Фото» iOS «Zonas claras»

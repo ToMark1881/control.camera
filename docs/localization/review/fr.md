@@ -42,3 +42,16 @@
 - Ignorer для Discard: в Apple Supprimer або Annuler les modifications
 - Rendu film: рідше за rendu argentique, але коротше
 - Enregistrer (11 знаків) і Réinitialiser (13) довші за ліміт, на екрані влазять
+
+## Тексти App Store 1.2 (етап 6)
+
+Два кола: повна перевірка, потім речення про редактор, переписані після звірки з кодом. Правок рецензента внесено майже всі.
+
+- Підзаголовок: rendus film → look argentique, бо film це кіно. В описі лишився термін із застосунку.
+- Перед двокрапкою і всередині « » стоять нерозривні пробіли: не загубити під час вставляння.
+
+Показати носієві мови:
+
+- Control, appareil photo manuel: кома замість двокрапки, з двокрапкою 31 знак
+- Épaule поруч із Lift
+- Molettes, RAW, look argentique
