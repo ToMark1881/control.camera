@@ -33,8 +33,10 @@ Search Console Sharp, перевірка живого сайту, підказк
 
 > **Стан 27.12.2026.** Етап 1 на живому сайті: головна на повільному мобільному 4,4–4,8 → 2,3 с, Search Console підключено,
 > sitemap прочитано (4 сторінки), індексацію головної й `/press/` запрошено, Rich Results Test без помилок. Лишився імпорт у Bing.
-> Стаття 1 на сайті, індексацію запрошено 27.12.2026. Стаття 5 (плівковий вигляд) написана поза чергою, налаштування Photos
-> перевірено на iOS 27.3 у симуляторі, кроки в Control звірено на iPhone 27.12.2026; після викладки запросити індексацію її та `/learn/`. Сторінка-список `/learn/` і крихти готові,
+> Статті 1 і 5 та список `/learn/` на сайті, індексацію запрошено 27.12.2026. Стаття 2 написана під запит «how to turn off iphone photo processing»
+> (у підказках Google він сильніший за «look overprocessed»); факти з довідки Apple для iOS 27, WWDC21 і DPReview,
+> різницю між Control і Камерою Apple підтверджено парою знімків на iPhone 27.12.2026. Після викладки запросити її індексацію.
+> Бажано додати справжню пару фото: Камера Apple і Control, та сама сцена.
 > `hreflang` додаємо разом із перекладами.
 > Сторінки тепер правимо у `website-src/pages/`, потім `python3 website-src/build.py`. HTML у `website/` руками не міняємо, крім `404.html`.
 
@@ -64,7 +66,7 @@ the rest of your library». Це вже неправда. Новий текст 
 | # | Стаття | Що питають у Google | Видача зараз | Чому ми |
 | --- | --- | --- | --- | --- |
 | 1 | How to change shutter speed on iPhone | той самий запит окремо для iPhone 13, 14, 15, 16, 17, 18; DE `iphone belichtungszeit einstellen`; JA `iphone シャッタースピード 変更` | MacRumors, MacPaw, Apple; багато лише про 18 Pro | витримка в нас безкоштовна, намір найближчий до встановлення |
-| 2 | iPhone photos look overprocessed: what you can change | `turn off iphone photo processing`, `iphone 16 turn off photo processing` | переважно старі форуми 2022–2023 | найслабша видача з перевірених |
+| 2 | How to turn off iPhone photo processing: what works | `turn off iphone photo processing`, `iphone 16 turn off photo processing` | переважно старі форуми 2022–2023 | найслабша видача з перевірених |
 | 3 | Halation vs bloom: what makes lights glow | `what is halation`, `halation vs bloom` | VSCO, Darkroom, Dehancer | живе демо на сайті, симуляція променів із ролика 2 |
 | 4 | Film grain vs digital noise | `film grain vs noise`, `iso vs film grain` | RedShark, PetaPixel, форуми | симуляція зерна з ролика 1 |
 

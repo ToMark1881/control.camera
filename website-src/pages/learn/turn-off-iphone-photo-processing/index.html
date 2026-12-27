@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to turn off iPhone photo processing: what works</title>
+<meta name="description" content="No single switch turns iPhone photo processing off. What you can change on each model, how RAW helps, and how to fix photos that look overprocessed.">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="og:image" content="https://controlcamera.app/img/processing.jpg">
+<meta property="og:image:alt" content="The same trees twice: as the iPhone took them, and with extra sharpening, bright shadows and smooth leaves">
+<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+{{head}}
+<script src="/learn-processing.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="Home" width="40" height="40"><span>control.camera</span></a>
+</header>
+
+<main class="wrap doc">
+<article>
+<p class="hint"><a href="/learn/">Guides</a></p>
+<h1>How to turn off iPhone photo processing</h1>
+<p class="lead">You cannot turn it off completely: Apple’s Camera app has no such switch. You can reduce it. On iPhone 11 and 12, turn off Smart HDR. On iPhone 18 Pro, set the shutter speed yourself. On any other model, use a camera app that asks for lighter processing or saves RAW.</p>
+<p class="hint">By <a href="/press/">Vladyslav Vdovychenko</a>, developer of Control. Updated {{updated}}.</p>
+
+<h2 id="models">What you can change on your iPhone</h2>
+<table>
+  <thead><tr><th scope="col">Model</th><th scope="col">What reduces processing</th></tr></thead>
+  <tbody>
+    <tr><td>iPhone 11, 12, SE (2nd gen)</td><td>Settings, Camera, turn off Smart HDR. Then tap HDR on the camera screen to switch it off. On iPhone 12, turn off Scene Detection too</td></tr>
+    <tr><td>iPhone 13 and later, except 18 Pro</td><td>There is no HDR switch for photos. Use another camera app</td></tr>
+    <tr><td>iPhone 18 Pro, 18 Pro Max</td><td>Set the shutter speed by hand in the Camera app, or use another camera app</td></tr>
+  </tbody>
+</table>
+<p>The HDR and Scene Detection steps are from Apple’s guide for iOS 27: <a href="https://support.apple.com/guide/iphone/adjust-hdr-camera-settings-iph2cafe2ebc/ios">HDR settings</a> and <a href="https://support.apple.com/guide/iphone/change-advanced-camera-settings-iphb362b394e/ios">advanced camera settings</a>.</p>
+
+<h2 id="see">What processing does to a photo</h2>
+<p>When you tap the shutter button, the iPhone usually takes several photos and <a href="https://support.apple.com/guide/iphone/adjust-hdr-camera-settings-iph2cafe2ebc/ios">blends them into one</a>. It also removes noise and sharpens edges. Most of the time this helps. When it goes too far, you notice one of three things. Move a slider to see each of them.</p>
+<figure class="sim" id="proc">
+  <div class="photo">
+    <img id="procImg" src="/img/trees.webp" width="900" height="1200" loading="lazy" alt="Trees on a lake shore in evening sun: dark shadows between the leaves, a pale sky">
+    <canvas id="procCv" aria-hidden="true"></canvas>
+  </div>
+  <div id="procUi" hidden>
+    <div class="chips" id="procSets" role="group" aria-label="Amount of processing">
+      <button type="button" value="0 0 0">As taken</button>
+      <button type="button" value="6 7 6">Overprocessed</button>
+    </div>
+    <label for="procSharp">Sharpening <output id="procSharpOut" for="procSharp"></output></label>
+    <input type="range" id="procSharp" min="0" max="10" value="0">
+    <label for="procHdr">HDR <output id="procHdrOut" for="procHdr"></output></label>
+    <input type="range" id="procHdr" min="0" max="10" value="0">
+    <label for="procNoise">Noise removal <output id="procNoiseOut" for="procNoise"></output></label>
+    <input type="range" id="procNoise" min="0" max="10" value="0">
+  </div>
+  <figcaption class="hint">Our simulation, stronger than a real iPhone so that you can see each effect. It is not Apple’s code.</figcaption>
+</figure>
+<ul>
+  <li><b>Hard edges.</b> Too much sharpening draws a thin light line around branches, hair and text.</li>
+  <li><b>No real shadows.</b> HDR makes dark parts brighter and the sky darker. The photo shows more, but it looks flat.</li>
+  <li><b>Painted texture.</b> Noise removal cannot always tell noise from detail. Leaves, grass and skin turn into smooth patches.</li>
+</ul>
+<figure class="shot">
+  <img src="/img/processing-signs.webp" width="1200" height="900" loading="lazy" alt="Four close-ups of the same tree: as taken, with hard light edges, with gray shadows, and with leaves smoothed into patches">
+  <figcaption class="hint">Close-ups from the simulation. Top: as taken, too much sharpening. Bottom: too much HDR, too much noise removal.</figcaption>
+</figure>
+
+<h2 id="after">If the photo changes after you take it</h2>
+<p>There are two different reasons, and only one of them is processing.</p>
+<ul>
+  <li><b>The iPhone is still working on it.</b> For a moment you see a quick version, then the finished one replaces it.</li>
+  <li><b>The screen shows it brighter.</b> The Photos app can raise the screen brightness for HDR photos. To stop that, open Settings, Apps, Photos and turn off View Full HDR. This changes how photos look on the screen, not the files.</li>
+</ul>
+
+<h2 id="18-pro">iPhone 18 Pro: set the shutter speed by hand</h2>
+<ol>
+  <li>Open Camera and tap the button with six dots.</li>
+  <li>Tap Shutter Speed and choose a speed.</li>
+  <li>Take the photo. Tap A to go back to automatic.</li>
+</ol>
+<p>DPReview <a href="https://www.dpreview.com/articles/iphone-18-pro-manual-shutter-speed-noisier-photos/">tested this</a> and found that the phone then appears to save one frame and not a blend of several. Night mode turns off as well. The price is noise: little in daylight, a lot in the dark. Changing only the aperture does not have this effect.</p>
+<p>Not sure which speed to choose? See our guide to <a href="/learn/iphone-shutter-speed/">shutter speed on iPhone</a>.</p>
+
+<h2 id="raw">RAW and ProRAW are not the same</h2>
+<p>RAW is data from the sensor with <a href="https://developer.apple.com/documentation/avfoundation/capturing-photos-in-raw-and-apple-proraw-formats">very little processing</a>. ProRAW is different: Apple says it <a href="https://support.apple.com/en-us/119916">combines RAW with iPhone image processing</a>, and it works together with Smart HDR, Deep Fusion and Night mode. ProRAW gives you more room to edit, but the frames are already blended.</p>
+<p>So for the least processing, choose RAW and not ProRAW. Apple’s Camera app offers only ProRAW, and only on Pro models. For plain RAW you need another camera app. Expect a flat, noisy file that you have to edit yourself.</p>
+
+<h2 id="app">Any iPhone: a camera app that asks for less</h2>
+<p>An app can tell iOS how much work to put into a photo. There are three levels. Apple describes the first one as <a href="https://developer.apple.com/videos/play/wwdc2021/10247/">“lightly processed only with some noise reduction applied”</a>. The highest one can use Deep Fusion.</p>
+<p>We make Control, and it asks for the first level for every photo. That is less processing, not zero. What changes for you:</p>
+<ul>
+  <li>Shadows stay dark, and edges look softer.</li>
+  <li>A bright sky can turn white more easily, because there are no extra frames to save it. Lower EV a little when the sky matters.</li>
+  <li>There is more noise at night, and no Night mode. For a dark scene without a tripod, Apple’s Camera is often the better choice.</li>
+</ul>
+<p>This works in the free version, which saves JPEG. If you want RAW, turn File Format to RAW. That is part of PRO.</p>
+
+<h2 id="fix">How to fix a photo that already looks overprocessed</h2>
+<p>You cannot remove the processing from a finished photo, but you can make it less visible. In Photos, tap the edit button, then Adjust:</p>
+<ol>
+  <li>Lower Shadows and Brilliance until dark parts look dark again.</li>
+  <li>Raise Black Point a little.</li>
+  <li>Leave Sharpness and Definition at zero. They only add to the problem.</li>
+</ol>
+<p>A little grain helps with painted leaves and skin, because it gives smooth areas some texture. Photos has no grain slider, so for that see <a href="/learn/iphone-photos-look-like-film/">how to make iPhone photos look like film</a>.</p>
+<figure class="shot cut" id="cut">
+  <div class="photo">
+    <img src="/img/processing-before.webp" width="900" height="600" loading="lazy" alt="Trees with gray shadows and hard edges, overprocessed in our simulation">
+    <img src="/img/processing-after.webp" width="900" height="600" loading="lazy" alt="The same trees after the edit: dark shadows and more contrast">
+    <input type="range" id="cutIn" min="0" max="100" value="50" aria-label="How much of the overprocessed photo to show" hidden>
+  </div>
+  <figcaption class="hint">Drag to compare. Left: the overprocessed photo from the simulation. Right: the same photo edited in Control with free dials: Shadows 8, Highlights 6, Contrast 2.</figcaption>
+</figure>
+<p>In Control the direction is different: turn Shadows up to make them darker, and Highlights up to bring back a bright sky.</p>
+
+<h2 id="myths">Settings that do not help</h2>
+<ul>
+  <li><b>Prioritize Faster Shooting.</b> It matters when you tap the shutter button many times in a row. With it on, the iPhone changes how it processes photos to keep up. Turning it off does not mean less processing.</li>
+  <li><b>Lens Correction.</b> It straightens the edges of selfies and 0.5x photos. It does not change sharpness or shadows.</li>
+  <li><b>High Efficiency or Most Compatible.</b> This chooses the file type, HEIC or JPEG, and not how the photo is processed.</li>
+</ul>
+
+<h2 id="try">Compare on your own iPhone</h2>
+<p>Take the same scene twice: once with Apple’s Camera and once with a camera app that asks for less. Choose something with leaves and deep shadow. Zoom in on both photos, and you will know which one you prefer.</p>
+<p><a class="badge" href="{{store}}"><img src="/img/app-store-white.svg" width="168" height="56" loading="lazy" alt="Download Control on the App Store"></a></p>
+<p class="hint">Control is free to download, with manual shutter speed, ISO and focus. RAW, ProRAW and film looks are part of PRO.</p>
+<p>Next: <a href="/learn/iphone-photos-look-like-film/">how to make iPhone photos look like film</a>.</p>
+</article>
+</main>
+
+{{footer}}
+</body>
+</html>

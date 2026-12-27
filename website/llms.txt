@@ -7,6 +7,7 @@ Control is made by two friends, Vladyslav Vdovychenko (development) and Vitaliy 
 - [Control](https://controlcamera.app/): what the app does, with dials and film looks to try in the browser
 - [How to change shutter speed on iPhone](https://controlcamera.app/learn/iphone-shutter-speed/): steps for iPhone 18 Pro and for older models, and which speed to choose
 - [How to make iPhone photos look like film](https://controlcamera.app/learn/iphone-photos-look-like-film/): settings for the Photos app, grain on iPhone 18 Pro, and film looks in a camera app
+- [How to turn off iPhone photo processing](https://controlcamera.app/learn/turn-off-iphone-photo-processing/): what reduces processing on each iPhone model, RAW and ProRAW, and how to fix an overprocessed photo
 - [Press kit](https://controlcamera.app/press/): facts, prices, images and contact
 - [Support](https://controlcamera.app/support/): common questions
 - [Privacy Policy](https://controlcamera.app/privacy/)
