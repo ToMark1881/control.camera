@@ -5,6 +5,7 @@
 Control is made by two friends, Vladyslav Vdovychenko (development) and Vitaliy Udovenko (design and concept). It needs an iPhone with iOS 15.6 or later and is free to download. Shutter speed, ISO, manual focus, white balance, EV and basic photo editing are free. PRO adds six film looks, dials for grain, bloom and halation, and shooting in HEIC, RAW and ProRAW on iPhones that support them. Control does not use AI to add or redraw anything, needs no account and shows no ads.
 
 - [Control](https://controlcamera.app/): what the app does, with dials and film looks to try in the browser
+- [How to change shutter speed on iPhone](https://controlcamera.app/learn/iphone-shutter-speed/): steps for iPhone 18 Pro and for older models, and which speed to choose
 - [Press kit](https://controlcamera.app/press/): facts, prices, images and contact
 - [Support](https://controlcamera.app/support/): common questions
 - [Privacy Policy](https://controlcamera.app/privacy/)

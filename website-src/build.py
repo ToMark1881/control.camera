@@ -4,9 +4,10 @@
   python3 website-src/build.py
 
 Commit the result: Cloudflare serves website/ as is and does not run this script. 404.html, llms.txt, robots.txt,
-site.css, site.js and images are written by hand in website/.
+site.css, site.js, learn.js and images are written by hand in website/.
 
-A page has its own <title> and description. {{head}}, {{footer}} and {{store}} are filled in here.
+A page has its own <title> and description. {{head}}, {{footer}}, {{store}} and {{updated}} are filled in here.
+An article in learn/ also has article:published_time.
 """
 import datetime, html, json, re, sys
 from pathlib import Path
@@ -15,14 +16,14 @@ SRC = Path(__file__).resolve().parent / "pages"
 OUT = SRC.parent.parent / "website"
 SITE = "https://controlcamera.app"
 APP = "https://apps.apple.com/app/id6443953369"
-# The campaign token shows in App Store Connect from 5 first downloads, so there is one for all these pages, not one for each.
-STORE = "https://apps.apple.com/app/apple-store/id6443953369?pt=119393519&amp;ct=site-home&amp;mt=8"
+# A campaign shows in App Store Connect from 5 first downloads, so there are only two: site-learn for articles, site-home for the rest.
+STORE = "https://apps.apple.com/app/apple-store/id6443953369?pt=119393519&amp;ct={campaign}&amp;mt=8"
 ABOUT_APP = {"", "press/"}   # pages that describe the app itself in JSON-LD
 MAKERS = [{"@type": "Person", "name": "Vladyslav Vdovychenko", "jobTitle": "Developer", "url": f"{SITE}/press/"},
           {"@type": "Person", "name": "Vitaliy Udovenko", "jobTitle": "Designer", "url": f"{SITE}/press/"}]
 
 HEAD = """<link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{kind}">
 <meta property="og:site_name" content="Control">
 {og}<meta property="og:image" content="https://controlcamera.app/img/preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -43,6 +44,7 @@ OG = """<meta property="og:title" content="{title}">
 
 FOOTER = """<footer class="wrap foot">
   <span>© 2026 control.camera</span>
+  <a href="/learn/iphone-shutter-speed/">Shutter speed on iPhone</a>
   <a href="/press/">Press</a>
   <a href="/privacy/">Privacy</a>
   <a href="/support/">Support</a>
@@ -50,7 +52,7 @@ FOOTER = """<footer class="wrap foot">
 </footer>"""
 
 
-def json_ld(path):
+def json_ld(path, article=None):
     graph = [{"@type": "WebSite", "@id": f"{SITE}/#website", "name": "Control", "url": f"{SITE}/", "inLanguage": "en",
               "alternateName": ["Control: Manual Camera", "control.camera"], "publisher": MAKERS}]
     if path in ABOUT_APP:
@@ -62,13 +64,17 @@ def json_ld(path):
             "downloadUrl": APP, "installUrl": APP, "image": f"{SITE}/img/preview.jpg", "author": MAKERS,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},   # free to download, PRO is a purchase in the app
             "sameAs": [APP, "https://www.instagram.com/control.camera/"]})
+    if article:
+        graph.append({"@type": "Article", "url": f"{SITE}/{path}", "inLanguage": "en", "image": f"{SITE}/img/preview.jpg",
+                      "author": MAKERS[0], "publisher": MAKERS, "isPartOf": {"@id": f"{SITE}/#website"}, **article})
     data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
     # A data block, not a script: the CSP does not apply to it
     return '<script type="application/ld+json">\n' + data.replace("</", "<\\/") + "\n</script>"
 
 
 def main_text(page):
-    return re.search(r"<main.*</main>", page, re.S).group(0)
+    """The text without the date, or a new date would count as a new text."""
+    return re.sub(r"<time.*?</time>", "", re.search(r"<main.*</main>", page, re.S).group(0))
 
 
 def build():
@@ -85,13 +91,19 @@ def build():
             if len(html.unescape(value)) > limit:
                 problems.append(f"/{path}: {name} is {len(html.unescape(value))} characters, the limit is {limit}")
         og = "" if "og:title" in text else OG.format(title=title, description=description)   # a page may have its own
-        fill = {"head": HEAD.format(url=url, og=og, ld=json_ld(path)), "footer": FOOTER, "store": STORE}
+        learn = path.startswith("learn/")
+        fill = {"head": "", "footer": FOOTER, "store": STORE.format(campaign="site-learn" if learn else "site-home"), "updated": "<time></time>"}
         page = re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], text)
         dest = OUT / path / "index.html"
         # lastmod moves only when the text of the page changes, not its head or footer: Google ignores dates that lie
         if url not in dates or not dest.exists() or main_text(dest.read_text(encoding="utf-8")) != main_text(page):
             dates[url] = datetime.date.today().isoformat()
-        pages[dest] = page
+        day = datetime.date.fromisoformat(dates[url])
+        article = {"headline": html.unescape(title), "description": html.unescape(description), "dateModified": dates[url],
+                   "datePublished": re.search(r'published_time" content="(.*?)"', text).group(1)} if learn else None
+        fill["head"] = HEAD.format(url=url, og=og, kind="article" if learn else "website", ld=json_ld(path, article))
+        fill["updated"] = f'<time datetime="{day}">{day.day} {day:%B %Y}</time>'
+        pages[dest] = re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], text)
         rows.append(f"<url><loc>{url}</loc><lastmod>{dates[url]}</lastmod></url>")
 
     ids = {dest: set(re.findall(r'\bid="([^"]+)"', page)) for dest, page in pages.items()}
