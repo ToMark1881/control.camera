@@ -81,6 +81,8 @@ private extension PaywallPlanView {
         titleLabel.text = properties.title
         titleLabel.textColor = .white
         titleLabel.font = .touchSans(weight: .bold, size: 12.0)
+        titleLabel.adjustsFontSizeToFitWidth = true
+        titleLabel.minimumScaleFactor = 0.7
 
         priceLabel.text = properties.price
         priceLabel.textColor = .white

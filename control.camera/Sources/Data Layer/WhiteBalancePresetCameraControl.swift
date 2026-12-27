@@ -76,7 +76,7 @@ class WhiteBalancePresetCameraControl: CameraControl {
         return value.isDefaultSelected && value.defaultValue == Self.customTitle
     }
 
-    private static let customTitle = "Custom"
+    static let customTitle = "Custom"
 
     init(preset: WhiteBalancePreset? = nil, isCustom: Bool = false) {
         let arrayControlValue = ArrayControlValue(array: WhiteBalancePreset.allCases.map({ $0.rawValue }),

@@ -17,17 +17,17 @@ enum FeedbackReason: String, CaseIterable {
     var title: String {
         switch self {
         case .photoQuality:
-            return "Photo quality"
+            return LS.Feedback.reasonPhotoQuality
         case .controls:
-            return "Controls"
+            return LS.Feedback.reasonControls
         case .speed:
-            return "Speed"
+            return LS.Feedback.reasonSpeed
         case .missingFeature:
-            return "Missing feature"
+            return LS.Feedback.reasonMissingFeature
         case .price:
-            return "Price"
+            return LS.Feedback.reasonPrice
         case .other:
-            return "Something else"
+            return LS.Feedback.reasonOther
         }
     }
 }

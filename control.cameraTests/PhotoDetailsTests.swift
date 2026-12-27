@@ -11,6 +11,7 @@ final class PhotoDetailsTests: XCTestCase {
 
     private func makeDetails(isRAW: Bool = false, exif: [CFString: Any]) -> PhotoDetails {
         var details = PhotoDetails(size: CGSize(width: 4032, height: 3024), isRAW: isRAW)
+        details.locale = Locale(identifier: "en_US")
         details.read([kCGImagePropertyExifDictionary: exif,
                       kCGImagePropertyTIFFDictionary: [kCGImagePropertyTIFFModel: "iPhone 15 Pro"]],
                      type: "public.heic")
@@ -23,8 +24,8 @@ final class PhotoDetailsTests: XCTestCase {
                                      kCGImagePropertyExifExposureBiasValue: 0.33,
                                      kCGImagePropertyExifFocalLenIn35mmFilm: 24.0]
 
-        XCTAssertEqual(makeDetails(exif: exif).shotDescription, "Wide · ISO 100 · 1/250 · +0.3 · HEIC")
-        XCTAssertEqual(makeDetails(isRAW: true, exif: exif).shotDescription, "Wide · ISO 100 · 1/250 · +0.3 · RAW")
+        XCTAssertEqual(makeDetails(exif: exif).shotDescription, "\(LS.Value.lensWide) · ISO 100 · 1/250 · +0.3 · HEIC")
+        XCTAssertEqual(makeDetails(isRAW: true, exif: exif).shotDescription, "\(LS.Value.lensWide) · ISO 100 · 1/250 · +0.3 · RAW")
         XCTAssertEqual(makeDetails(exif: [:]).shotDescription, "HEIC")
     }
 
@@ -34,8 +35,8 @@ final class PhotoDetailsTests: XCTestCase {
 
         XCTAssertEqual(text(0.0), "HEIC")
         XCTAssertEqual(text(0.25), "1/4 · HEIC")
-        XCTAssertEqual(text(0.5), "0.5s · HEIC")
-        XCTAssertEqual(text(2.0), "2s · HEIC")
+        XCTAssertEqual(text(0.5), "\(LS.Library.exposureSeconds(seconds: "0.5")) · HEIC")
+        XCTAssertEqual(text(2.0), "\(LS.Library.exposureSeconds(seconds: "2")) · HEIC")
     }
 
     func testLens() {
@@ -45,10 +46,10 @@ final class PhotoDetailsTests: XCTestCase {
                                     kCGImagePropertyExifLensModel: model]).lens
         }
 
-        XCTAssertEqual(lens(13, 1, "iPhone 15 Pro back triple camera"), "Ultra Wide")
-        XCTAssertEqual(lens(48, 2, "iPhone 15 Pro back triple camera"), "Wide")
-        XCTAssertEqual(lens(77, 1, "iPhone 15 Pro back triple camera"), "Tele")
-        XCTAssertEqual(lens(23, 1, "iPhone 15 Pro front TrueDepth camera"), "Front")
+        XCTAssertEqual(lens(13, 1, "iPhone 15 Pro back triple camera"), LS.Value.lensUltraWide)
+        XCTAssertEqual(lens(48, 2, "iPhone 15 Pro back triple camera"), LS.Value.lensWide)
+        XCTAssertEqual(lens(77, 1, "iPhone 15 Pro back triple camera"), LS.Value.lensTele)
+        XCTAssertEqual(lens(23, 1, "iPhone 15 Pro front TrueDepth camera"), LS.Value.lensFront)
     }
 
     func testFileDescription() {

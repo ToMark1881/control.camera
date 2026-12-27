@@ -33,6 +33,7 @@ final class LibraryViewController: BaseViewController {
     private let shareButton = UIButton(type: .system)
     private let shareActivityIndicator = UIActivityIndicatorView(style: .medium)
     private let deleteButton = UIButton(type: .system)
+    private let editButton = UIButton(type: .system)
     private let gridTitleStackView = UIStackView()
     private let gridTitleLabel = UILabel()
     private let gridSubtitleLabel = UILabel()
@@ -41,6 +42,7 @@ final class LibraryViewController: BaseViewController {
     private let handleButton = UIButton(type: .system)
     private let handleView = UIView()
     private let messageView = LibraryMessageView()
+    private let toastView = HintView()
     /// The photo on its way between the dock and the screen
     private let flyingImageView = UIImageView()
 
@@ -53,7 +55,7 @@ final class LibraryViewController: BaseViewController {
     /// The one the user scrolls, the other follows it
     private weak var leadingScrollView: UIScrollView? {
         didSet {
-            [shareButton, deleteButton].forEach({ $0.isUserInteractionEnabled = leadingScrollView == nil })
+            [shareButton, deleteButton, editButton].forEach({ $0.isUserInteractionEnabled = leadingScrollView == nil })
         }
     }
     /// The page size the current offsets are set for
@@ -112,6 +114,7 @@ extension LibraryViewController: LibraryViewInput {
 
         messageView.isHidden = props.message == nil
         [handleButton, shareButton, deleteButton].forEach({ $0.isHidden = props.message != nil })
+        editButton.isHidden = !props.isEditAvailable
         detailsView.isHidden = props.details == nil
         props.details.map({ detailsView.setup(with: $0) })
         deleteButton.isEnabled = props.isDeleteEnabled
@@ -155,6 +158,21 @@ extension LibraryViewController: LibraryViewInput {
 
         if isScrolledToSelected {
             gridView.scrollToSelectedPhoto()
+        }
+    }
+
+    func showToast(_ text: String) {
+        toastView.setup(text: text, isHighlighted: true)
+        toastView.layer.removeAllAnimations()
+        toastView.alpha = 1.0
+
+        UIView.animate(withDuration: Constants.fadeDuration, delay: Constants.toastDuration) {
+            self.toastView.alpha = 0.0
+        }
+
+        // The editor over this screen is still closing
+        DispatchQueue.main.asyncAfter(deadline: .now() + Constants.toastAnnouncementDelay) {
+            UIAccessibility.post(notification: .announcement, argument: text)
         }
     }
 
@@ -458,7 +476,7 @@ private extension LibraryViewController {
 
     func finishMovingGrid(isRaised: Bool) {
         let duration = UIAccessibility.isReduceMotionEnabled ? 0.0 : Constants.gridDuration
-        let photoViews = [titleStackView, detailsView, stripCollectionView, counterLabel, shareButton, deleteButton]
+        let photoViews = [titleStackView, detailsView, stripCollectionView, counterLabel, shareButton, deleteButton, editButton]
         let gridViews = [gridTitleStackView, filterButton]
         isGridAnimating = true
 
@@ -479,7 +497,7 @@ private extension LibraryViewController {
             self.stripCollectionView.visibleCells.forEach({ $0.contentView.alpha = 1.0 })
 
             self.photosCollectionView.accessibilityElementsHidden = isRaised
-            self.handleButton.accessibilityLabel = isRaised ? "Hide All Photos" : "Show All Photos"
+            self.handleButton.accessibilityLabel = isRaised ? LS.Library.hideAllPhotos : LS.Library.showAllPhotos
             UIAccessibility.post(notification: .screenChanged, argument: nil)
         }
     }
@@ -647,7 +665,7 @@ private extension LibraryViewController {
         [closeButton, handleButton, gridView, messageView].forEach({ $0.alpha = alpha })
         [titleStackView, detailsView].forEach({ $0.alpha = photoHeaderAlpha })
         [gridTitleStackView, filterButton].forEach({ $0.alpha = gridHeaderAlpha })
-        [stripCollectionView, counterLabel, shareButton, deleteButton].forEach({ $0.alpha = stripAlpha })
+        [stripCollectionView, counterLabel, shareButton, deleteButton, editButton].forEach({ $0.alpha = stripAlpha })
     }
 
     func makeFilterTitle(_ value: String) -> NSAttributedString {
@@ -655,7 +673,7 @@ private extension LibraryViewController {
         paragraphStyle.alignment = .center
         paragraphStyle.lineSpacing = Constants.filterLineSpacing
 
-        let title = NSMutableAttributedString(string: "Show\n",
+        let title = NSMutableAttributedString(string: LS.Library.filter + "\n",
                                               attributes: [.font: UIFont.touchSans(weight: .bold, size: Constants.fontSize)])
         title.append(NSAttributedString(string: value,
                                         attributes: [.font: UIFont.touchSans(weight: .extraLight, size: Constants.fontSize)]))
@@ -684,6 +702,8 @@ private extension LibraryViewController {
         static let stripBottomOffset: CGFloat = -16.0
         static let bottomOffset: CGFloat = -22.0
         static let messageWidth: CGFloat = 281.0
+        static let editButtonSize = CGSize(width: 120.0, height: 44.0)
+        static let editFontSize: CGFloat = 14.0
         static let filterButtonSize = CGSize(width: 80.0, height: 44.0)
         static let filterButtonOffset: CGFloat = -12.0
         static let filterLineSpacing: CGFloat = 2.0
@@ -703,6 +723,11 @@ private extension LibraryViewController {
         static let thumbnailSide: CGFloat = 100.0
         static let gridThumbnailSide: CGFloat = 130.0
         static let reconfiguredReach = 20
+
+        static let toastOffset: CGFloat = -16.0
+        static let toastMinimumInset: CGFloat = 8.0
+        static let toastDuration: TimeInterval = 2.5
+        static let toastAnnouncementDelay: TimeInterval = 0.6
 
         static let expandDuration: TimeInterval = 0.18
         static let removeDuration: TimeInterval = 0.26
@@ -730,7 +755,7 @@ private extension LibraryViewController {
     func setupUI() {
         view.accessibilityViewIsModal = true
 
-        gridTitleLabel.text = "Library"
+        gridTitleLabel.text = LS.Library.title
         [titleStackView, gridTitleStackView].forEach {
             $0.axis = .vertical
             $0.spacing = Constants.headerSpacing
@@ -746,32 +771,38 @@ private extension LibraryViewController {
 
         closeButton.setImage(UIImage(systemName: "xmark"), for: .normal)
         deleteButton.setImage(UIImage(systemName: "trash"), for: .normal)
-        [closeButton, filterButton, shareButton, deleteButton].forEach {
+        [closeButton, filterButton, shareButton, deleteButton, editButton].forEach {
             $0.tintColor = .white
             $0.cornerRadius = Constants.cornerRadius
             $0.borderWidth = Constants.borderWidth
             $0.borderColor = UIColor.white.withAlphaComponent(Constants.borderAlpha)
         }
-        closeButton.accessibilityLabel = "Close Library"
+        closeButton.accessibilityLabel = LS.Library.close
         closeButton.addAction(UIAction { [weak self] _ in
             self?.close()
         }, for: .touchUpInside)
 
         shareActivityIndicator.color = .white
-        shareButton.accessibilityLabel = "Share"
+        shareButton.accessibilityLabel = LS.Library.share
         shareButton.addAction(UIAction { [weak self] _ in
             guard let self = self else { return }
 
             self.output.onShareButtonTap(self.shareButton)
         }, for: .touchUpInside)
 
-        deleteButton.accessibilityLabel = "Delete"
+        deleteButton.accessibilityLabel = LS.Common.delete
         deleteButton.addAction(UIAction { [weak self] _ in
             self?.output.onDeleteButtonTap()
         }, for: .touchUpInside)
 
+        editButton.setTitle(LS.Library.edit, for: .normal)
+        editButton.titleLabel?.font = .touchSans(weight: .bold, size: Constants.editFontSize)
+        editButton.addAction(UIAction { [weak self] _ in
+            self?.output.onEditButtonTap()
+        }, for: .touchUpInside)
+
         filterButton.titleLabel?.numberOfLines = 0
-        filterButton.accessibilityLabel = "Show"
+        filterButton.accessibilityLabel = LS.Library.filter
         filterButton.addAction(UIAction { [weak self] _ in
             self?.output.onFilterButtonTap()
         }, for: .touchUpInside)
@@ -779,7 +810,7 @@ private extension LibraryViewController {
         handleView.backgroundColor = UIColor.white.withAlphaComponent(Constants.handleAlpha)
         handleView.cornerRadius = Constants.handleSize.height / 2.0
         handleView.isUserInteractionEnabled = false
-        handleButton.accessibilityLabel = "Show All Photos"
+        handleButton.accessibilityLabel = LS.Library.showAllPhotos
         handleButton.addAction(UIAction { [weak self] _ in
             self?.toggleGrid()
         }, for: .touchUpInside)
@@ -820,6 +851,8 @@ private extension LibraryViewController {
          stripCollectionView.panGestureRecognizer,
          gridView.panGestureRecognizer].forEach({ $0.require(toFail: gridPanRecognizer) })
 
+        toastView.alpha = 0.0
+
         messageView.isHidden = true
         messageView.onButtonTap = { [weak self] in
             self?.output.onMessageButtonTap()
@@ -848,6 +881,7 @@ private extension LibraryViewController {
 
     func setupSubviews() {
         view.addSubview(photosCollectionView)
+        view.addSubview(toastView)
         view.addSubview(detailsView)
         view.addSubview(gridView)
         view.addSubview(handleButton)
@@ -866,6 +900,7 @@ private extension LibraryViewController {
         view.addSubview(shareButton)
         shareButton.addSubview(shareActivityIndicator)
         view.addSubview(deleteButton)
+        view.addSubview(editButton)
         view.addSubview(flyingImageView)
     }
 
@@ -889,6 +924,10 @@ private extension LibraryViewController {
         // The gap after the page is beyond the edge
         photosCollectionView.ezl.trailingToSuperview(offset: -Self.pageInsets.right, usingSafeArea: true)
 
+        toastView.ezl.centerX(to: stripCollectionView)
+        toastView.ezl.leadingToSuperview(offset: Constants.toastMinimumInset, relation: .greaterThanOrEqual)
+        toastView.ezl.bottom(to: photosCollectionView, offset: Constants.toastOffset)
+
         detailsView.ezl.bottomToTop(of: stripCollectionView, offset: Constants.detailsBottomOffset)
         detailsView.ezl.leading(to: titleStackView)
         detailsView.ezl.trailing(to: closeButton)
@@ -910,6 +949,9 @@ private extension LibraryViewController {
         deleteButton.ezl.centerY(to: counterLabel)
         deleteButton.ezl.trailing(to: closeButton)
         deleteButton.ezl.size(CGSize(width: Constants.headerHeight, height: Constants.headerHeight))
+
+        editButton.ezl.center(in: counterLabel)
+        editButton.ezl.size(Constants.editButtonSize)
 
         gridTitleStackView.ezl.centerY(to: closeButton)
         gridTitleStackView.ezl.leading(to: titleStackView)

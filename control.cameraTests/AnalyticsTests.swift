@@ -36,9 +36,32 @@ final class AnalyticsTests: XCTestCase {
                                             "control.zoom": "true"])
     }
 
+    func testEditSummaryHidesTheNameOfThePreset() throws {
+        let film = try XCTUnwrap(CameraPreset.films.first)
+        let own = CameraPreset(id: UUID(), name: "Secret", values: ["noise": .number(1)], updatedAt: Date())
+
+        XCTAssertEqual(edit(destination: .convertedCopy(.jpeg), preset: own, controls: [.form]).parameters,
+                       ["source": "raw",
+                        "isShotWithControl": "true",
+                        "destination": "copy.jpeg",
+                        "preset": "own",
+                        "control.form": "true"])
+        XCTAssertEqual(edit(destination: .copy, preset: film, controls: []).parameters["preset"], "portrait400")
+        XCTAssertEqual(edit(destination: .replacement, preset: nil, controls: []).parameters["preset"], "off")
+    }
+
 }
 
 private extension AnalyticsTests {
+
+    func edit(destination: PhotoSaveDestination, preset: CameraPreset?, controls: Set<ControlType>) -> EditSummary {
+        return EditSummary(isRAW: true,
+                           isLivePhoto: false,
+                           isShotWithControl: true,
+                           destination: destination,
+                           preset: preset,
+                           controls: controls)
+    }
 
     func shot(format: String, trigger: ShootSummary.Trigger, controls: Set<ControlType>) -> ShootSummary.Shot {
         return .init(preset: "off", format: format, lens: "wide", trigger: trigger, controls: controls)

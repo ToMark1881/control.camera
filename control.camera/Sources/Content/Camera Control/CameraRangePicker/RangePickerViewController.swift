@@ -23,6 +23,7 @@ class RangePickerViewController: BaseViewController {
     
     private enum Constants {
         static let valueFontSize: CGFloat = 16.0
+        static let valueMinimumScaleFactor: CGFloat = 0.6
 
         /// The lines of the drum are closer than the rows of the old picker:
         /// one line has to stay exactly under the finger
@@ -44,6 +45,8 @@ class RangePickerViewController: BaseViewController {
     private var preselectedRow: Int?
     private var defaultValue: String?
     private var isDefaultValuePresented = false
+    private var isEnabled = true
+    private var isValueHighlighted = false
 
     private var rowsCount: Int {
         return dataSource.rangePickerView(numbersOfRowsForRangePicker: self)
@@ -69,6 +72,9 @@ class RangePickerViewController: BaseViewController {
     /// Shows the rows while they change. Has to be set before the view loads
     var drumView: ControlDrumView!
 
+    /// The title of the control, for VoiceOver
+    weak var titleLabel: UILabel?
+
     /// Inverts the pan direction, so values can be changed with
     /// an upward swipe when there is no room below the control
     var isPanDirectionInverted = false {
@@ -77,6 +83,10 @@ class RangePickerViewController: BaseViewController {
         }
     }
     
+    override func loadView() {
+        view = RangePickerAccessibleView()
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -125,8 +135,24 @@ class RangePickerViewController: BaseViewController {
     }
     
     func setEnabled(_ isEnabled: Bool) {
-        valueLabel.textColor = isEnabled ? .white : .gray
+        self.isEnabled = isEnabled
+        updateValueColor()
         view.isUserInteractionEnabled = isEnabled
+    }
+
+    func setValueHighlighted(_ isHighlighted: Bool) {
+        isValueHighlighted = isHighlighted
+        updateValueColor()
+    }
+
+    /// The double tap of the control, for VoiceOver
+    func setAccessibleReset(_ action: @escaping () -> Void) {
+        view.accessibilityCustomActions = [UIAccessibilityCustomAction(name: LS.Common.reset) { [weak self] _ in
+            guard let self = self, self.isInteractive else { return false }
+
+            action()
+            return true
+        }]
     }
 
     // MARK: - Touches
@@ -161,11 +187,41 @@ extension RangePickerViewController: UIGestureRecognizerDelegate {
 }
 
 private extension RangePickerViewController {
+
+    /// The controls can not be turned while they are being arranged
+    var isInteractive: Bool {
+        return view.isUserInteractionEnabled && view.superview?.isUserInteractionEnabled != false
+    }
+
+    /// VoiceOver turns the control by one row
+    func step(by offset: Int) {
+        guard isInteractive else { return }
+
+        prepareDrum()
+
+        let row = drumView.row + offset
+
+        guard (0..<rowsCount).contains(row) else { return }
+
+        drumView.select(row: row)
+        didChangeRow(row)
+        delegate?.rangePickerView(self, didSelectRow: row)
+    }
     
     func setupUI() {
+        if let accessibleView = view as? RangePickerAccessibleView {
+            accessibleView.titleLabel = titleLabel
+            accessibleView.valueLabel = valueLabel
+            accessibleView.onStep = { [weak self] offset in
+                self?.step(by: offset)
+            }
+        }
+
         valueLabel.font = .touchSans(weight: .regular, size: Constants.valueFontSize)
         valueLabel.textColor = .white
         valueLabel.textAlignment = .center
+        valueLabel.adjustsFontSizeToFitWidth = true
+        valueLabel.minimumScaleFactor = Constants.valueMinimumScaleFactor
         
         panGestureRecognizer.maximumNumberOfTouches = 1
         // The end of the touch releases the drum
@@ -190,6 +246,7 @@ private extension RangePickerViewController {
     func setupLayout() {
         valueLabel.ezl.top(to: view, view.centerYAnchor, offset: BaseSwitchControlViewController.centerSpacing)
         valueLabel.ezl.centerXToSuperview()
+        valueLabel.ezl.leadingToSuperview(relation: .greaterThanOrEqual)
     }
 
     func updateValue() {
@@ -199,6 +256,10 @@ private extension RangePickerViewController {
 
         valueLabel.text = value
         drumView.setCallout(value: value)
+    }
+
+    func updateValueColor() {
+        valueLabel.textColor = isEnabled ? (isValueHighlighted ? UIColor.Control.yellow : .white) : .gray
     }
 
     /// The scale starts from the value that the camera has set itself

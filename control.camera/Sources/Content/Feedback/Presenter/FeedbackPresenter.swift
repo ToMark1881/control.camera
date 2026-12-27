@@ -104,13 +104,13 @@ private extension FeedbackPresenter {
         if isAskingForReasons {
             let reasonProps = reasons.map({ FeedbackReasonViewProps(title: $0.title,
                                                                     isSelected: selectedReasons.contains($0)) })
-            props = FeedbackViewProps(title: "What gets in the way?",
-                                      subtitle: "Pick any. Your picks are sent anonymously.",
+            props = FeedbackViewProps(title: LS.Feedback.reasonsTitle,
+                                      subtitle: LS.Feedback.reasonsSubtitle,
                                       reasons: reasonProps,
                                       isSendEnabled: !selectedReasons.isEmpty)
         } else {
-            props = FeedbackViewProps(title: "Is Control working well for you?",
-                                      subtitle: "Your answer helps us decide what to fix first.",
+            props = FeedbackViewProps(title: LS.Feedback.title,
+                                      subtitle: LS.Feedback.subtitle,
                                       reasons: nil,
                                       isSendEnabled: false)
         }

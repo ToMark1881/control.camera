@@ -22,11 +22,17 @@ final class ControlsListWireframe: BaseWireframe {
         parent.pushViewController(viewController, animated: true)
     }
     
+    /// - Parameter arrangeService: the board the list is for
+    /// - Parameter excludedControls: the ones that board can not have
     func presentIn(_ parent: UIViewController?,
                    moduleInput: inout ControlsListModuleInput?,
-                   moduleOutput: ControlsListModuleOutput? = nil) {
+                   moduleOutput: ControlsListModuleOutput? = nil,
+                   arrangeService: ControlArrangeService = ControlArrangeServiceImplementation.default,
+                   excludedControls: [ControlType] = []) {
         guard let viewController = self.createModule(moduleInput: &moduleInput,
-                                                     moduleOutput: moduleOutput),
+                                                     moduleOutput: moduleOutput,
+                                                     arrangeService: arrangeService,
+                                                     excludedControls: excludedControls),
               let parent = parent else { return }
         
         let navigationController = UINavigationController(rootViewController: viewController)
@@ -47,18 +53,20 @@ final class ControlsListWireframe: BaseWireframe {
     }
     
     func createModule(moduleInput: inout ControlsListModuleInput?,
-                      moduleOutput: ControlsListModuleOutput?) -> ControlsListViewController? {
+                      moduleOutput: ControlsListModuleOutput?,
+                      arrangeService: ControlArrangeService = ControlArrangeServiceImplementation.default,
+                      excludedControls: [ControlType] = []) -> ControlsListViewController? {
         let view = ControlsListViewController()
         let presenter = ControlsListPresenter()
         let router = ControlsListRouter()
         let dataSource = TableViewDataSource()
         let builder = ControlsListViewModelBuilderImplementation()
-        let arrangeService = ControlArrangeServiceImplementation.default
         
         presenter.view = view
         presenter.router = router
         presenter.builder = builder
         presenter.arrangeService = arrangeService
+        presenter.excludedControls = excludedControls
         presenter.proSubscriptionService = ProSubscriptionServiceImplementation.default
         
         view.output = presenter

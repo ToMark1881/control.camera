@@ -18,6 +18,8 @@ struct LibraryViewProps {
     /// The photo is being prepared for the share sheet
     let isSharing: Bool
     let isDeleteEnabled: Bool
+    /// The button takes the place of the counter
+    let isEditAvailable: Bool
     /// Takes the place of the photos when there is nothing to show
     let message: LibraryMessageViewProps?
 }

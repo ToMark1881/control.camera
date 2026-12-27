@@ -126,10 +126,10 @@ private extension PaywallViewController {
         let secondaryColor = UIColor.white.withAlphaComponent(Constants.secondaryTextAlpha)
         let tertiaryColor = UIColor.white.withAlphaComponent(Constants.tertiaryTextAlpha)
 
-        restoreButton.setTitle("Restore", for: .normal)
+        restoreButton.setTitle(LS.Paywall.restore, for: .normal)
         restoreButton.setTitleColor(tertiaryColor, for: .normal)
         restoreButton.titleLabel?.font = .touchSans(weight: .bold, size: 12.0)
-        restoreButton.accessibilityLabel = "Restore Purchases"
+        restoreButton.accessibilityLabel = LS.Paywall.restorePurchases
         restoreButton.addAction(UIAction { [weak self] _ in
             self?.output.onRestoreTap()
         }, for: .touchUpInside)
@@ -139,7 +139,7 @@ private extension PaywallViewController {
         closeButton.cornerRadius = Constants.cornerRadius
         closeButton.borderWidth = Constants.borderWidth
         closeButton.borderColor = UIColor.white.withAlphaComponent(Constants.borderAlpha)
-        closeButton.accessibilityLabel = "Close"
+        closeButton.accessibilityLabel = LS.Common.close
         closeButton.addAction(UIAction { [weak self] _ in
             self?.output.onCloseTap()
         }, for: .touchUpInside)
@@ -148,7 +148,7 @@ private extension PaywallViewController {
         brandLabel.textColor = .white
         brandLabel.font = .touchSans(weight: .bold, size: 12.0)
 
-        titleLabel.text = "Unlock every\ncontrol."
+        titleLabel.text = LS.Paywall.title
         titleLabel.textColor = .white
         titleLabel.font = .touchSans(weight: .extraLight, size: 36.0)
         titleLabel.numberOfLines = 0
@@ -164,7 +164,7 @@ private extension PaywallViewController {
         tilesStackView.axis = .horizontal
         tilesStackView.spacing = Constants.tilesSpacing
 
-        plansTitleLabel.text = "Choose a plan"
+        plansTitleLabel.text = LS.Paywall.choosePlan
         plansTitleLabel.textColor = tertiaryColor
         plansTitleLabel.font = .touchSans(weight: .bold, size: 12.0)
 
@@ -186,7 +186,7 @@ private extension PaywallViewController {
             $0.numberOfLines = 0
         }
 
-        redeemCodeButton.setTitle("Redeem Code", for: .normal)
+        redeemCodeButton.setTitle(LS.Paywall.redeemCode, for: .normal)
         redeemCodeButton.setTitleColor(tertiaryColor, for: .normal)
         redeemCodeButton.titleLabel?.font = .touchSans(weight: .bold, size: 12.0)
         redeemCodeButton.addAction(UIAction { [weak self] _ in
@@ -196,12 +196,12 @@ private extension PaywallViewController {
         legalLinksStackView.axis = .horizontal
         legalLinksStackView.spacing = Constants.legalLinksSpacing
 
-        privacyPolicyButton.setTitle("Privacy Policy", for: .normal)
+        privacyPolicyButton.setTitle(LS.Paywall.privacyPolicy, for: .normal)
         privacyPolicyButton.addAction(UIAction { [weak self] _ in
             self?.output.onPrivacyPolicyTap()
         }, for: .touchUpInside)
 
-        termsOfUseButton.setTitle("Terms of Use", for: .normal)
+        termsOfUseButton.setTitle(LS.Paywall.termsOfUse, for: .normal)
         termsOfUseButton.addAction(UIAction { [weak self] _ in
             self?.output.onTermsOfUseTap()
         }, for: .touchUpInside)

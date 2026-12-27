@@ -82,7 +82,7 @@ private extension ManagePresetsViewController {
         static let subtitleTopOffset: CGFloat = 6.0
         static let tableTopOffset: CGFloat = 18.0
         static let hintHeight: CGFloat = 56.0
-        static let deleteTitle = "Delete"
+        static let deleteTitle = LS.Common.delete
         static let deleteColor = UIColor(red: 1.0, green: 0.42, blue: 0.38, alpha: 1.0)
         static let secondaryTextColor = UIColor.white.withAlphaComponent(0.6)
         static let inactiveCellAlpha: CGFloat = 0.35
@@ -94,6 +94,8 @@ private extension ManagePresetsViewController {
         titleLabel.text = ControlType.managePresets.title
         titleLabel.textColor = .white
         titleLabel.font = .touchSans(weight: .bold, size: 28.0)
+        titleLabel.adjustsFontSizeToFitWidth = true
+        titleLabel.minimumScaleFactor = 0.7
         titleLabel.accessibilityTraits = .header
 
         subtitleLabel.textColor = Constants.secondaryTextColor
@@ -107,7 +109,7 @@ private extension ManagePresetsViewController {
         presetsTableView.register(PresetTableViewCell.self,
                                   forCellReuseIdentifier: PresetTableViewCell.reuseIdentifier())
 
-        hintLabel.text = "Tap a name to rename · Swipe left to delete"
+        hintLabel.text = LS.Presets.hint
         hintLabel.textColor = Constants.secondaryTextColor
         hintLabel.font = .touchSans(weight: .extraLight, size: 12.0)
         hintLabel.textAlignment = .center
@@ -260,21 +262,21 @@ private final class ManagePresetsEmptyStateView: UIView {
         moduleLabelsStackView.axis = .vertical
         moduleLabelsStackView.alignment = .center
 
-        moduleTitleLabel.text = "Save"
+        moduleTitleLabel.text = LS.Common.save
         moduleTitleLabel.textColor = .white
         moduleTitleLabel.font = .touchSans(weight: .bold, size: 12.0)
 
-        moduleValueLabel.text = "Preset"
+        moduleValueLabel.text = LS.Presets.illustrationValue
         moduleValueLabel.textColor = .white
         moduleValueLabel.font = .touchSans(weight: .extraLight, size: 12.0)
 
-        titleLabel.text = "No presets yet"
+        titleLabel.text = LS.Presets.emptyTitle
         titleLabel.textColor = .white
         titleLabel.font = .touchSans(weight: .bold, size: 20.0)
         titleLabel.textAlignment = .center
+        titleLabel.numberOfLines = 0
 
-        messageLabel.text = "Set up a look on the camera screen, then tap Save Preset. "
-            + "Your saved looks will show up here."
+        messageLabel.text = LS.Presets.emptyText
         messageLabel.textColor = UIColor.white.withAlphaComponent(0.7)
         messageLabel.font = .touchSans(weight: .extraLight, size: 14.0)
         messageLabel.textAlignment = .center

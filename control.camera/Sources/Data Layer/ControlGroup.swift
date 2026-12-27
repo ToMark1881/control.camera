@@ -17,15 +17,15 @@ enum ControlGroup: CaseIterable {
     var title: String {
         switch self {
         case .camera:
-            return "Camera"
+            return LS.ControlGroup.camera
         case .composition:
-            return "Composition"
+            return LS.ControlGroup.composition
         case .effects:
-            return "Effects"
+            return LS.ControlGroup.effects
         case .presets:
-            return "Presets"
+            return LS.ControlGroup.presets
         case .interface:
-            return "Interface"
+            return LS.ControlGroup.interface
         }
     }
 }

@@ -60,6 +60,10 @@ extension SimpleSwitchControlPresenter: SimpleSwitchControlModuleInput {
     func setEnabled(_ isEnabled: Bool) {
         view.setEnabled(isEnabled)
     }
+
+    func setValueHighlighted(_ isHighlighted: Bool) {
+        view.setValueHighlighted(isHighlighted)
+    }
     
     func updateTitle(_ title: String) {
         view.updateTitle(title)
@@ -93,7 +97,7 @@ extension SimpleSwitchControlPresenter: SimpleSwitchControlRouterOutputProtocol 
 private extension SimpleSwitchControlPresenter {
     
     func reloadView() {
-        let currentValueDescription = controlValue.isActive ? "On" : "Off"
+        let currentValueDescription = controlValue.isActive ? LS.Value.on : LS.Value.off
         
         let props: SimpleSwitchViewProps = .init(title: switchControl.title,
                                                  currentValue: currentValueDescription)

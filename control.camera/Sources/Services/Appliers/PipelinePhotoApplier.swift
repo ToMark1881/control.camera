@@ -6,14 +6,11 @@
 import Foundation
 import AVFoundation
 import Photos
-import CoreImage
-import ImageIO
-import UniformTypeIdentifiers
 
 /// Saving path of the new pipeline (FeatureFlags.isNewPipelineEnabled).
 /// The captured file is stored as the original of the asset, and the look
 /// is added as a Photos edit rendered by the same graph as the preview.
-/// The edit carries the recipe, so the user can revert to the original
+/// The edit carries the control values, so the user can revert to the original
 /// and a RAW photo can be developed again with the same dials
 class PipelinePhotoApplier: CameraStepByStepPostApplier {
 
@@ -25,18 +22,11 @@ class PipelinePhotoApplier: CameraStepByStepPostApplier {
         var rawData: Data?
     }
 
-    enum RenderError: Error {
-        case nothingCaptured
-        case cannotReadSource
-        case cannotDevelopRAW
-        case cannotRender
-        case cannotEncode
-    }
-
     // MARK: - Injected
 
     var settingsStorage: CameraSettingsStorage!
-    var pipelineService: CameraPipelineService!
+    var photoRenderingService: PhotoRenderingService!
+    var presetMapper: PresetMapper!
     /// nil in the tests
     var analyticsService: AnalyticsService?
     /// nil in the tests
@@ -45,12 +35,6 @@ class PipelinePhotoApplier: CameraStepByStepPostApplier {
     var presetsStorage: PresetsStorage?
 
     // MARK: - Private
-
-    private enum Constants {
-        static let adjustmentFormatIdentifier = "tomark.controlcamera.recipe"
-        static let adjustmentFormatVersion = "1"
-        static let renderedRAWQuality: CGFloat = 0.92
-    }
 
     private let queue = DispatchQueue(label: "pipeline-photo-processing", qos: .userInitiated)
     private var pendingCapture = Capture()
@@ -82,8 +66,9 @@ class PipelinePhotoApplier: CameraStepByStepPostApplier {
 
         // The dials as they were at the moment of the shot
         let settings = PipelineSettings(storage: settingsStorage)
-        let adjustment = Adjustment(settings: settings, storage: settingsStorage)
         let presetName = presetsStorage?.appliedPresetName(in: settingsStorage)
+        let adjustment = PhotoAdjustment(values: presetMapper.snapshot(from: settingsStorage),
+                                         presetId: presetName == nil ? nil : presetsStorage?.selectedPresetId)
         var assetIdentifier: String?
 
         PHPhotoLibrary.shared().performChanges({
@@ -107,125 +92,18 @@ class PipelinePhotoApplier: CameraStepByStepPostApplier {
                 return
             }
 
-            self?.applyEdit(to: assetIdentifier, capture: capture, settings: settings, adjustment: adjustment)
+            self?.applyEdit(to: assetIdentifier, originalData: originalData, settings: settings, adjustment: adjustment)
         })
-    }
-
-    /// The edited file: the pipeline output with the metadata of the source.
-    /// HEIC and JPEG keep their format, RAW is developed into JPEG
-    func renderEdit(of capture: Capture, settings: PipelineSettings) throws -> Data {
-        guard let sourceData = capture.rawData ?? capture.processedData else {
-            throw RenderError.nothingCaptured
-        }
-
-        guard let imageSource = CGImageSourceCreateWithData(sourceData as CFData, nil),
-              var properties = CGImageSourceCopyPropertiesAtIndex(imageSource, 0, nil) as? [CFString: Any] else {
-            throw RenderError.cannotReadSource
-        }
-
-        let source: PipelineSource
-        var outputType = CGImageSourceGetType(imageSource)
-
-        if let rawData = capture.rawData {
-            // The dials are set by the preview, and its frames already have
-            // the tone of the camera. RAW gets the same tone first, so
-            // the film lands on it the way the user saw it
-            source = .displayReferred(PipelineKernels.srgbCodes(try developRAW(rawData)), transfer: .sRGB)
-            // The rendered content of an edit must be a regular photo file
-            outputType = UTType.jpeg.identifier as CFString
-            properties[kCGImageDestinationLossyCompressionQuality] = Constants.renderedRAWQuality
-        } else {
-            // Raw codes with the EXIF orientation baked in. The session
-            // keeps the camera in sRGB while the pipeline is on
-            guard let codes = CIImage(data: sourceData, options: [.colorSpace: NSNull(),
-                                                                  .applyOrientationProperty: true]) else {
-                throw RenderError.cannotReadSource
-            }
-
-            source = .displayReferred(codes, transfer: .sRGB)
-        }
-
-        let image = pipelineService.makeImage(from: source, settings: settings)
-
-        guard let cgImage = pipelineService.makeCGImage(from: image) else {
-            throw RenderError.cannotRender
-        }
-
-        // The pixels are upright and may have a new size after the crop
-        // and the frame; everything else stays as the camera wrote it
-        properties[kCGImagePropertyPixelWidth] = cgImage.width
-        properties[kCGImagePropertyPixelHeight] = cgImage.height
-        properties[kCGImagePropertyOrientation] = CGImagePropertyOrientation.up.rawValue
-
-        if var tiff = properties[kCGImagePropertyTIFFDictionary] as? [CFString: Any] {
-            tiff[kCGImagePropertyTIFFOrientation] = CGImagePropertyOrientation.up.rawValue
-            properties[kCGImagePropertyTIFFDictionary] = tiff
-        }
-
-        if var exif = properties[kCGImagePropertyExifDictionary] as? [CFString: Any] {
-            exif[kCGImagePropertyExifPixelXDimension] = cgImage.width
-            exif[kCGImagePropertyExifPixelYDimension] = cgImage.height
-            properties[kCGImagePropertyExifDictionary] = exif
-        }
-
-        let output = NSMutableData()
-
-        guard let outputType = outputType,
-              let destination = CGImageDestinationCreateWithData(output, outputType, 1, nil) else {
-            throw RenderError.cannotEncode
-        }
-
-        CGImageDestinationAddImage(destination, cgImage, properties as CFDictionary)
-
-        guard CGImageDestinationFinalize(destination) else {
-            throw RenderError.cannotEncode
-        }
-
-        return output as Data
     }
 
 }
 
 private extension PipelinePhotoApplier {
 
-    /// Everything needed to repeat the edit, stored in PHAdjustmentData
-    struct Adjustment: Codable {
-        let recipe: Recipe
-        let aspect: String
-        let frameWidth: CGFloat
-        let frameColor: String
-        let red: CGFloat
-        let green: CGFloat
-        let blue: CGFloat
-        let blackAndWhite: Bool
-
-        init(settings: PipelineSettings, storage: CameraSettingsStorage) {
-            recipe = settings.recipe
-            aspect = (storage.formControl?.aspectRatio ?? .threeByFour).rawValue
-            frameWidth = settings.frameRelativeWidth
-            frameColor = (storage.borderColorControl?.selectedColor ?? .white).rawValue
-            red = settings.channels.red
-            green = settings.channels.green
-            blue = settings.channels.blue
-            blackAndWhite = settings.isBlackWhiteActive
-        }
-    }
-
-    /// The system's own rendering of RAW, linear in the working space of
-    /// the pipeline context. Its default settings stay as they are: they hold
-    /// the tone curve and the gain map that ProRAW, stored dark, relies on
-    func developRAW(_ data: Data) throws -> CIImage {
-        guard let image = CIRAWFilter(imageData: data, identifierHint: nil)?.outputImage else {
-            throw RenderError.cannotDevelopRAW
-        }
-
-        return image
-    }
-
     func applyEdit(to assetIdentifier: String,
-                   capture: Capture,
+                   originalData: Data,
                    settings: PipelineSettings,
-                   adjustment: Adjustment) {
+                   adjustment: PhotoAdjustment) {
         guard let asset = PHAsset.fetchAssets(withLocalIdentifiers: [assetIdentifier], options: nil).firstObject else {
             Logger.shared.log("PipelinePhotoApplier: cannot find the saved photo")
             analyticsService?.track(error: .editFailed)
@@ -233,10 +111,7 @@ private extension PipelinePhotoApplier {
         }
 
         let options = PHContentEditingInputRequestOptions()
-        options.canHandleAdjustmentData = { adjustmentData in
-            return adjustmentData.formatIdentifier == Constants.adjustmentFormatIdentifier
-                && adjustmentData.formatVersion == Constants.adjustmentFormatVersion
-        }
+        options.canHandleAdjustmentData = PhotoAdjustment.canRead
 
         asset.requestContentEditingInput(with: options) { [weak self] input, _ in
             guard let input = input else {
@@ -252,12 +127,13 @@ private extension PipelinePhotoApplier {
                 do {
                     let output = PHContentEditingOutput(contentEditingInput: input)
 
-                    try self.renderEdit(of: capture, settings: settings)
+                    try self.photoRenderingService.makeFile(from: PhotoSource(data: originalData),
+                                                            development: PhotoDevelopment(),
+                                                            settings: settings,
+                                                            type: nil)
                         .write(to: output.renderedContentURL, options: .atomic)
 
-                    output.adjustmentData = PHAdjustmentData(formatIdentifier: Constants.adjustmentFormatIdentifier,
-                                                             formatVersion: Constants.adjustmentFormatVersion,
-                                                             data: try JSONEncoder().encode(adjustment))
+                    output.adjustmentData = try adjustment.makeAdjustmentData(isShotWithControl: true)
 
                     PHPhotoLibrary.shared().performChanges({
                         PHAssetChangeRequest(for: asset).contentEditingOutput = output

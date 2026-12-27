@@ -24,7 +24,7 @@ class CroppingServiceImplementation: CroppingService {
             // Ширина зображення більше, ніж потрібне співвідношення сторін
             targetWidth = height * aspectRatio
             targetHeight = height
-        } else if height / width > aspectRatio {
+        } else if width / height < aspectRatio {
             // Висота зображення більше, ніж потрібне співвідношення сторін або рівна
             targetWidth = width
             targetHeight = width / aspectRatio

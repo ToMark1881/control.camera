@@ -13,6 +13,10 @@ final class LibraryRouter: BaseRouter {
     weak var output: LibraryRouterOutput!
     weak var view: BaseViewControllerProtocol!
 
+    // MARK: - Private
+
+    private lazy var photoEditorWireframe = { PhotoEditorWireframe() }()
+
 }
 
 // MARK: - LibraryRouterInput
@@ -22,6 +26,10 @@ extension LibraryRouter: LibraryRouterInput {
         guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
 
         UIApplication.shared.open(url)
+    }
+
+    func presentPhotoEditor(forPhotoWith identifier: String, moduleOutput: PhotoEditorModuleOutput?) {
+        photoEditorWireframe.presentIn(view, photoIdentifier: identifier, moduleOutput: moduleOutput)
     }
 
     func presentShareSheet(for fileURL: URL, from sourceView: UIView?) {

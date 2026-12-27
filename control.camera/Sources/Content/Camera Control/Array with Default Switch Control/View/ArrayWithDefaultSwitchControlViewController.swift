@@ -24,6 +24,7 @@ class ArrayWithDefaultSwitchControlViewController: RangePickerSwitchControlViewC
         
         output.onViewDidLoad()
         setupDoubleTapGesture()
+        rangePickerView.setAccessibleReset({ [weak self] in self?.onDoubleTap() })
     }
     
     override func setupUI() {

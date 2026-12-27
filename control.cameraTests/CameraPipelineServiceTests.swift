@@ -201,11 +201,13 @@ final class CameraPipelineServiceTests: XCTestCase {
         ] as CFDictionary)
         XCTAssertTrue(CGImageDestinationFinalize(sourceFile))
 
-        let applier = PipelinePhotoApplier()
-        applier.pipelineService = service
+        let renderer = PhotoRenderingServiceImplementation()
+        renderer.pipelineService = service
 
-        let edited = try applier.renderEdit(of: PipelinePhotoApplier.Capture(processedData: sourceData as Data, rawData: nil),
-                                            settings: PipelineSettings())
+        let edited = try renderer.makeFile(from: PhotoSource(data: sourceData as Data),
+                                           development: PhotoDevelopment(),
+                                           settings: PipelineSettings(),
+                                           type: .tiff)
 
         let editedFile = try XCTUnwrap(CGImageSourceCreateWithData(edited as CFData, nil))
         let properties = try XCTUnwrap(CGImageSourceCopyPropertiesAtIndex(editedFile, 0, nil) as? [CFString: Any])
@@ -237,8 +239,8 @@ final class CameraPipelineServiceTests: XCTestCase {
     /// One scene in three formats must look the same, with a film or without.
     /// ProRAW is stored dark and carries a gain map that brings the light back
     func testFormatsOfOneSceneMatch() throws {
-        let applier = PipelinePhotoApplier()
-        applier.pipelineService = service
+        let renderer = PhotoRenderingServiceImplementation()
+        renderer.pipelineService = service
 
         let sRGB = try XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
 
@@ -253,22 +255,25 @@ final class CameraPipelineServiceTests: XCTestCase {
                 var settings = PipelineSettings()
                 settings.recipe.look = look
 
-                let expected = try editedLevel(of: .init(processedData: processed, rawData: nil), settings, applier)
+                let expected = try editedLevel(of: processed, settings, renderer)
                 let message = "\(level), \(look?.rawValue ?? "no film")"
 
-                XCTAssertEqual(try editedLevel(of: .init(processedData: nil, rawData: raw), settings, applier),
+                XCTAssertEqual(try editedLevel(of: raw, settings, renderer),
                                expected, accuracy: 3, "RAW \(message)")
-                XCTAssertEqual(try editedLevel(of: .init(processedData: nil, rawData: proRAW), settings, applier),
+                XCTAssertEqual(try editedLevel(of: proRAW, settings, renderer),
                                expected, accuracy: 12, "ProRAW \(message)")
             }
         }
     }
 
     /// The green code in the middle of the edited photo, 0...255
-    private func editedLevel(of capture: PipelinePhotoApplier.Capture,
+    private func editedLevel(of photo: Data,
                              _ settings: PipelineSettings,
-                             _ applier: PipelinePhotoApplier) throws -> Int {
-        let edited = try applier.renderEdit(of: capture, settings: settings)
+                             _ renderer: PhotoRenderingService) throws -> Int {
+        let edited = try renderer.makeFile(from: PhotoSource(data: photo),
+                                           development: PhotoDevelopment(),
+                                           settings: settings,
+                                           type: nil)
         let codes = try XCTUnwrap(CIImage(data: edited, options: [.colorSpace: NSNull()]))
         let pixels = TestImage.render(codes, with: service.context)
         let center = pixels[(Int(codes.extent.height) / 2) * Int(codes.extent.width) + Int(codes.extent.width) / 2]

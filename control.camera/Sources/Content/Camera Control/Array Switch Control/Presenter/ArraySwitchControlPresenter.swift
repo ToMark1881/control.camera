@@ -60,6 +60,10 @@ extension ArraySwitchControlPresenter: ArraySwitchControlModuleInput {
     func setEnabled(_ isEnabled: Bool) {
         view.setEnabled(isEnabled)
     }
+
+    func setValueHighlighted(_ isHighlighted: Bool) {
+        view.setValueHighlighted(isHighlighted)
+    }
     
     func updateTitle(_ title: String) {
         view.updateTitle(title)
@@ -113,7 +117,7 @@ private extension ArraySwitchControlPresenter {
     
     func reloadView() {
         let selectedIndex = controlValue.array.firstIndex(where: { $0 == controlValue.selected }) ?? 0
-        let arrayOfStrings = controlValue.array.map({ $0 })
+        let arrayOfStrings = controlValue.array.map(switchControl.controlType.title(ofValue:))
         
         let props: ArraySwitchViewProps = .init(title: switchControl.title,
                                                 array: arrayOfStrings,

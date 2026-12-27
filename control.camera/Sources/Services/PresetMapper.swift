@@ -18,7 +18,7 @@ protocol PresetMapper {
     func makeControl(for type: ControlType, from value: PresetValue?) -> CameraControl?
 
     /// Human-readable value for the manage screen
-    func displayValue(for value: PresetValue) -> String
+    func displayValue(for value: PresetValue, of type: ControlType) -> String
 }
 
 class PresetMapperImplementation: PresetMapper {
@@ -113,14 +113,14 @@ class PresetMapperImplementation: PresetMapper {
         }
     }
 
-    func displayValue(for value: PresetValue) -> String {
+    func displayValue(for value: PresetValue, of type: ControlType) -> String {
         switch value {
         case .number(let number):
             return Int(number).description
         case .string(let string):
-            return string
+            return type.title(ofValue: string)
         case .bool(let isActive):
-            return isActive ? "On" : "Off"
+            return isActive ? LS.Value.on : LS.Value.off
         }
     }
 

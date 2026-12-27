@@ -17,7 +17,6 @@ struct PhotoDetails {
         /// Longer exposures are shown in seconds
         static let fractionLimit = 0.3
         static let separator = " · "
-        static let locale = Locale(identifier: "en_US")
     }
 
     let size: CGSize
@@ -32,14 +31,17 @@ struct PhotoDetails {
     var exposureDuration: Double?
     var exposureBias: Double?
 
+    /// Of the numbers in the texts
+    var locale = Locale.current
+
     /// "Wide · ISO 100 · 1/250 · +0.3 · HEIC"
     var shotDescription: String {
         let isBiased = abs(exposureBias ?? 0.0) >= Constants.minimumBias
 
         return [lens,
                 iso.map({ "ISO \($0)" }),
-                exposureDuration.flatMap(Self.exposureText),
-                isBiased ? exposureBias.map({ String(format: "%+.1f", $0) }) : nil,
+                exposureDuration.flatMap(exposureText),
+                isBiased ? exposureBias.map({ String(format: "%+.1f", locale: locale, $0) }) : nil,
                 formatText].compactMap({ $0 }).joined(separator: Constants.separator)
     }
 
@@ -47,7 +49,7 @@ struct PhotoDetails {
     var fileDescription: String {
         return [formatText,
                 "\(Int(size.width)) × \(Int(size.height))",
-                fileSize.map({ Int64($0).formatted(.byteCount(style: .file).locale(Constants.locale)) })]
+                fileSize.map({ Int64($0).formatted(.byteCount(style: .file).locale(locale)) })]
             .compactMap({ $0 }).joined(separator: Constants.separator)
     }
 
@@ -71,7 +73,7 @@ struct PhotoDetails {
     /// The names are the same as in the camera
     private static func lens(from exif: [CFString: Any]) -> String? {
         if (exif[kCGImagePropertyExifLensModel] as? String)?.contains("front") == true {
-            return AvailableVideoDevice.DeviceType.front.title
+            return ControlType.device.title(ofValue: AvailableVideoDevice.DeviceType.front.title)
         }
 
         guard let focalLength = exif[kCGImagePropertyExifFocalLenIn35mmFilm] as? Double, focalLength > 0.0 else {
@@ -90,17 +92,17 @@ struct PhotoDetails {
             type = .telephoto
         }
 
-        return type.title
+        return ControlType.device.title(ofValue: type.title)
     }
 
-    private static func exposureText(_ duration: Double) -> String? {
+    private func exposureText(_ duration: Double) -> String? {
         guard duration > 0.0 else { return nil }
 
         guard duration >= Constants.fractionLimit else {
             return "1/\(Int((1.0 / duration).rounded()))"
         }
 
-        return String(format: "%g", (duration * 10.0).rounded() / 10.0) + "s"
+        return LS.Library.exposureSeconds(seconds: String(format: "%g", locale: locale, (duration * 10.0).rounded() / 10.0))
     }
 
 }

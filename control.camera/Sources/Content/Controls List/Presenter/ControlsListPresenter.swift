@@ -15,6 +15,8 @@ final class ControlsListPresenter: BasePresenter {
     var builder: ControlsListViewModelBuilder!
     var arrangeService: ControlArrangeService!
     var proSubscriptionService: ProSubscriptionService!
+    /// The board of the photo editor has no controls of shooting
+    var excludedControls = [ControlType]()
 
     weak var moduleOutput: ControlsListModuleOutput?
 
@@ -93,9 +95,9 @@ private extension ControlsListPresenter {
         // Dock controls are pinned to their own row
         // and can not be placed into the grid
         let controls = ControlType.allCases
-            .filter({ !$0.isDockControl })
+            .filter({ !$0.isDockControl && !excludedControls.contains($0) })
             .filter({ !$0.isRecipeControl || FeatureFlags.isNewPipelineEnabled })
-            .sorted(by: { $0.title < $1.title })
+            .sorted(by: { $0.title.localizedStandardCompare($1.title) == .orderedAscending })
         
         let sections = builder.buildSections(for: controls,
                                              selectedControl: selectedControl,
@@ -112,7 +114,7 @@ private extension ControlsListPresenter {
             return nil
         }
 
-        return isAddingControl ? "Add to Board" : "Remove from Board"
+        return isAddingControl ? LS.ControlsList.add : LS.ControlsList.remove
     }
 
     func add(control: ControlType) {

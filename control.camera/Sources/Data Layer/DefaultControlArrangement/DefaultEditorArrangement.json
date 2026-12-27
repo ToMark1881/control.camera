@@ -1,0 +1,127 @@
+[
+   {
+      "page": 0,
+      "index": 0,
+      "control_type": "exposureValue"
+   },
+   {
+      "page": 0,
+      "index": 1,
+      "control_type": "highlights"
+   },
+   {
+      "page": 0,
+      "index": 2,
+      "control_type": "form"
+   },
+   {
+      "page": 0,
+      "index": 3,
+      "control_type": "contrast"
+   },
+   {
+      "page": 0,
+      "index": 4,
+      "control_type": "shadows"
+   },
+   {
+      "page": 0,
+      "index": 5,
+      "control_type": "blackWhite"
+   },
+   {
+      "page": 0,
+      "index": 6,
+      "control_type": "whiteBalance"
+   },
+   {
+      "page": 0,
+      "index": 7,
+      "control_type": "whiteBalancePreset"
+   },
+   {
+      "page": 0,
+      "index": 8,
+      "control_type": "frame"
+   },
+   {
+      "page": 1,
+      "index": 0,
+      "control_type": "look"
+   },
+   {
+      "page": 1,
+      "index": 1,
+      "control_type": "bloom"
+   },
+   {
+      "page": 1,
+      "index": 2,
+      "control_type": "chrome"
+   },
+   {
+      "page": 1,
+      "index": 3,
+      "control_type": "noise"
+   },
+   {
+      "page": 1,
+      "index": 4,
+      "control_type": "bloomLevel"
+   },
+   {
+      "page": 1,
+      "index": 5,
+      "control_type": "savePreset"
+   },
+   {
+      "page": 1,
+      "index": 6,
+      "control_type": "grainSize"
+   },
+   {
+      "page": 1,
+      "index": 7,
+      "control_type": "halation"
+   },
+   {
+      "page": 1,
+      "index": 8,
+      "control_type": "managePresets"
+   },
+   {
+      "page": 2,
+      "index": 0,
+      "control_type": "gamma"
+   },
+   {
+      "page": 2,
+      "index": 1,
+      "control_type": "red"
+   },
+   {
+      "page": 2,
+      "index": 2,
+      "control_type": "borderColor"
+   },
+   {
+      "page": 2,
+      "index": 3,
+      "control_type": "shoulder"
+   },
+   {
+      "page": 2,
+      "index": 4,
+      "control_type": "green"
+   },
+   {
+      "page": 2,
+      "index": 6,
+      "control_type": "lift"
+   },
+   {
+      "page": 2,
+      "index": 7,
+      "control_type": "blue"
+   }
+]

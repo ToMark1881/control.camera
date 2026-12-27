@@ -22,20 +22,37 @@ protocol ControlArrangeService {
 class ControlArrangeServiceImplementation: ControlArrangeService {
     
     private enum Constants {
-        static let userDefaultsArrangementKey = "userDefaultsArrangementKey"
-        /// The sixth row of the screen is occupied by the fixed dock,
-        /// so the arrangeable grid is 3 columns by 5 rows. Slots go down
-        /// the columns: 0...4 is the left one, top to bottom
-        static let controlsPerPage = 3 * 5
         static let pagesCount = 3
-        static let totalControlsCount = controlsPerPage * pagesCount
     }
-    
-    static let `default` = ControlArrangeServiceImplementation()
+
+    /// The sixth row of the screen is occupied by the fixed dock,
+    /// so the arrangeable grid is 3 columns by 5 rows. Slots go down
+    /// the columns: 0...4 is the left one, top to bottom
+    static let `default` = ControlArrangeServiceImplementation(storageKey: "userDefaultsArrangementKey",
+                                                               defaultBoardName: "DefaultControlArrangement",
+                                                               controlsPerPage: 3 * 5)
+
+    /// The board of the photo editor: 3 rows, the photo is seen above them
+    static let editor = ControlArrangeServiceImplementation(storageKey: "userDefaultsEditorArrangementKey",
+                                                            defaultBoardName: "DefaultEditorArrangement",
+                                                            controlsPerPage: 3 * 3)
+
+    private let storageKey: String
+    /// The JSON file in the bundle
+    private let defaultBoardName: String
+    private let controlsPerPage: Int
+    private let totalControlsCount: Int
 
     weak var analyticsService: AnalyticsService?
     
     var isArrangeModeActivated: Bool = false
+
+    init(storageKey: String, defaultBoardName: String, controlsPerPage: Int) {
+        self.storageKey = storageKey
+        self.defaultBoardName = defaultBoardName
+        self.controlsPerPage = controlsPerPage
+        totalControlsCount = controlsPerPage * Constants.pagesCount
+    }
     
     var controlArrangement: [ControlType] {
         if isArrangeModeActivated {
@@ -51,10 +68,10 @@ class ControlArrangeServiceImplementation: ControlArrangeService {
 
     private lazy var defaultControlArrangement: [ControlType] = {
         let decoder = JSONDecoder()
-        var controlArrangements = [ControlType](repeating: .empty, count: Constants.totalControlsCount)
+        var controlArrangements = [ControlType](repeating: .empty, count: totalControlsCount)
 
-        guard let url = Bundle.main.url(forResource: "DefaultControlArrangement", withExtension: "json") else {
-            fatalError("Couldn't load DefaultControlArrangement")
+        guard let url = Bundle.main.url(forResource: defaultBoardName, withExtension: "json") else {
+            fatalError("Couldn't load \(defaultBoardName)")
         }
 
         do {
@@ -62,7 +79,7 @@ class ControlArrangeServiceImplementation: ControlArrangeService {
             let arrangements = try decoder.decode([ControlArrangement].self, from: data)
 
             for arrangement in arrangements where isValid(arrangement) {
-                let index = (arrangement.page * Constants.controlsPerPage) + arrangement.index
+                let index = (arrangement.page * controlsPerPage) + arrangement.index
                 controlArrangements[index] = arrangement.type
             }
         } catch let error {
@@ -73,18 +90,18 @@ class ControlArrangeServiceImplementation: ControlArrangeService {
     }()
 
     private var savedInStorageControlArrangement: [ControlType]? {
-        guard let data = UserDefaults.standard.data(forKey: Constants.userDefaultsArrangementKey) else {
+        guard let data = UserDefaults.standard.data(forKey: storageKey) else {
             return nil
         }
 
-        var controlArrangements = [ControlType](repeating: .empty, count: Constants.totalControlsCount)
+        var controlArrangements = [ControlType](repeating: .empty, count: totalControlsCount)
         let decoder = JSONDecoder()
 
         do {
             let arrangements = try decoder.decode([ControlArrangement].self, from: data)
 
             for arrangement in arrangements where isValid(arrangement) {
-                let index = (arrangement.page * Constants.controlsPerPage) + arrangement.index
+                let index = (arrangement.page * controlsPerPage) + arrangement.index
                 controlArrangements[index] = arrangement.type
             }
         } catch let error {
@@ -99,7 +116,7 @@ class ControlArrangeServiceImplementation: ControlArrangeService {
     /// removed sixth row, so such entries are dropped on load
     private func isValid(_ arrangement: ControlArrangement) -> Bool {
         return !arrangement.type.isDockControl
-            && arrangement.index < Constants.controlsPerPage
+            && arrangement.index < controlsPerPage
             && arrangement.page < Constants.pagesCount
     }
     
@@ -156,7 +173,7 @@ class ControlArrangeServiceImplementation: ControlArrangeService {
     }
 
     private func saveToStorage() {
-        let perPage = Constants.controlsPerPage
+        let perPage = controlsPerPage
         var controlArrangements: [ControlArrangement] = []
         
         for index in temporaryControlArrangement.indices {
@@ -177,7 +194,7 @@ class ControlArrangeServiceImplementation: ControlArrangeService {
         let encoder = JSONEncoder()
         do {
             let data = try encoder.encode(controlArrangements)
-            UserDefaults.standard.set(data, forKey: Constants.userDefaultsArrangementKey)
+            UserDefaults.standard.set(data, forKey: storageKey)
         } catch let error {
             print(error)
         }

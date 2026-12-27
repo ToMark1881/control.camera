@@ -18,8 +18,7 @@ class BaseSwitchControlViewController: BaseViewController {
 
     private enum Constants {
         static let titleFontSize: CGFloat = 16.0
-        static let titleMinimumScaleFactor: CGFloat = 0.7
-        static let titleNumberOfLines = 2
+        static let labelMinimumScaleFactor: CGFloat = 0.6
         static let titleInset: CGFloat = 2.0
         static let titleMinimumTopOffset: CGFloat = 4.0
         static let minimumSideInset: CGFloat = 2.0
@@ -44,7 +43,7 @@ class BaseSwitchControlViewController: BaseViewController {
     let frameImageView = UIImageView(image: UIImage(named: "Control Background (no lines)"))
     let linesImageView = UIImageView(image: UIImage(named: "Control Interactive Lines"))
     let drumView = ControlDrumView()
-    let switchNameLabel = UILabel()
+    let switchNameLabel: UILabel = TileTitleLabel()
 
     // MARK: - SwitchControlArrangeable
 
@@ -78,9 +77,12 @@ class BaseSwitchControlViewController: BaseViewController {
     }
 
     func setTitle(_ title: String) {
-        switchNameLabel.text = title
+        (switchNameLabel.text, switchNameLabel.numberOfLines) = title.tileTitle
         drumView.setTitle(title)
     }
+
+    /// Only the controls that show a value have something to mark
+    func setValueHighlighted(_ isHighlighted: Bool) {}
 
     func setBacking(alpha: CGFloat) {
         // The preview is never still: small changes are not worth an animation
@@ -106,9 +108,6 @@ class BaseSwitchControlViewController: BaseViewController {
         })
 
         setupLabel(switchNameLabel)
-        switchNameLabel.numberOfLines = Constants.titleNumberOfLines
-        switchNameLabel.adjustsFontSizeToFitWidth = true
-        switchNameLabel.minimumScaleFactor = Constants.titleMinimumScaleFactor
 
         drumView.restView = linesImageView
         drumView.fadingViews = [frameImageView, switchNameLabel]
@@ -122,6 +121,7 @@ class BaseSwitchControlViewController: BaseViewController {
         arrangeButton.contentHorizontalAlignment = .fill
         arrangeButton.contentVerticalAlignment = .fill
         arrangeButton.setImage(UIImage(named: "Exchange Module Button"), for: .normal)
+        arrangeButton.accessibilityLabel = LS.Control.replace
     }
 
     func setupSubviews() {
@@ -159,11 +159,29 @@ class BaseSwitchControlViewController: BaseViewController {
         label.font = .touchSans(weight: .regular, size: Constants.titleFontSize)
         label.textColor = .white
         label.textAlignment = .center
+        label.adjustsFontSizeToFitWidth = true
+        label.minimumScaleFactor = Constants.labelMinimumScaleFactor
     }
 
     func pinToFrameSides(_ label: UILabel) {
         label.ezl.leading(to: frameImageView, offset: Constants.titleInset)
         label.ezl.trailing(to: frameImageView, offset: -Constants.titleInset)
+    }
+
+}
+
+/// The tile is a bit too low for two full lines. A title that fits in one line at the smaller size is drawn in one,
+/// in the middle of the height of two. It has to stand on the center of the tile like the other titles
+private final class TileTitleLabel: UILabel {
+
+    override func drawText(in rect: CGRect) {
+        let width = attributedText?.size().width ?? 0.0
+        let scale = rect.height / (2.0 * font.lineHeight)
+        let canBeOneLine = numberOfLines > 1 && text?.contains("\n") == false
+        let isShrunkToOneLine = canBeOneLine && width > rect.width && width * scale <= rect.width
+        let topInset = isShrunkToOneLine ? max(rect.height - font.lineHeight, 0.0) : 0.0
+
+        super.drawText(in: rect.inset(by: UIEdgeInsets(top: topInset, left: 0.0, bottom: 0.0, right: 0.0)))
     }
 
 }

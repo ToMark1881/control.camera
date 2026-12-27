@@ -47,7 +47,6 @@ class MainCameraWireframe: BaseWireframe {
         let liveApplier = CameraLiveApplierImplementation()
         let whiteBalanceService = WhiteBalanceCalculatingServiceImplementation()
         let builder = MainCameraModulesBuilderImplementation()
-        let dataSource = CollectionViewDataSource()
         let arrangeService = ControlArrangeServiceImplementation.default
         let soundService = ShutterSoundServiceImplementation()
         let captureEventService = CaptureEventListeningServiceImplementation()
@@ -61,6 +60,7 @@ class MainCameraWireframe: BaseWireframe {
 
         if FeatureFlags.isNewPipelineEnabled {
             let pipelineService = CameraPipelineServiceImplementation()
+            let photoRenderingService = PhotoRenderingServiceImplementation()
             let previewService = PipelinePreviewService()
             let pipelinePhotoApplier = PipelinePhotoApplier()
 
@@ -68,13 +68,16 @@ class MainCameraWireframe: BaseWireframe {
             pipelineService.colorCorrectionApplyingService = colorCorrectionApplyingService
             pipelineService.frameApplyingService = frameApplyingService
 
+            photoRenderingService.pipelineService = pipelineService
+
             previewService.view = view
             previewService.camera = camera
             previewService.settingsStorage = storage
             previewService.pipelineService = pipelineService
 
             pipelinePhotoApplier.settingsStorage = storage
-            pipelinePhotoApplier.pipelineService = pipelineService
+            pipelinePhotoApplier.photoRenderingService = photoRenderingService
+            pipelinePhotoApplier.presetMapper = PresetMapperImplementation()
             pipelinePhotoApplier.analyticsService = AnalyticsServiceImplementation.default
             pipelinePhotoApplier.controlPhotosStorage = ControlPhotosStorageImplementation.default
             pipelinePhotoApplier.presetsStorage = PresetsStorageImplementation.default
@@ -137,8 +140,6 @@ class MainCameraWireframe: BaseWireframe {
         builder.parent = presenter
         
         view.output = presenter
-        view.dataSource = dataSource
-        view.dockDataSource = CollectionViewDataSource()
         
         router.output = presenter
         

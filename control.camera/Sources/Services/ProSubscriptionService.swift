@@ -27,11 +27,11 @@ struct ProProduct {
         var title: String {
             switch self {
             case .monthly:
-                return "Monthly"
+                return LS.Paywall.monthly
             case .yearly:
-                return "Yearly"
+                return LS.Paywall.yearly
             case .lifetime:
-                return "Lifetime"
+                return LS.Paywall.lifetime
             }
         }
     }

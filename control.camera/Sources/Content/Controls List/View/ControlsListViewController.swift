@@ -101,7 +101,7 @@ private extension ControlsListViewController {
     func setupUI() {
         view.backgroundColor = .black
 
-        titleLabel.text = "Modules"
+        titleLabel.text = LS.ControlsList.title
         titleLabel.font = .touchSans(weight: .bold, size: Constants.titleFontSize)
         titleLabel.textColor = .white
 

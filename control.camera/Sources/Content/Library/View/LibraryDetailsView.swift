@@ -46,6 +46,7 @@ private extension LibraryDetailsView {
         static let spacing: CGFloat = 8.0
         static let wordmarkSize = CGSize(width: 38.0, height: 4.7)
         static let fontSize: CGFloat = 12.0
+        static let detailsMinimumScaleFactor: CGFloat = 0.75
     }
 
     func commonInit() {
@@ -66,8 +67,10 @@ private extension LibraryDetailsView {
         detailsLabel.textAlignment = .right
         [sourceLabel, detailsLabel].forEach({ $0.textColor = .white })
 
-        // A long name of a preset gives way to the settings
-        sourceLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        // The settings get smaller, so that the name of the preset stays whole
+        detailsLabel.adjustsFontSizeToFitWidth = true
+        detailsLabel.minimumScaleFactor = Constants.detailsMinimumScaleFactor
+        detailsLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         sourceLabel.setContentHuggingPriority(.required, for: .horizontal)
     }
 

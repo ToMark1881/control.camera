@@ -602,20 +602,25 @@ private final class ControlDrumCalloutView: UIView {
     }
 
     /// Above the control. The top row has no room there, so its callout goes
-    /// to the side that the hand does not cover
+    /// to the side that the hand does not cover. It is as wide as the control,
+    /// a long title or value makes it wider
     func place(nextTo controlFrame: CGRect, in hostView: UIView) {
+        let textWidth = max(titleLabel.intrinsicContentSize.width,
+                            valueLabel.intrinsicContentSize.width * Constants.minimumScaleFactor)
+        let width = max(controlFrame.width, (textWidth + 2.0 * Constants.horizontalInset).rounded(.up))
         let offset = Constants.spacing + Constants.height
         var center = CGPoint(x: controlFrame.midX, y: controlFrame.minY - offset + Constants.height / 2.0)
 
         if controlFrame.minY - offset < hostView.safeAreaInsets.top {
             let isOnTheLeft = controlFrame.midX < hostView.bounds.width / 3.0
-            let sideOffset = controlFrame.width + Constants.spacing
+            let sideOffset = (controlFrame.width + width) / 2.0 + Constants.spacing
 
             center.x += isOnTheLeft ? sideOffset : -sideOffset
             center.y = controlFrame.midY
         }
 
-        bounds.size = CGSize(width: controlFrame.width, height: Constants.height)
+        center.x = min(max(center.x, width / 2.0), hostView.bounds.width - width / 2.0)
+        bounds.size = CGSize(width: width, height: Constants.height)
         self.center = center
     }
 

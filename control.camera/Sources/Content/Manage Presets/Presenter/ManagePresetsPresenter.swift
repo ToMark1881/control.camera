@@ -36,6 +36,7 @@ extension ManagePresetsPresenter: ManagePresetsViewOutput {
         // duplicated names are rejected, as well as the reserved "Off"
         guard !trimmedName.isEmpty,
               trimmedName != PresetConstants.virtualOffPresetName,
+              trimmedName != ControlType.selectPreset.title(ofValue: PresetConstants.virtualOffPresetName),
               trimmedName == preset.name || presetsStorage.preset(named: trimmedName) == nil else {
             reloadUI()
             return
@@ -72,7 +73,7 @@ private extension ManagePresetsPresenter {
             return PresetCellViewModel(name: preset.name,
                                        settingsCountText: settingsCountText(for: parameters.count),
                                        parameters: parameters,
-                                       baseSettingsText: "Base settings, nothing changed",
+                                       baseSettingsText: LS.Presets.baseSettings,
                                        maxNameLength: PresetConstants.maxNameLength,
                                        onRename: { [weak self] name in
                                            self?.didRenamePreset(at: index, to: name)
@@ -92,7 +93,7 @@ private extension ManagePresetsPresenter {
             }
 
             return PresetParameterViewModel(title: type.title,
-                                            value: presetMapper.displayValue(for: value),
+                                            value: presetMapper.displayValue(for: value, of: type),
                                             swatchColor: swatchColor(for: type, value: value))
         }
     }
@@ -106,25 +107,11 @@ private extension ManagePresetsPresenter {
     }
 
     func settingsCountText(for count: Int) -> String? {
-        switch count {
-        case 0:
-            return nil
-        case 1:
-            return "1 setting"
-        default:
-            return "\(count) settings"
-        }
+        return count == 0 ? nil : LS.Presets.settingsCount(count: count)
     }
 
     func subtitle(for presetsCount: Int) -> String {
-        switch presetsCount {
-        case 0:
-            return "No saved looks"
-        case 1:
-            return "1 saved look"
-        default:
-            return "\(presetsCount) saved looks"
-        }
+        return presetsCount == 0 ? LS.Presets.noSavedLooks : LS.Presets.savedLooks(count: presetsCount)
     }
 
 }
