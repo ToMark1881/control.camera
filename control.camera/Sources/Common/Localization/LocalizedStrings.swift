@@ -267,8 +267,10 @@ enum LS {
             return "Paywall.subtitle".localizedFormat(controls, films)
         }
 
+        static let trialEndedSubtitle = "Paywall.trialEndedSubtitle".localized()
         static let filmLooks = "Paywall.filmLooks".localized()
         static let choosePlan = "Paywall.choosePlan".localized()
+        static let trial = "Paywall.trial".localized()
         static let monthly = "Paywall.monthly".localized()
         static let yearly = "Paywall.yearly".localized()
         static let lifetime = "Paywall.lifetime".localized()
@@ -279,12 +281,15 @@ enum LS {
         }
 
         static let payOnce = "Paywall.payOnce".localized()
+        static let noSubscription = "Paywall.noSubscription".localized()
 
         static func saving(percent: Int) -> String {
             return "Paywall.saving".localizedFormat(percent)
         }
 
         static let continueTitle = "Paywall.continueTitle".localized()
+
+        static let startTrial = "Paywall.startTrial".localized()
 
         static func subscribeMonthly(price: String) -> String {
             return "Paywall.subscribeMonthly".localizedFormat(price)
@@ -304,6 +309,10 @@ enum LS {
 
         static func buyOnce(price: String) -> String {
             return "Paywall.buyOnce".localizedFormat(price)
+        }
+
+        static func legalTrial(monthly: String, yearly: String, lifetime: String) -> String {
+            return "Paywall.legalTrial".localizedFormat(monthly, yearly, lifetime)
         }
 
         static let legalMonthly = "Paywall.legalMonthly".localized()

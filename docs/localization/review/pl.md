@@ -74,3 +74,15 @@
 ## Перед релізом 1.2 (етап 7)
 
 - `Presets.emptyText`: «kafelek» → «moduł». Окремий рецензент: так плитку названо в глосарії, списку модулів і онбордингу.
+
+## Пробний період (тріал)
+
+Окремий рецензент прочитав п'ять рядків: `Paywall.startTrial`, `trial`, `noSubscription`, `legalTrial`, `trialEndedSubtitle`.
+
+| Ключ | Було | Запропоновано | Чому | Джерело | Рішення |
+| --- | --- | --- | --- | --- | --- |
+| `Paywall.startTrial` | Wypróbuj PRO 7 dni za darmo | Testuj PRO 7 dni za darmo | доконане дієслово потребує «przez» | редакторське | прийнято |
+
+Найменш певний: `Paywall.startTrial`.
+
+Покупка в App Store Connect, окремий рецензент. Зауважень до назви й опису покупки немає.

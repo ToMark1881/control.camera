@@ -88,6 +88,7 @@ Control ya está en español y en otros diez idiomas nuevos.
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | Prueba de 7 días | 7 días con todo PRO y sus looks de película |
 | monthly | PRO mensual | Todos los controles PRO y looks de película |
 | yearly | PRO anual | Todos los controles PRO y looks de película |
 | lifetime | PRO de por vida | Todo PRO y sus looks de película, pago único |

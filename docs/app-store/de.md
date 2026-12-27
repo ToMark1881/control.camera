@@ -83,6 +83,7 @@ Control gibt es jetzt auch auf Deutsch und in zehn weiteren Sprachen.
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | 7 Tage testen | Alle PRO-Regler und Filmlooks für 7 Tage |
 | monthly | PRO monatlich | Alle PRO-Regler und Filmlooks |
 | yearly | PRO jährlich | Alle PRO-Regler und Filmlooks |
 | lifetime | PRO Einmalkauf | Alle PRO-Regler und Filmlooks, einmal zahlen |

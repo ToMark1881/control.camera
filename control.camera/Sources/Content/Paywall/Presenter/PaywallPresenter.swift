@@ -86,6 +86,8 @@ extension PaywallPresenter: PaywallViewOutput {
                 if case .purchased = result, self.proSubscriptionService.isProUnlocked {
                     self.finishWithUnlock()
                 } else {
+                    // After a reinstall the App Store returns the old trial, which may be over
+                    self.removeTrialIfUnavailable()
                     self.reloadUI(statusMessage: nil, isInteractionEnabled: true)
                 }
             } catch {
@@ -160,6 +162,11 @@ private extension PaywallPresenter {
 
             do {
                 self.products = try await self.proSubscriptionService.loadProducts()
+                self.removeTrialIfUnavailable()
+
+                if self.products.contains(where: { $0.plan == .trial }) {
+                    self.selectedPlan = .trial
+                }
 
                 guard !self.products.isEmpty else {
                     self.analyticsService.track(error: .noPlans)
@@ -177,6 +184,17 @@ private extension PaywallPresenter {
         }
     }
 
+    /// The trial has to say what PRO costs after it, so it needs the prices of all plans
+    func removeTrialIfUnavailable() {
+        guard proSubscriptionService.trialState != .available || trialLegalText() == nil else { return }
+
+        products.removeAll(where: { $0.plan == .trial })
+
+        if selectedPlan == .trial {
+            selectedPlan = .yearly
+        }
+    }
+
     func reloadUI(statusMessage: String?, isInteractionEnabled: Bool) {
         let selected = selectedProduct
         let badge = yearlySavingBadge()
@@ -185,16 +203,19 @@ private extension PaywallPresenter {
                                                              price: $0.displayPrice,
                                                              period: period(for: $0),
                                                              badge: $0.plan == .yearly ? badge : nil,
-                                                             isSelected: $0.plan == selected?.plan) })
+                                                             isSelected: $0.plan == selected?.plan,
+                                                             isWide: $0.plan == .trial) })
 
-        let subtitle = LS.Paywall.subtitle(controls: ControlType.proControlTypes.count, films: CameraPreset.films.count)
+        let subtitle = isTrialEnded
+            ? LS.Paywall.trialEndedSubtitle
+            : LS.Paywall.subtitle(controls: ControlType.proControlTypes.count, films: CameraPreset.films.count)
 
         let properties = PaywallViewProperties(gate: gateProperties(),
                                                subtitle: subtitle,
                                                proFeatureTitles: ControlType.proControlTypes.map({ $0.title }) + [LS.Paywall.filmLooks],
                                                plans: plans,
                                                purchaseTitle: selected.map({ purchaseTitle(for: $0) }) ?? LS.Paywall.continueTitle,
-                                               legalText: selected.map({ legalText(for: $0) }),
+                                               legalText: selected.flatMap({ legalText(for: $0) }),
                                                statusMessage: statusMessage,
                                                isInteractionEnabled: isInteractionEnabled)
         view.update(with: properties)
@@ -202,6 +223,8 @@ private extension PaywallPresenter {
 
     func period(for product: ProProduct) -> String {
         switch product.plan {
+        case .trial:
+            return LS.Paywall.noSubscription
         case .monthly:
             return LS.Paywall.perMonth
         case .yearly:
@@ -216,6 +239,8 @@ private extension PaywallPresenter {
         let price = product.displayPrice
 
         switch product.plan {
+        case .trial:
+            return LS.Paywall.startTrial
         case .monthly:
             return gate == nil ? LS.Paywall.subscribeMonthly(price: price) : LS.Paywall.unlockMonthly(price: price)
         case .yearly:
@@ -255,8 +280,27 @@ private extension PaywallPresenter {
         }
     }
 
-    func legalText(for product: ProProduct) -> String {
+    /// The visit began because of the end of the trial, not of a PRO control
+    var isTrialEnded: Bool {
+        return gate == nil && origin == nil && proSubscriptionService.trialState == .ended
+    }
+
+    func trialLegalText() -> String? {
+        let price = { (plan: ProProduct.Plan) in
+            self.products.first(where: { $0.plan == plan })?.displayPrice
+        }
+
+        guard let monthly = price(.monthly), let yearly = price(.yearly), let lifetime = price(.lifetime) else {
+            return nil
+        }
+
+        return LS.Paywall.legalTrial(monthly: monthly, yearly: yearly, lifetime: lifetime)
+    }
+
+    func legalText(for product: ProProduct) -> String? {
         switch product.plan {
+        case .trial:
+            return trialLegalText()
         case .monthly:
             return LS.Paywall.legalMonthly
         case .yearly:
@@ -292,7 +336,7 @@ private extension PaywallPresenter {
             parameters["trigger"] = "preset"
             parameters["item"] = film?.rawValue ?? "own"
         case nil:
-            parameters["trigger"] = "firstPhoto"
+            parameters["trigger"] = isTrialEnded ? "trialEnd" : "firstPhoto"
         }
 
         return parameters
@@ -304,7 +348,10 @@ private extension PaywallPresenter {
         switch result {
         case .purchased(let transaction):
             name = "purchased"
-            analyticsService.track(purchase: transaction)
+
+            if product.plan != .trial {
+                analyticsService.track(purchase: transaction)
+            }
         case .cancelled:
             name = "cancelled"
         case .pending:

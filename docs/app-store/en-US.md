@@ -83,6 +83,7 @@ Control is now available in 11 more languages: German, Spanish, French, Italian,
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | 7-day Trial | All PRO controls and film looks for 7 days |
 | monthly | PRO Monthly | All PRO controls and film looks |
 | yearly | PRO Yearly | All PRO controls and film looks |
 | lifetime | PRO Lifetime | All PRO controls and film looks, pay once |

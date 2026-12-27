@@ -216,8 +216,9 @@ private extension AnalyticsServiceImplementation {
     }
 
     func refreshUserState() {
+        let isOnTrial = proSubscriptionService.isOnTrial
         let state = [
-            "Camera.isPro": "\(proSubscriptionService.isProUnlocked)",
+            "Camera.isPro": isOnTrial ? "trial" : "\(proSubscriptionService.isProUnlocked)",
             "Camera.ownPresets": AnalyticsBucket.string(for: presetsStorage.presets.count,
                                                         bounds: Constants.ownPresetsBounds),
             "Camera.isBoardCustomized": "\(arrangeService.isCustomized)"

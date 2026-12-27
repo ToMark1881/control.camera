@@ -3,12 +3,15 @@
 //  control.camera
 //
 
-import Foundation
 import StoreKit
+import UIKit
 
 struct ProProduct {
 
     enum Plan: String, CaseIterable {
+        /// A free one-time purchase: the App Store keeps its date, so the trial
+        /// can not be started again after a reinstall
+        case trial
         case monthly
         case yearly
         case lifetime
@@ -21,6 +24,8 @@ struct ProProduct {
                 return "tomark.controlcamera.pro.yearly"
             case .lifetime:
                 return "tomark.controlcamera.pro.lifetime"
+            case .trial:
+                return "tomark.controlcamera.pro.trial.7days"
             }
         }
 
@@ -32,6 +37,8 @@ struct ProProduct {
                 return LS.Paywall.yearly
             case .lifetime:
                 return LS.Paywall.lifetime
+            case .trial:
+                return LS.Paywall.trial
             }
         }
     }
@@ -39,6 +46,25 @@ struct ProProduct {
     let plan: Plan
     let displayPrice: String
     let storeProduct: Product
+}
+
+enum ProTrialState {
+    case available
+    case active
+    case ended
+
+    /// The texts of the paywall and the name of the product say 7 days too
+    static let duration: TimeInterval = 7 * 24 * 60 * 60
+
+    // ponytail: trusts the clock of the device, a server date is needed to stop those who turn it back
+    init(endDate: Date?, now: Date = Date()) {
+        guard let endDate = endDate else {
+            self = .available
+            return
+        }
+
+        self = now < endDate ? .active : .ended
+    }
 }
 
 enum ProPurchaseResult {
@@ -56,9 +82,15 @@ extension Notification.Name {
 }
 
 protocol ProSubscriptionService: AnyObject {
-    /// Cached locally, refreshed from the current entitlements on start
-    /// and after every transaction update
+    /// Bought or on trial. Cached locally, refreshed from the current entitlements
+    /// on start, on return to the app and after every transaction update.
+    /// So a trial never ends in the middle of a shoot
     var isProUnlocked: Bool { get }
+
+    var trialState: ProTrialState { get }
+
+    /// PRO is open only because of the trial
+    var isOnTrial: Bool { get }
 
     /// Called on the main thread whenever the entitlement state changes
     var onEntitlementChange: (() -> Void)? { get set }
@@ -67,6 +99,7 @@ protocol ProSubscriptionService: AnyObject {
     /// the entitlement. Call once on app launch
     func start()
 
+    /// The trial is among them only while it can be started
     func loadProducts() async throws -> [ProProduct]
 
     /// The entitlement is already refreshed when a purchase is returned
@@ -78,18 +111,45 @@ protocol ProSubscriptionService: AnyObject {
 final class ProSubscriptionServiceImplementation: ProSubscriptionService {
 
     private enum Constants {
+        /// Only what was bought, the trial has a date of its own
         static let unlockedCacheKey = "userDefaultsProUnlockedKey"
+        static let trialEndCacheKey = "userDefaultsProTrialEndKey"
     }
 
     static let `default` = ProSubscriptionServiceImplementation()
 
-    private(set) var isProUnlocked = UserDefaults.standard.bool(forKey: Constants.unlockedCacheKey)
+    private(set) var isProUnlocked: Bool
+
+    var trialState: ProTrialState {
+        return ProTrialState(endDate: trialEndDate)
+    }
+
+    var isOnTrial: Bool {
+        return trialState == .active && !defaults.bool(forKey: Constants.unlockedCacheKey)
+    }
 
     var onEntitlementChange: (() -> Void)?
 
+    private let defaults: UserDefaults
+    private var trialEndDate: Date?
     private var updatesTask: Task<Void, Never>?
 
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+
+        let trialEndDate = defaults.object(forKey: Constants.trialEndCacheKey) as? Date
+        self.trialEndDate = trialEndDate
+        self.isProUnlocked = defaults.bool(forKey: Constants.unlockedCacheKey)
+            || ProTrialState(endDate: trialEndDate) == .active
+    }
+
     func start() {
+        // The end of the trial is not a transaction, nothing else reports it
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(applicationWillEnterForeground),
+                                               name: UIApplication.willEnterForegroundNotification,
+                                               object: nil)
+
         // Handles renewals, refunds, Ask to Buy approvals and purchases
         // made on other devices
         updatesTask = Task { [weak self] in
@@ -112,7 +172,8 @@ final class ProSubscriptionServiceImplementation: ProSubscriptionService {
         let storeProducts = try await Product.products(for: identifiers)
 
         return ProProduct.Plan.allCases.compactMap { plan in
-            guard let storeProduct = storeProducts.first(where: { $0.id == plan.productId }) else {
+            guard plan != .trial || trialState == .available,
+                  let storeProduct = storeProducts.first(where: { $0.id == plan.productId }) else {
                 return nil
             }
 
@@ -155,31 +216,44 @@ final class ProSubscriptionServiceImplementation: ProSubscriptionService {
 
 }
 
-private extension ProSubscriptionServiceImplementation {
+extension ProSubscriptionServiceImplementation {
+
+    @objc private func applicationWillEnterForeground() {
+        Task { [weak self] in
+            await self?.refreshEntitlement()
+        }
+    }
 
     func refreshEntitlement() async {
-        let identifiers = ProProduct.Plan.allCases.map({ $0.productId })
-        var unlocked = false
+        var isBought = false
+        var trialEndDate: Date?
 
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result,
-                  identifiers.contains(transaction.productID),
+                  let plan = ProProduct.Plan.allCases.first(where: { $0.productId == transaction.productID }),
                   transaction.revocationDate == nil else {
                 continue
             }
 
-            unlocked = true
+            if plan == .trial {
+                trialEndDate = transaction.originalPurchaseDate.addingTimeInterval(ProTrialState.duration)
+            } else {
+                isBought = true
+            }
         }
 
-        await set(unlocked: unlocked)
+        await set(isBought: isBought, trialEndDate: trialEndDate)
     }
 
     @MainActor
-    func set(unlocked: Bool) {
+    private func set(isBought: Bool, trialEndDate: Date?) {
+        let unlocked = isBought || ProTrialState(endDate: trialEndDate) == .active
         let hasChanged = isProUnlocked != unlocked
 
+        self.trialEndDate = trialEndDate
         isProUnlocked = unlocked
-        UserDefaults.standard.set(unlocked, forKey: Constants.unlockedCacheKey)
+        defaults.set(isBought, forKey: Constants.unlockedCacheKey)
+        defaults.set(trialEndDate, forKey: Constants.trialEndCacheKey)
 
         if hasChanged {
             onEntitlementChange?()

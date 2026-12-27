@@ -80,3 +80,15 @@
 Показати носієві мови:
 
 - «Alles deins.» (2)
+
+## Пробний період (тріал)
+
+Окремий рецензент прочитав п'ять рядків: `Paywall.startTrial`, `trial`, `noSubscription`, `legalTrial`, `trialEndedSubtitle`.
+
+| Ключ | Було | Запропоновано | Чому | Джерело | Рішення |
+| --- | --- | --- | --- | --- | --- |
+| `Paywall.legalTrial` | Keine Kosten, kein Abo. … | Der Test kostet nichts und ist kein Abo. … | немає підмета, а далі йдуть ціни підписок | редакторське | прийнято, англійський текст уточнили так само |
+
+Не міняти на «Probeabo», як в iOS: це пробна підписка, а в нас її немає. Найменш певний: `Paywall.trial` «7 Tage testen», запасний варіант «7-Tage-Test».
+
+Покупка в App Store Connect, окремий рецензент. Зауважень до назви й опису покупки немає.

@@ -106,6 +106,7 @@ private extension PaywallViewController {
         static let plansTitleTopOffset: CGFloat = 36.0
         static let plansTopOffset: CGFloat = 12.0
         static let planHeight: CGFloat = 104.0
+        static let widePlanHeight: CGFloat = 80.0
         static let purchaseTopOffset: CGFloat = 24.0
         static let purchaseHeight: CGFloat = 56.0
         static let legalTopOffset: CGFloat = 12.0
@@ -168,9 +169,8 @@ private extension PaywallViewController {
         plansTitleLabel.textColor = tertiaryColor
         plansTitleLabel.font = .touchSans(weight: .bold, size: 12.0)
 
-        plansStackView.axis = .horizontal
+        plansStackView.axis = .vertical
         plansStackView.spacing = Constants.gridSpacing
-        plansStackView.distribution = .fillEqually
 
         purchaseButton.setup(with: .accentYellow)
         purchaseButton.titleLabel?.font = .touchSans(weight: .bold, size: 15.0)
@@ -279,7 +279,6 @@ private extension PaywallViewController {
 
         plansStackView.ezl.topToBottom(of: plansTitleLabel, offset: Constants.plansTopOffset)
         plansStackView.ezl.horizontalToSuperview(insets: horizontalInsets)
-        plansStackView.ezl.height(Constants.planHeight)
 
         purchaseButton.ezl.topToBottom(of: plansStackView, offset: Constants.purchaseTopOffset)
         purchaseButton.ezl.horizontalToSuperview(insets: horizontalInsets)
@@ -322,6 +321,12 @@ private extension PaywallViewController {
     func rebuildPlans(with plans: [PaywallPlanViewProperties]) {
         plansStackView.arrangedSubviews.forEach({ $0.removeFromSuperview() })
 
+        let rowStackView = UIStackView()
+        rowStackView.axis = .horizontal
+        rowStackView.spacing = Constants.gridSpacing
+        rowStackView.distribution = .fillEqually
+        rowStackView.ezl.height(Constants.planHeight, priority: Constants.yieldingPriority)
+
         for (index, plan) in plans.enumerated() {
             let planView = PaywallPlanView(properties: plan)
 
@@ -329,8 +334,15 @@ private extension PaywallViewController {
                 self?.output.didSelectPlan(at: index)
             }, for: .touchUpInside)
 
-            plansStackView.addArrangedSubview(planView)
+            if plan.isWide {
+                planView.ezl.height(Constants.widePlanHeight, priority: Constants.yieldingPriority)
+                plansStackView.addArrangedSubview(planView)
+            } else {
+                rowStackView.addArrangedSubview(planView)
+            }
         }
+
+        plansStackView.addArrangedSubview(rowStackView)
     }
 
 }

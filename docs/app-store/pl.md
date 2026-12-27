@@ -83,6 +83,7 @@ Control działa teraz po polsku i w dziesięciu innych językach.
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | 7 dni na próbę | Narzędzia PRO i looki filmowe przez 7 dni |
 | monthly | PRO co miesiąc | Wszystkie narzędzia PRO i looki filmowe |
 | yearly | PRO co rok | Wszystkie narzędzia PRO i looki filmowe |
 | lifetime | PRO na zawsze | Narzędzia PRO i looki filmowe, płacisz raz |

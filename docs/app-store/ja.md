@@ -83,6 +83,7 @@ Controlは、日本語を含む11言語に新たに対応しました。
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | 7日間お試し | すべてのPROコントロールとフィルムルックが7日間使えます |
 | monthly | PRO 1か月 | すべてのPROコントロールとフィルムルック |
 | yearly | PRO 1年 | すべてのPROコントロールとフィルムルック |
 | lifetime | PRO 買い切り | すべてのPROコントロールとフィルムルック。支払いは1回のみ |

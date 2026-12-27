@@ -67,3 +67,11 @@
 Показати носієві мови:
 
 - «Por principio.» (8)
+
+## Пробний період (тріал)
+
+Окремий рецензент прочитав п'ять рядків: `Paywall.startTrial`, `trial`, `noSubscription`, `legalTrial`, `trialEndedSubtitle`.
+
+Зауважень немає. Найменш певний: `Paywall.legalTrial`, запасний варіант «volverán a bloquearse».
+
+Покупка в App Store Connect, окремий рецензент. Опис покупки: було «Controles PRO y looks de película por 7 días», стало «7 días con todo PRO y sus looks de película»: «por» менш звичне в Іспанії, загубилось «todos».

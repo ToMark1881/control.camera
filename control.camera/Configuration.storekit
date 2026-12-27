@@ -18,6 +18,21 @@
       "productID" : "tomark.controlcamera.pro.lifetime",
       "referenceName" : "PRO Lifetime",
       "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0.00",
+      "familyShareable" : false,
+      "internalID" : "A1B2C3D4-0001-0000-0000-000000000002",
+      "localizations" : [
+        {
+          "description" : "All PRO controls and film looks for 7 days",
+          "displayName" : "7-day Trial",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "tomark.controlcamera.pro.trial.7days",
+      "referenceName" : "7-day Trial",
+      "type" : "NonConsumable"
     }
   ],
   "settings" : {

@@ -83,6 +83,7 @@ Control 新增了包括繁體中文在內的 11 種語言。
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | 7 天試用 | 所有 PRO 控制項目和底片風格，可使用 7 天 |
 | monthly | PRO 月訂閱 | 所有 PRO 控制項目和底片風格 |
 | yearly | PRO 年訂閱 | 所有 PRO 控制項目和底片風格 |
 | lifetime | PRO 永久版 | 所有 PRO 控制項目和底片風格，只需付款一次 |

@@ -54,3 +54,16 @@
 Показати носієві мови:
 
 - «Solo i controlli che ti servono.» (1)
+
+## Пробний період (тріал)
+
+Окремий рецензент прочитав п'ять рядків: `Paywall.startTrial`, `trial`, `noSubscription`, `legalTrial`, `trialEndedSubtitle`.
+
+| Ключ | Було | Запропоновано | Чому | Джерело | Рішення |
+| --- | --- | --- | --- | --- | --- |
+| `Paywall.legalTrial` | si bloccano di nuovo | saranno di nuovo bloccati | читається як «зависають» | treccani.it/vocabolario/bloccare | прийнято |
+| `Paywall.trialEndedSubtitle` | restano a te | restano tuoi | калька з англійської | редакторське | прийнято |
+
+Найменш певний: `Paywall.trialEndedSubtitle`.
+
+Покупка в App Store Connect, окремий рецензент. Зауважень до назви й опису покупки немає.

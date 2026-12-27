@@ -83,6 +83,7 @@ Control ora è disponibile anche in italiano e in altre dieci lingue.
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | Prova di 7 giorni | Controlli PRO e look pellicola per 7 giorni |
 | monthly | PRO mensile | Tutti i controlli PRO e i look pellicola |
 | yearly | PRO annuale | Tutti i controlli PRO e i look pellicola |
 | lifetime | PRO a vita | Controlli PRO e look pellicola, una tantum |

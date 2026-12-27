@@ -83,6 +83,7 @@ Control est maintenant disponible en français et dans dix autres langues.
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | Essai de 7 jours | Commandes PRO et rendus film pendant 7 jours |
 | monthly | PRO mensuel | Tous les rendus film et commandes PRO |
 | yearly | PRO annuel | Tous les rendus film et commandes PRO |
 | lifetime | PRO à vie | Commandes PRO et rendus film, achat unique |

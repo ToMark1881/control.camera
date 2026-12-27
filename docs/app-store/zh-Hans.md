@@ -83,6 +83,7 @@ Control 新增了包括简体中文在内的 11 种语言。
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | 7 天试用 | 7 天内可使用所有 PRO 控件和胶片风格 |
 | monthly | PRO 月度订阅 | 所有 PRO 控件和胶片风格 |
 | yearly | PRO 年度订阅 | 所有 PRO 控件和胶片风格 |
 | lifetime | PRO 永久版 | 所有 PRO 控件和胶片风格，一次付清 |

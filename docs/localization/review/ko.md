@@ -66,3 +66,17 @@
 - «눈앞에» (1)
 - «바로 그» (5)
 - Стрічка «끔» (8)
+
+## Пробний період (тріал)
+
+Окремий рецензент прочитав п'ять рядків: `Paywall.startTrial`, `trial`, `noSubscription`, `legalTrial`, `trialEndedSubtitle`.
+
+| Ключ | Було | Запропоновано | Чому | Джерело | Рішення |
+| --- | --- | --- | --- | --- | --- |
+| `Paywall.trial` | 7일 체험 | 7일 무료 체험 | така назва в правилах App Store | developer.apple.com/kr/app-store/review/guidelines, 3.1.1 | прийнято |
+| `Paywall.legalTrial` | 일회성 %3$@ | 일회성 구입 %3$@ | не сказано, що саме одноразове | Paywall.buyOnce | прийнято |
+| `Paywall.trialEndedSubtitle` | 7일 체험 | 7일 무료 체험 | одна назва всюди | те саме | прийнято |
+
+Найменш певний: `Paywall.legalTrial`, речення з цінами.
+
+Покупка в App Store Connect, окремий рецензент. Зауважень до назви й опису покупки немає.

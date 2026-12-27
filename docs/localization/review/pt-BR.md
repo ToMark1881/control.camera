@@ -69,3 +69,16 @@
 
 - «De propósito.» (8)
 - «Controle» (1): може читатися як «перевіряти»
+
+## Пробний період (тріал)
+
+Окремий рецензент прочитав п'ять рядків: `Paywall.startTrial`, `trial`, `noSubscription`, `legalTrial`, `trialEndedSubtitle`.
+
+| Ключ | Було | Запропоновано | Чому | Джерело | Рішення |
+| --- | --- | --- | --- | --- | --- |
+| `Paywall.legalTrial` | são bloqueados de novo | voltam a ser bloqueados | природніше, як у trialEndedSubtitle | редакторське | прийнято |
+| `Paywall.startTrial` | Testar o PRO grátis por 7 dias | Testar PRO grátis por 7 dias | кнопки без артикля | Paywall.unlockMonthly | прийнято |
+
+Лишили «teste», хоча iOS має «avaliação»: це слово означає ще й відгук. Найменш певний: `Paywall.trial`.
+
+Покупка в App Store Connect, окремий рецензент. Зауважень до назви й опису покупки немає.

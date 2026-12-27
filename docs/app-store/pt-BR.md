@@ -83,6 +83,7 @@ O Control agora está em português e em outros dez idiomas.
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | Teste de 7 dias | Controles PRO e looks de filme por 7 dias |
 | monthly | PRO mensal | Todos os controles PRO e looks de filme |
 | yearly | PRO anual | Todos os controles PRO e looks de filme |
 | lifetime | PRO vitalício | Todos os controles PRO e looks, compra única |

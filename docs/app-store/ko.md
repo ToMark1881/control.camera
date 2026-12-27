@@ -83,6 +83,7 @@ PRO는 월간 또는 연간 구독이나 한 번만 결제하는 평생 이용�
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | 7일 무료 체험 | 7일 동안 모든 PRO 컨트롤과 필름 룩 사용 |
 | monthly | PRO 1개월 | 모든 PRO 컨트롤과 필름 룩 |
 | yearly | PRO 1년 | 모든 PRO 컨트롤과 필름 룩 |
 | lifetime | PRO 평생 | 모든 PRO 컨트롤과 필름 룩, 한 번만 결제 |

@@ -12,6 +12,10 @@ protocol OnboardingService {
 
     /// The paywall offered once after the first captured photo
     var isFirstPhotoPaywallShown: Bool { get set }
+
+    /// The trial was active on this iPhone, and the paywall
+    /// about its end has not been shown yet
+    var isTrialEndPaywallPending: Bool { get set }
     
     func mark()
     func reset()
@@ -22,6 +26,7 @@ class OnboardingServiceImplementation: OnboardingService {
     enum Constants {
         static let onboardingKey = "onboardingKey"
         static let firstPhotoPaywallKey = "firstPhotoPaywallKey"
+        static let trialEndPaywallKey = "trialEndPaywallKey"
     }
     
     var isOnboarded: Bool {
@@ -37,6 +42,15 @@ class OnboardingServiceImplementation: OnboardingService {
         }
     }
 
+    var isTrialEndPaywallPending: Bool {
+        get {
+            return UserDefaults.standard.bool(forKey: Constants.trialEndPaywallKey)
+        }
+        set {
+            UserDefaults.standard.setValue(newValue, forKey: Constants.trialEndPaywallKey)
+        }
+    }
+
     func mark() {
         UserDefaults.standard.setValue(true, forKey: Constants.onboardingKey)
     }
@@ -44,6 +58,7 @@ class OnboardingServiceImplementation: OnboardingService {
     func reset() {
         UserDefaults.standard.removeObject(forKey: Constants.onboardingKey)
         UserDefaults.standard.removeObject(forKey: Constants.firstPhotoPaywallKey)
+        UserDefaults.standard.removeObject(forKey: Constants.trialEndPaywallKey)
     }
     
 }
