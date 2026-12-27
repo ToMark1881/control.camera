@@ -35,8 +35,11 @@ Search Console Sharp, перевірка живого сайту, підказк
 > sitemap прочитано (4 сторінки), індексацію головної й `/press/` запрошено, Rich Results Test без помилок. Лишився імпорт у Bing.
 > Статті 1 і 5 та список `/learn/` на сайті, індексацію запрошено 27.12.2026. Стаття 2 написана під запит «how to turn off iphone photo processing»
 > (у підказках Google він сильніший за «look overprocessed»); факти з довідки Apple для iOS 27, WWDC21 і DPReview,
-> різницю між Control і Камерою Apple підтверджено парою знімків на iPhone 27.12.2026. Після викладки запросити її індексацію.
+> різницю між Control і Камерою Apple підтверджено парою знімків на iPhone 27.12.2026. На сайті, індексацію запрошено 27.12.2026.
 > Бажано додати справжню пару фото: Камера Apple і Control, та сама сцена.
+> Стаття 3 написана: `/learn/halation-vs-bloom/`, заголовок під «what is halation» (варіантів більше, ніж у «halation vs bloom»).
+> Кроки в Control перевірено на iPhone 27.12.2026. Після викладки
+> запросити індексацію. На iPhone 18 Pro і Duo halation дає сама «Камера» (Texture, Film), у статті про це сказано першим.
 > `hreflang` додаємо разом із перекладами.
 > Сторінки тепер правимо у `website-src/pages/`, потім `python3 website-src/build.py`. HTML у `website/` руками не міняємо, крім `404.html`.
 
@@ -67,7 +70,7 @@ the rest of your library». Це вже неправда. Новий текст 
 | --- | --- | --- | --- | --- |
 | 1 | How to change shutter speed on iPhone | той самий запит окремо для iPhone 13, 14, 15, 16, 17, 18; DE `iphone belichtungszeit einstellen`; JA `iphone シャッタースピード 変更` | MacRumors, MacPaw, Apple; багато лише про 18 Pro | витримка в нас безкоштовна, намір найближчий до встановлення |
 | 2 | How to turn off iPhone photo processing: what works | `turn off iphone photo processing`, `iphone 16 turn off photo processing` | переважно старі форуми 2022–2023 | найслабша видача з перевірених |
-| 3 | Halation vs bloom: what makes lights glow | `what is halation`, `halation vs bloom` | VSCO, Darkroom, Dehancer | живе демо на сайті, симуляція променів із ролика 2 |
+| 3 | What is halation, and how is bloom different? | `what is halation`, `halation vs bloom` | VSCO, Darkroom, Dehancer | живе демо на сайті, симуляція променів із ролика 2 |
 | 4 | Film grain vs digital noise | `film grain vs noise`, `iso vs film grain` | RedShark, PetaPixel, форуми | симуляція зерна з ролика 1 |
 
 ### Друга хвиля (лютий–березень), порядок змінюємо за даними Search Console

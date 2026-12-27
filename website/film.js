@@ -1,4 +1,4 @@
-// The live photos of the site: the home page (site.js) and the film article (learn-film.js). The colour math is a port of the app's
+// The live photos of the site: the home page (site.js) and two articles (learn-film.js, learn-glow.js). The colour math is a port of the app's
 // pipeline (PipelineKernels.ci.metal, CameraPipelineService.swift): the same film cubes, bloom, halation and grain.
 // Shutter shake, defocus and white balance happen in the camera, not in that pipeline, so here they are imitated.
 const $ = id => document.getElementById(id);
@@ -69,12 +69,13 @@ let filmsOnce;
 const filmsImg = () => filmsOnce ||= (async () => { const i = new Image(); i.src = "/img/films.webp"; await i.decode(); return i; })();
 
 // Draws `img` on `canvas` with the given settings. Without WebGL the plain photo stays on screen.
-async function renderer(img, canvas) {
+// `zoom`: how many times the photo is enlarged, for a close-up of a bigger one. The glow grows with it.
+async function renderer(img, canvas, zoom = 1) {
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
   if (!gl) throw new Error("no WebGL");
   await img.decode();   // the photo first: on a slow network the films would compete with it
   const films = await filmsImg();
-  const W = canvas.width = img.naturalWidth, H = canvas.height = img.naturalHeight, S = Math.min(W, H) / 1500;
+  const W = canvas.width = img.naturalWidth, H = canvas.height = img.naturalHeight, S = Math.min(W, H) / 1500 * zoom;
 
   const program = src => {
     const p = gl.createProgram();

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What is halation? Halation vs bloom in photos</title>
+<meta name="description" content="Halation is a red glow around lights on film. Bloom is a soft glow in the light’s own color. See how each one appears and how to get them on iPhone.">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="og:image" content="https://controlcamera.app/img/glow.jpg">
+<meta property="og:image:alt" content="The same glowing ring twice: with a red glow, halation, and with a soft white glow, bloom">
+<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+{{head}}
+<script src="/film.js" defer></script>
+<script src="/learn-glow.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="Home" width="40" height="40"><span>control.camera</span></a>
+</header>
+
+<main class="wrap doc">
+<article>
+<p class="hint"><a href="/learn/">Guides</a></p>
+<h1>What is halation, and how is bloom different?</h1>
+<p class="lead">Halation is a red or orange glow around bright lights on color film. The light goes through the film, bounces off the back and hits the layer that records red. Bloom is a soft glow in the color of the light itself. It starts earlier: in fog, in a filter or in the lens.</p>
+<p class="hint">By <a href="/press/">Vladyslav Vdovychenko</a>, developer of Control. Updated {{updated}}.</p>
+
+<figure class="shot">
+  <img src="/img/glow-three.webp" width="1200" height="800" fetchpriority="high" alt="Three close-ups of a glowing ring on a street decoration: with no glow, with a red glow around it, and with a soft white glow">
+  <figcaption class="hint">Left: no glow. Middle: halation. Right: bloom. This is our own phone photo. We removed the glow it had and added each one in software at full strength, so that the difference is easy to see.</figcaption>
+</figure>
+
+<h2 id="difference">Halation vs bloom</h2>
+<table>
+  <thead><tr><td></td><th scope="col">Halation</th><th scope="col">Bloom</th></tr></thead>
+  <tbody>
+    <tr><td>Color</td><td>Red or orange, even around a yellow lamp</td><td>The color of the lamp, only softer</td></tr>
+    <tr><td>Where it starts</td><td>Inside the film</td><td>In front of the film or sensor</td></tr>
+    <tr><td>Where you see it</td><td>On the dark side of a bright edge</td><td>Around the light, like a haze</td></tr>
+    <tr><td>Which cameras</td><td>Film cameras. In a digital photo it is added in software</td><td>Any camera, and your eyes too</td></tr>
+    <tr><td>Mood</td><td>Warm, a little rough, like an old movie</td><td>Soft and dreamy</td></tr>
+  </tbody>
+</table>
+<p>The two often come together. A film photo of a street lamp in fog has both.</p>
+
+<h2 id="how">Why the glow is red</h2>
+<p>Color film is a stack of thin layers. The top one records blue, the next green, the lowest red. Under them is a clear plastic base. Choose a film and see where the light goes.</p>
+<figure class="sim" id="filmCut">
+  <svg viewBox="0 0 400 428" role="img" aria-label="Color film from the side, with the light of a lamp coming from above, and below it the glow on the photo" fill="none">
+    <defs><radialGradient id="filmGlow" gradientUnits="userSpaceOnUse" cx="250" cy="314" r="150">
+      <stop offset="0" stop-color="rgb(97,19,3)"/>
+      <stop offset="0.0333" stop-color="rgb(97,19,3)"/>
+      <stop offset="0.0667" stop-color="rgb(96,18,3)"/>
+      <stop offset="0.1" stop-color="rgb(95,18,3)"/>
+      <stop offset="0.1333" stop-color="rgb(94,18,3)"/>
+      <stop offset="0.1667" stop-color="rgb(92,17,3)"/>
+      <stop offset="0.2" stop-color="rgb(91,17,3)"/>
+      <stop offset="0.2333" stop-color="rgb(89,16,3)"/>
+      <stop offset="0.2667" stop-color="rgb(87,16,3)"/>
+      <stop offset="0.3" stop-color="rgb(86,15,3)"/>
+      <stop offset="0.3333" stop-color="rgb(85,15,3)"/>
+      <stop offset="0.3667" stop-color="rgb(85,15,3)"/>
+      <stop offset="0.4" stop-color="rgb(86,15,3)"/>
+      <stop offset="0.4333" stop-color="rgb(88,16,3)"/>
+      <stop offset="0.4667" stop-color="rgb(92,17,3)"/>
+      <stop offset="0.5" stop-color="rgb(98,19,3)"/>
+      <stop offset="0.5333" stop-color="rgb(108,22,4)"/>
+      <stop offset="0.5667" stop-color="rgb(123,27,6)"/>
+      <stop offset="0.6" stop-color="rgb(148,36,9)"/>
+      <stop offset="0.6333" stop-color="rgb(207,61,21)"/>
+      <stop offset="0.6667" stop-color="rgb(201,59,20)"/>
+      <stop offset="0.7" stop-color="rgb(196,56,19)"/>
+      <stop offset="0.7333" stop-color="rgb(190,53,17)"/>
+      <stop offset="0.7667" stop-color="rgb(184,50,16)"/>
+      <stop offset="0.8" stop-color="rgb(179,48,15)"/>
+      <stop offset="0.8333" stop-color="rgb(173,45,14)"/>
+      <stop offset="0.8667" stop-color="rgb(167,43,13)"/>
+      <stop offset="0.9" stop-color="rgb(162,41,12)"/>
+      <stop offset="0.9333" stop-color="rgb(156,39,11)"/>
+      <stop offset="0.9667" stop-color="rgb(151,37,10)"/>
+      <stop offset="1" stop-color="rgb(146,35,9)"/>
+    </radialGradient></defs>
+    <path id="filmBeam" d="M250 0V119" stroke="#fff3d6" stroke-width="5"/>
+    <g id="filmMist" hidden><rect x="100" y="34" width="300" height="10" rx="3" fill="#8b949c"/><text x="0" y="44">Mist filter</text></g>
+    <rect x="100" y="74" width="300" height="18" fill="#22386b"/>
+    <rect x="100" y="92" width="300" height="18" fill="#215232"/>
+    <rect x="100" y="110" width="300" height="18" fill="#6b2222"/>
+    <rect x="100" y="128" width="300" height="42" fill="#2c3338"/>
+    <g id="filmBack" hidden><rect x="100" y="170" width="300" height="14" fill="#000" stroke="#777"/><text x="0" y="182">Dark back</text></g>
+    <text x="0" y="16">Lamp light</text><text x="0" y="88">Blue layer</text><text x="0" y="106">Green layer</text><text x="0" y="124">Red layer</text><text x="0" y="154">Clear base</text><text x="0" y="319">Your photo</text>
+    <g id="filmRays" stroke="#fff3d6" stroke-width="1.5"><path d="M250 119L184.7 170"/><path d="M184.7 170L119.4 119"/><circle cx="119.4" cy="119" r="3.5" fill="#ff5a4a" stroke="none"/><path d="M250 119L193.4 170"/><path d="M193.4 170L136.7 119"/><circle cx="136.7" cy="119" r="3.5" fill="#ff5a4a" stroke="none"/><path d="M250 119L200.7 170"/><path d="M200.7 170L151.5 119"/><circle cx="151.5" cy="119" r="3.5" fill="#ff5a4a" stroke="none"/><path d="M250 119L224.0 170"/><path d="M250 119L239.2 170"/><path d="M250 119L260.8 170"/><path d="M250 119L276.0 170"/><path d="M250 119L299.3 170"/><path d="M299.3 170L348.5 119"/><circle cx="348.5" cy="119" r="3.5" fill="#ff5a4a" stroke="none"/><path d="M250 119L306.6 170"/><path d="M306.6 170L363.3 119"/><circle cx="363.3" cy="119" r="3.5" fill="#ff5a4a" stroke="none"/><path d="M250 119L315.3 170"/><path d="M315.3 170L380.6 119"/><circle cx="380.6" cy="119" r="3.5" fill="#ff5a4a" stroke="none"/></g>
+    <rect x="100" y="204" width="300" height="220" rx="12" fill="url(#filmGlow)"/>
+    <circle cx="250" cy="314" r="8" fill="#fff3d6"/>
+  </svg>
+  <div id="filmUi" hidden>
+    <div class="chips" id="filmModes" role="group" aria-label="What the light goes through">
+      <button type="button" value="clear">Clear back</button>
+      <button type="button" value="dark">Dark back</button>
+      <button type="button" value="mist">Mist filter</button>
+    </div>
+    <label for="filmBright">Lamp brightness <output id="filmBrightOut" for="filmBright"></output></label>
+    <input type="range" id="filmBright" min="1" max="10" value="5">
+    <p id="filmSays" aria-live="polite"></p>
+  </div>
+  <figcaption class="hint">Our simulation. The angles are real, but the layers are drawn much thicker than they are.</figcaption>
+</figure>
+<p>The light spreads a little inside the film. Rays that go almost straight down leave through the back. Rays at a slant of more than about 42 degrees cannot get out: they <a href="https://en.wikipedia.org/wiki/Total_internal_reflection">reflect completely</a> and come back some distance away from the lamp. The first layer they meet is the red one.</p>
+<p>That distance is tiny. For a film base 0.13 mm thick we get about a quarter of a millimeter, less than 1% of the width of a 35 mm frame. On smaller film the same ring takes up more of the picture, so the glow looks bigger.</p>
+<p>Film makers call halation <a href="https://www.kodak.com/en/motion/page/glossary-of-motion-picture-terms/">a defect</a> and put <a href="https://en.wikipedia.org/wiki/Anti-halation_backing">a dark layer</a> into the film to absorb the light. That is why most film photos show only a thin red edge, and film without this layer glows strongly. On black and white film the glow is there too, but it has no color.</p>
+
+<h2 id="see">Try both on a photo</h2>
+<p>Look at the glowing ring on top. Its center is almost white, so the bloom around it is almost white too. Halation around the same ring is red.</p>
+<figure class="sim" id="glow">
+  <div class="photo">
+    <img id="glowImg" src="/img/bulb.webp" width="900" height="1200" loading="lazy" alt="Close-up of a big red street decoration with a glowing ring on top, against a dark wall">
+    <canvas id="glowCv" aria-hidden="true"></canvas>
+  </div>
+  <div id="glowUi" hidden>
+    <div class="chips" id="glowSets" role="group" aria-label="Type of glow">
+      <button type="button" value="0 0 6">None</button>
+      <button type="button" value="7 0 6">Halation</button>
+      <button type="button" value="0 7 6">Bloom</button>
+      <button type="button" value="5 3 6">Both</button>
+    </div>
+    <label for="glowHalation">Halation <output id="glowHalationOut" for="glowHalation"></output></label>
+    <input type="range" id="glowHalation" min="0" max="10" value="0">
+    <label for="glowBloom">Bloom <output id="glowBloomOut" for="glowBloom"></output></label>
+    <input type="range" id="glowBloom" min="0" max="10" value="0">
+    <label for="glowLevel">Bloom Level <output id="glowLevelOut" for="glowLevel"></output></label>
+    <input type="range" id="glowLevel" min="0" max="10" value="6">
+  </div>
+  <figcaption class="hint">The same formulas as in our app, Control. Bloom Level sets how much of the photo glows: at a low level only the brightest spots do.</figcaption>
+</figure>
+
+<h2 id="lights">Which lights glow best</h2>
+<ul>
+  <li><b>Warm lamps.</b> Old bulbs, red neon and candles have a lot of red in their light, so they give strong halation. <a href="https://blog.dehancer.com/articles/halation/">Around LED lamps</a> it can be hard to see.</li>
+  <li><b>A dark background.</b> Red on black is easy to notice. Against a white wall the same glow disappears.</li>
+  <li><b>Hard bright edges.</b> It is not only for the night. A window from inside a dark room, or sun on metal, works too.</li>
+  <li><b>Small lights for bloom.</b> One lamp in fog looks better than a whole bright sky, which turns the photo gray.</li>
+</ul>
+
+<h2 id="iphone">How to get the glow on iPhone</h2>
+<h3>iPhone 18 Pro and iPhone Duo</h3>
+<p>The Camera app has a film texture that <a href="https://daringfireball.net/2026/09/the_iphones_18_pro">adds halation</a>, and no other app is needed.</p>
+<ol>
+  <li>In Camera, tap the button with six dots, then Styles.</li>
+  <li>Swipe to a style and tap Customize.</li>
+  <li>Tap Texture and choose Film.</li>
+  <li>Start with the slider near 50. At 100 the red edges can be too strong.</li>
+</ol>
+<p>The same list has a texture called Glow. You can change both later in Photos, if the photo was taken in <a href="https://support.apple.com/guide/iphone/edit-photos-and-videos-iphb08064d57/ios">High Efficiency format</a>.</p>
+<h3>Bloom on any iPhone, without an app</h3>
+<ul>
+  <li><b>Fog, rain or steam.</b> Put the lamp behind it, and the glow is already there.</li>
+  <li><b>A mist filter.</b> A clip-on filter with <a href="https://www.adorama.com/alc/what-are-mist-filters-and-how-do-you-use-them-for-photography-and-videography/">tiny particles in the glass</a> makes bright spots glow. Start with a weak one, 1/8 or 1/4.</li>
+  <li><b>Your breath on the lens.</b> It gives a few seconds of soft haze. Wait until it starts to clear, then shoot.</li>
+</ul>
+<h3>Both glows on other iPhones</h3>
+<p>For halation you need an app that adds it. As of iOS 27, Adjust in Photos has no slider for it. We make Control, and there Halation, Bloom and Bloom Level are three dials. All three are part of PRO.</p>
+<ol>
+  <li>On the camera screen, tap the photo next to the shutter button to open Library. Open a photo with a lamp in it and tap Edit.</li>
+  <li>Swipe to the Halation dial and turn it to 3.</li>
+  <li>If too little glows, turn Bloom Level up. It works for both glows.</li>
+  <li>Add Bloom last, 1 or 2. It makes the red softer and lighter.</li>
+</ol>
+<p>In Control halation is a soft red haze and not an exact ring as in the drawing above. If you want the colors and grain of film as well, see <a href="/learn/iphone-photos-look-like-film/">how to make iPhone photos look like film</a>.</p>
+
+<h2 id="not">Glows that are something else</h2>
+<ul>
+  <li><b>Lens flare.</b> Spots or streaks far from the lamp, often green on iPhone. The light <a href="https://en.wikipedia.org/wiki/Lens_flare">bounces between the pieces of glass</a> in the lens.</li>
+  <li><b>Purple fringe.</b> A thin purple line around branches against a bright sky. The lens does not <a href="https://en.wikipedia.org/wiki/Purple_fringing">focus all colors</a> in the same place.</li>
+  <li><b>A long smear across the lamp.</b> Usually a fingerprint. Wipe the lens and take the photo again.</li>
+</ul>
+
+<h2 id="mistakes">How not to overdo it</h2>
+<ul>
+  <li><b>Watch the faces.</b> If skin next to a lamp turns pink, lower halation.</li>
+  <li><b>Watch the black.</b> If the night sky turns gray, there is too much bloom.</li>
+  <li><b>Set the light first.</b> Change the exposure before you add a glow, because a brighter photo glows more.</li>
+</ul>
+
+<h2 id="try">Try it tonight</h2>
+<p>Find a street lamp and cover it with your thumb. If the glow around it disappears, it was inside your eye. If some of it stays, the air is hazy, and your camera will see it too.</p>
+<p><a class="badge" href="{{store}}"><img src="/img/app-store-white.svg" width="168" height="56" loading="lazy" alt="Download Control on the App Store"></a></p>
+<p class="hint">Control is free to download. Halation, bloom, grain and film looks are part of PRO.</p>
+<p>Next: <a href="/learn/iphone-photos-look-like-film/">how to make iPhone photos look like film</a>, or <a href="/learn/iphone-shutter-speed/">how to change shutter speed on iPhone</a>.</p>
+</article>
+</main>
+
+{{footer}}
+</body>
+</html>
