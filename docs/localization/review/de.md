@@ -92,3 +92,11 @@
 Не міняти на «Probeabo», як в iOS: це пробна підписка, а в нас її немає. Найменш певний: `Paywall.trial` «7 Tage testen», запасний варіант «7-Tage-Test».
 
 Покупка в App Store Connect, окремий рецензент. Зауважень до назви й опису покупки немає.
+
+## What's New 1.2.1
+
+Окремий рецензент, не носій мови. Внесені правки:
+
+- «Teste alles aus PRO 7 Tage lang kostenlos.» → «Teste 7 Tage lang kostenlos alles aus PRO.»
+- «Drehe einen beliebigen Regler mit dem PRO-Symbol» → «Dreh an einem beliebigen Regler mit PRO-Symbol»
+- «Du kannst den Test einmal nutzen.» → «Du kannst den Testzeitraum nur einmal nutzen.»

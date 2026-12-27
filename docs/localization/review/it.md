@@ -67,3 +67,11 @@
 Найменш певний: `Paywall.trialEndedSubtitle`.
 
 Покупка в App Store Connect, окремий рецензент. Зауважень до назви й опису покупки немає.
+
+## What's New 1.2.1
+
+Окремий рецензент, не носій мови. Внесені правки:
+
+- «Prova tutto PRO gratis per 7 giorni.» → «Prova tutto quello che offre PRO, gratis per 7 giorni.»
+- «PRO sarà di nuovo bloccato, ma le foto e i preset restano tuoi.» → «Poi PRO si blocca di nuovo, ma le tue foto e i tuoi preset restano.»
+- «gira una ghiera» → «gira una qualsiasi ghiera»

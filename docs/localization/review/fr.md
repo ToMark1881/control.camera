@@ -87,3 +87,11 @@
 Найменш певний: `Paywall.startTrial`: на кнопці іменник, а не інфінітив, бо правильний інфінітив не вміщається.
 
 Покупка в App Store Connect, окремий рецензент. Зауважень до назви й опису покупки немає.
+
+## What's New 1.2.1
+
+Окремий рецензент, не носій мови. Внесені правки:
+
+- «Essayez tout PRO gratuitement pendant 7 jours.» → «Essayez gratuitement toutes les fonctions PRO pendant 7 jours.»
+- «« Essai PRO gratuit de 7 jours »» → «« Essai PRO gratuit de 7 jours »»
+- «L’essai est utilisable une seule fois.» → «Vous ne pouvez utiliser l’essai qu’une seule fois.»

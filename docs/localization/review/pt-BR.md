@@ -82,3 +82,10 @@
 Лишили «teste», хоча iOS має «avaliação»: це слово означає ще й відгук. Найменш певний: `Paywall.trial`.
 
 Покупка в App Store Connect, окремий рецензент. Зауважень до назви й опису покупки немає.
+
+## What's New 1.2.1
+
+Окремий рецензент, не носій мови. Внесені правки:
+
+- «Você tem todos os controles PRO, os seis looks de filme e a captura em» → «Você tem acesso a todos os controles PRO, aos seis looks de filme e à captura em»
+- «volta a ser bloqueado, e suas fotos» → «volta a ficar bloqueado, mas suas fotos»

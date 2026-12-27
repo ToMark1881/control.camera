@@ -86,3 +86,11 @@
 Найменш певний: `Paywall.startTrial`.
 
 Покупка в App Store Connect, окремий рецензент. Зауважень до назви й опису покупки немає.
+
+## What's New 1.2.1
+
+Окремий рецензент, не носій мови. Внесені правки:
+
+- «Masz wszystkie narzędzia PRO» → «Dostajesz wszystkie narzędzia PRO»
+- «PRO zostanie wtedy znów zablokowane» → «PRO znów się wtedy zablokuje»
+- «można skorzystać raz» → «można skorzystać tylko raz»

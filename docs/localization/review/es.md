@@ -75,3 +75,9 @@
 Зауважень немає. Найменш певний: `Paywall.legalTrial`, запасний варіант «volverán a bloquearse».
 
 Покупка в App Store Connect, окремий рецензент. Опис покупки: було «Controles PRO y looks de película por 7 días», стало «7 días con todo PRO y sus looks de película»: «por» менш звичне в Іспанії, загубилось «todos».
+
+## What's New 1.2.1
+
+Окремий рецензент, не носій мови. Внесені правки:
+
+- «Prueba todo lo que incluye PRO gratis durante 7 días.» → «Prueba gratis durante 7 días todo lo que incluye PRO.»

@@ -1,4 +1,4 @@
-# Тексти App Store, версія 1.2
+# Тексти App Store, версія 1.2.1
 
 Один файл на мову. Перевірка лімітів, назв плівок, посилань і чужих торгових марок: `python3 -B tools/l10n.py store`.
 Англійський файл є джерелом: змінився він, треба оновити решту.
@@ -102,14 +102,14 @@ A free 7-day trial of PRO. Non-consumable at price 0, not a subscription. It doe
 Where to find it: Library > any photo > Edit > swipe to the dials > turn a dial with the PRO badge, for example Bloom. The button "Try PRO free for 7 days" opens the purchase. The text below the button gives the length of the trial, what locks after it and the prices of the paid plans.
 ```
 
-## App Review Notes для версії з тріалом (англійською)
+## App Review Notes для 1.2.1 (англійською)
 
 ```
 Control is a still photo camera with a photo editor. No account or sign-in is needed. Please test the camera on a real iPhone, because it is not available in the simulator.
 
 On first launch, tap "Give camera permission" and "Give gallery permission", then "Go to Camera". Please allow full access to photos, because Library and the editor show only the photos that the app can read. Photos are saved to the photo library.
 
-New in this version, a free 7-day trial of PRO:
+New in 1.2.1, a free 7-day trial of PRO:
 - It is the non-consumable in-app purchase "7-day Trial" (tomark.controlcamera.pro.trial.7days) at price 0. It is not a subscription, it does not turn into one, and nothing is charged when it ends.
 - To find it, open any photo in Library, tap Edit, swipe to the dials and turn a dial with the PRO badge, for example Bloom. The PRO sheet opens with the button "Try PRO free for 7 days". The text below the button says how long the trial lasts, what locks again after it and what PRO costs then. "All plans" shows the trial next to the three paid plans.
 - The trial unlocks the same PRO controls and film looks as the paid plans. The PRO badges disappear as soon as it starts.
