@@ -36,6 +36,8 @@ final class ShootPageView: UIView {
 
     /// The user tapped a setting of the strip
     var onSelect: ((ControlType) -> Void)?
+    /// The user tapped the days left of the trial
+    var onTrialTap: (() -> Void)?
     /// The user tapped the page outside the strip, the point is in the page coordinates
     var onFrameTap: ((CGPoint) -> Void)?
     /// The same for a long press
@@ -254,7 +256,11 @@ private extension ShootPageView {
         itemViews = props.map { props in
             let itemView = ShootSettingItemView(type: props.type)
             itemView.addAction(UIAction { [weak self] _ in
-                self?.onSelect?(props.type)
+                if let type = props.type {
+                    self?.onSelect?(type)
+                } else {
+                    self?.onTrialTap?()
+                }
             }, for: .touchUpInside)
 
             return itemView
@@ -289,7 +295,7 @@ private final class ShootSettingItemView: UIControl {
         static let highlightedAlpha: CGFloat = 0.4
     }
 
-    let type: ControlType
+    let type: ControlType?
 
     // MARK: - UI Elements
 
@@ -303,7 +309,7 @@ private final class ShootSettingItemView: UIControl {
         }
     }
 
-    init(type: ControlType) {
+    init(type: ControlType?) {
         self.type = type
         super.init(frame: .zero)
 

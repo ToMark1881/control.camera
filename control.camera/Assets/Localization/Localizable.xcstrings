@@ -235,6 +235,204 @@
         }
       }
     },
+    "Camera.trialDaysLeft" : {
+      "comment" : "Camera, first item of the strip with the settings, under the word PRO, only during the free 7-day trial. How many days of the trial are left, 1 to 7. A tap opens the paid plans. Up to 20 characters, CJK 10 with the number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Noch %lld Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Noch %lld Tage"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day left"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days left"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Queda %lld día"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Quedan %lld días"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld jour restant"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld jours restants"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ancora %lld giorno"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ancora %lld giorni"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残り%lld日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일 남음"
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zostały %lld dni"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zostało %lld dni"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Został %lld dzień"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zostało %lld dnia"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Resta %lld dia"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Restam %lld dias"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Залишилося %lld дні"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Залишилося %lld днів"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Залишився %lld день"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Залишилося %lld дня"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩余 %lld 天"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩餘 %lld 天"
+          }
+        }
+      }
+    },
     "Common.cancel" : {
       "comment" : "Button that closes without changes: the sheets of the photo editor and the bar over the keyboard.",
       "extractionState" : "manual",
@@ -17361,6 +17559,204 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "7 天試用"
+          }
+        }
+      }
+    },
+    "Paywall.trialActiveSubtitle" : {
+      "comment" : "Under the title of the paywall that the user opens during the free 7-day trial. How many days are left, 1 to 7. The paid plans are below. The last sentence warns that a plan bought now is charged and starts now, the days left are not added to it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dein PRO-Test läuft noch %lld Tag. Wähle einen Tarif, um die PRO-Regler und Filmlooks zu behalten. Der Tarif beginnt sofort, nicht erst nach dem Test."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dein PRO-Test läuft noch %lld Tage. Wähle einen Tarif, um die PRO-Regler und Filmlooks zu behalten. Der Tarif beginnt sofort, nicht erst nach dem Test."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You have %lld day left in your PRO trial. Choose a plan to keep the PRO controls and film looks. The plan starts right away, not after the trial."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You have %lld days left in your PRO trial. Choose a plan to keep the PRO controls and film looks. The plan starts right away, not after the trial."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Te queda %lld día de prueba de PRO. Elige un plan para conservar los controles PRO y los looks de película. El plan empieza de inmediato, no al terminar la prueba."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Te quedan %lld días de prueba de PRO. Elige un plan para conservar los controles PRO y los looks de película. El plan empieza de inmediato, no al terminar la prueba."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Il vous reste %lld jour d’essai PRO. Choisissez une formule pour conserver les commandes PRO et les rendus film. La formule commence immédiatement, et non à la fin de l’essai."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Il vous reste %lld jours d’essai PRO. Choisissez une formule pour conserver les commandes PRO et les rendus film. La formule commence immédiatement, et non à la fin de l’essai."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ti resta %lld giorno di prova di PRO. Scegli un piano per continuare a usare i controlli PRO e i look pellicola. Il piano inizia subito, non al termine della prova."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ti restano %lld giorni di prova di PRO. Scegli un piano per continuare a usare i controlli PRO e i look pellicola. Il piano inizia subito, non al termine della prova."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PROのお試し期間は残り%lld日です。PROコントロールとフィルムルックを使い続けるには、プランを選択してください。プランはお試し終了後ではなく、購入後すぐに開始されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRO 무료 체험이 %lld일 남았습니다. PRO 컨트롤과 필름 룩을 계속 사용하려면 플랜을 선택하십시오. 플랜은 체험이 끝난 후가 아니라 구입 즉시 시작됩니다."
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zostały Ci %lld dni okresu próbnego PRO. Wybierz plan, aby zachować narzędzia PRO i looki filmowe. Plan zaczyna się od razu, a nie po okresie próbnym."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zostało Ci %lld dni okresu próbnego PRO. Wybierz plan, aby zachować narzędzia PRO i looki filmowe. Plan zaczyna się od razu, a nie po okresie próbnym."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Został Ci %lld dzień okresu próbnego PRO. Wybierz plan, aby zachować narzędzia PRO i looki filmowe. Plan zaczyna się od razu, a nie po okresie próbnym."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zostało Ci %lld dnia okresu próbnego PRO. Wybierz plan, aby zachować narzędzia PRO i looki filmowe. Plan zaczyna się od razu, a nie po okresie próbnym."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Resta %lld dia do seu teste do PRO. Escolha um plano para manter os controles PRO e os looks de filme. O plano começa imediatamente, sem esperar o fim do teste."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Restam %lld dias do seu teste do PRO. Escolha um plano para manter os controles PRO e os looks de filme. O plano começa imediatamente, sem esperar o fim do teste."
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ваш пробний період PRO триватиме ще %lld дні. Виберіть план, щоб і далі користуватися PRO-інструментами та плівковими стилями. План почне діяти одразу, а не після пробного періоду."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ваш пробний період PRO триватиме ще %lld днів. Виберіть план, щоб і далі користуватися PRO-інструментами та плівковими стилями. План почне діяти одразу, а не після пробного періоду."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ваш пробний період PRO триватиме ще %lld день. Виберіть план, щоб і далі користуватися PRO-інструментами та плівковими стилями. План почне діяти одразу, а не після пробного періоду."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ваш пробний період PRO триватиме ще %lld дня. Виберіть план, щоб і далі користуватися PRO-інструментами та плівковими стилями. План почне діяти одразу, а не після пробного періоду."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 PRO 试用还剩 %lld 天。选择方案即可继续使用 PRO 控件和胶片风格。购买后方案立即生效，不会等到试用结束后才开始。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 PRO 試用還剩 %lld 天。選擇方案即可繼續使用 PRO 控制項目和底片風格。方案會立即生效，不會等到試用結束後才開始。"
           }
         }
       }

@@ -100,3 +100,9 @@
 - «Teste alles aus PRO 7 Tage lang kostenlos.» → «Teste 7 Tage lang kostenlos alles aus PRO.»
 - «Drehe einen beliebigen Regler mit dem PRO-Symbol» → «Dreh an einem beliebigen Regler mit PRO-Symbol»
 - «Du kannst den Test einmal nutzen.» → «Du kannst den Testzeitraum nur einmal nutzen.»
+
+## Покупка PRO під час тріалу
+
+Окремий рецензент, не носій мови, прочитав `Camera.trialDaysLeft` і `Paywall.trialActiveSubtitle` з усіма формами множини для 1–7 днів. Зауважень немає.
+
+Найменш певний рядок: останнє речення `Paywall.trialActiveSubtitle`. Воно каже, що план починається одразу, а про втрату решти днів тріалу читач має здогадатися.

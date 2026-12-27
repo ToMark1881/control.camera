@@ -81,3 +81,9 @@
 Окремий рецензент, не носій мови. Внесені правки:
 
 - «Prueba todo lo que incluye PRO gratis durante 7 días.» → «Prueba gratis durante 7 días todo lo que incluye PRO.»
+
+## Покупка PRO під час тріалу
+
+Окремий рецензент, не носій мови, прочитав `Camera.trialDaysLeft` і `Paywall.trialActiveSubtitle` з усіма формами множини для 1–7 днів. Зауважень немає.
+
+Найменш певний рядок: останнє речення `Paywall.trialActiveSubtitle`. Воно каже, що план починається одразу, а про втрату решти днів тріалу читач має здогадатися.

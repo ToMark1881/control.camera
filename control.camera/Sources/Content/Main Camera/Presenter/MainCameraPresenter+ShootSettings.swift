@@ -30,7 +30,7 @@ extension MainCameraPresenter {
 
     /// The strip shows the same values as the control modules do
     func reloadShootSettings() {
-        let props: [ShootSettingViewProps] = MainCameraPresenter.shootSettingsOrder.compactMap { type in
+        var props: [ShootSettingViewProps] = MainCameraPresenter.shootSettingsOrder.compactMap { type in
             guard let control = storedControl(for: type),
                   let (value, isDefault) = control.valueDescription,
                   !value.isEmpty else {
@@ -48,6 +48,16 @@ extension MainCameraPresenter {
             }
 
             return ShootSettingViewProps(type: type, title: control.title, value: value, isDefault: isDefault)
+        }
+
+        // The way to the paid plans while nothing is locked
+        if let daysLeft = proSubscriptionService.trialDaysLeft {
+            props.insert(ShootSettingViewProps(type: nil,
+                                               title: "PRO",
+                                               value: LS.Camera.trialDaysLeft(days: daysLeft),
+                                               isDefault: false,
+                                               isHighlighted: true),
+                         at: 0)
         }
 
         view.setupShootSettings(with: props)

@@ -26,6 +26,12 @@ final class PaywallPresenter: BasePresenter {
     private var isPurchasing = false
     private var isFinished = false
     private var isRedeemingCode = false
+    private var isOpenedOnTrial = false
+
+    /// During the trial PRO is open already, and only a purchase finishes the visit
+    private var isUnlocked: Bool {
+        return proSubscriptionService.isProUnlocked && !(isOpenedOnTrial && proSubscriptionService.isOnTrial)
+    }
 
     private var selectedProduct: ProProduct? {
         return products.first(where: { $0.plan == selectedPlan }) ?? products.first
@@ -37,6 +43,8 @@ final class PaywallPresenter: BasePresenter {
 extension PaywallPresenter: PaywallViewOutput {
 
     func onViewDidLoad() {
+        isOpenedOnTrial = proSubscriptionService.isOnTrial
+
         reloadUI(statusMessage: LS.Paywall.loading, isInteractionEnabled: false)
         loadProducts()
 
@@ -48,7 +56,7 @@ extension PaywallPresenter: PaywallViewOutput {
         // Covers what happens outside of this screen's own purchase call:
         // a redeemed offer code, Ask to Buy approval
         proSubscriptionService.onEntitlementChange = { [weak self] in
-            guard let self = self, self.proSubscriptionService.isProUnlocked else { return }
+            guard let self = self, self.isUnlocked else { return }
 
             if self.isRedeemingCode, !self.isPurchasing, !self.isFinished {
                 self.trackPurchase(plan: "code", result: "redeemed")
@@ -83,7 +91,7 @@ extension PaywallPresenter: PaywallViewOutput {
                 self.isPurchasing = false
                 self.trackPurchase(of: product, result: result)
 
-                if case .purchased = result, self.proSubscriptionService.isProUnlocked {
+                if case .purchased = result, self.isUnlocked {
                     self.finishWithUnlock()
                 } else {
                     // After a reinstall the App Store returns the old trial, which may be over
@@ -135,7 +143,7 @@ extension PaywallPresenter: PaywallViewOutput {
 
             await self.proSubscriptionService.restorePurchases()
 
-            let isUnlocked = self.proSubscriptionService.isProUnlocked
+            let isUnlocked = self.isUnlocked
             self.trackPurchase(plan: "restore", result: isUnlocked ? "restored" : "nothingToRestore")
 
             if isUnlocked {
@@ -206,12 +214,8 @@ private extension PaywallPresenter {
                                                              isSelected: $0.plan == selected?.plan,
                                                              isWide: $0.plan == .trial) })
 
-        let subtitle = isTrialEnded
-            ? LS.Paywall.trialEndedSubtitle
-            : LS.Paywall.subtitle(controls: ControlType.proControlTypes.count, films: CameraPreset.films.count)
-
         let properties = PaywallViewProperties(gate: gateProperties(),
-                                               subtitle: subtitle,
+                                               subtitle: subtitle(),
                                                proFeatureTitles: ControlType.proControlTypes.map({ $0.title }) + [LS.Paywall.filmLooks],
                                                plans: plans,
                                                purchaseTitle: selected.map({ purchaseTitle(for: $0) }) ?? LS.Paywall.continueTitle,
@@ -219,6 +223,18 @@ private extension PaywallPresenter {
                                                statusMessage: statusMessage,
                                                isInteractionEnabled: isInteractionEnabled)
         view.update(with: properties)
+    }
+
+    func subtitle() -> String {
+        if isTrialEnded {
+            return LS.Paywall.trialEndedSubtitle
+        }
+
+        if let daysLeft = proSubscriptionService.trialDaysLeft {
+            return LS.Paywall.trialActiveSubtitle(days: daysLeft)
+        }
+
+        return LS.Paywall.subtitle(controls: ControlType.proControlTypes.count, films: CameraPreset.films.count)
     }
 
     func period(for product: ProProduct) -> String {
@@ -336,7 +352,7 @@ private extension PaywallPresenter {
             parameters["trigger"] = "preset"
             parameters["item"] = film?.rawValue ?? "own"
         case nil:
-            parameters["trigger"] = isTrialEnded ? "trialEnd" : "firstPhoto"
+            parameters["trigger"] = isOpenedOnTrial ? "trial" : isTrialEnded ? "trialEnd" : "firstPhoto"
         }
 
         return parameters

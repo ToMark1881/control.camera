@@ -72,6 +72,67 @@ final class ProTrialTests: XCTestCase {
         XCTAssertEqual(ProTrialState(endDate: date, now: date), .ended)
     }
 
+    func testDaysLeftCountTheCurrentDay() {
+        let date = Date(timeIntervalSince1970: 1_800_000_000)
+        let day: TimeInterval = 24 * 60 * 60
+
+        XCTAssertEqual(ProTrialState.daysLeft(until: date.addingTimeInterval(1), now: date), 1)
+        XCTAssertEqual(ProTrialState.daysLeft(until: date.addingTimeInterval(day), now: date), 1)
+        XCTAssertEqual(ProTrialState.daysLeft(until: date.addingTimeInterval(day + 1), now: date), 2)
+        XCTAssertEqual(ProTrialState.daysLeft(until: date.addingTimeInterval(7 * day), now: date), 7)
+        XCTAssertEqual(ProTrialState.daysLeft(until: date.addingTimeInterval(7 * day + 5), now: date), 7, "The clock is behind")
+    }
+
+    /// PRO is open during the trial, but only a purchase may finish the visit to the paywall
+    func testPaidPlanCanBeBoughtDuringTheTrial() async throws {
+        guard #available(iOS 17.0, *) else { throw XCTSkip("The test needs iOS 17") }
+
+        try await skipWithoutTestStore()
+
+        _ = try await session.buyProduct(identifier: trialId)
+        let service = makeService()
+        let isOnTrial = await waitUntil {
+            await service.refreshEntitlement()
+            return service.isOnTrial
+        }
+        XCTAssertTrue(isOnTrial)
+        XCTAssertEqual(service.trialDaysLeft, 7)
+
+        let output = PaywallModuleOutputStub()
+        let view = PaywallViewStub()
+        let presenter = PaywallPresenter()
+        presenter.view = view
+        presenter.proSubscriptionService = service
+        presenter.analyticsService = AnalyticsServiceImplementation.default
+        presenter.moduleOutput = output
+        await MainActor.run { presenter.onViewDidLoad() }
+
+        let areLoaded = await waitUntil { view.properties?.isInteractionEnabled == true }
+        XCTAssertTrue(areLoaded)
+        XCTAssertEqual(view.properties?.plans.map({ $0.title }),
+                       [LS.Paywall.monthly, LS.Paywall.yearly, LS.Paywall.lifetime])
+        XCTAssertEqual(view.properties?.subtitle, LS.Paywall.trialActiveSubtitle(days: 7))
+
+        await MainActor.run { presenter.onRestoreTap() }
+        let isNothingRestored = await waitUntil { view.properties?.statusMessage == LS.Paywall.nothingToRestore }
+        XCTAssertTrue(isNothingRestored)
+        XCTAssertEqual(output.unlocksCount, 0)
+
+        // Not through the presenter: Ask to Buy and redeemed codes come the same way
+        let notification = expectation(forNotification: .proEntitlementDidChange, object: service)
+        _ = try await session.buyProduct(identifier: ProProduct.Plan.lifetime.productId)
+        let isBought = await waitUntil {
+            await service.refreshEntitlement()
+            return !service.isOnTrial
+        }
+        await fulfillment(of: [notification], timeout: 1)
+
+        XCTAssertTrue(isBought)
+        XCTAssertTrue(service.isProUnlocked)
+        XCTAssertNil(service.trialDaysLeft)
+        XCTAssertEqual(output.unlocksCount, 1)
+    }
+
     func testTrialUnlocksProAndIsOfferedOnce() async throws {
         try await skipWithoutTestStore()
 
@@ -131,6 +192,26 @@ final class ProTrialTests: XCTestCase {
 
     private func makeService() -> ProSubscriptionServiceImplementation {
         return ProSubscriptionServiceImplementation(defaults: defaults)
+    }
+
+}
+
+private final class PaywallViewStub: BaseViewController, PaywallViewInput {
+
+    private(set) var properties: PaywallViewProperties?
+
+    func update(with properties: PaywallViewProperties) {
+        self.properties = properties
+    }
+
+}
+
+private final class PaywallModuleOutputStub: PaywallModuleOutput {
+
+    private(set) var unlocksCount = 0
+
+    func didUnlockPro() {
+        unlocksCount += 1
     }
 
 }

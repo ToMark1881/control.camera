@@ -171,6 +171,7 @@ extension MainCameraPresenter: MainCameraViewOutputProtocol {
 
     @objc private func didChangeProEntitlement() {
         updateProState()
+        reloadShootSettings()
 
         if !proSubscriptionService.isProUnlocked {
             resetLockedProValues()
@@ -181,8 +182,9 @@ extension MainCameraPresenter: MainCameraViewOutputProtocol {
     private func updateProState() {
         moduleBuilder.isProBadgeHidden = proSubscriptionService.isProUnlocked
 
-        if proSubscriptionService.isOnTrial {
-            onboardingService.isTrialEndPaywallPending = true
+        // A purchase during the trial cancels the paywall of its end
+        if proSubscriptionService.isProUnlocked {
+            onboardingService.isTrialEndPaywallPending = proSubscriptionService.isOnTrial
         }
     }
     
@@ -241,6 +243,13 @@ extension MainCameraPresenter: MainCameraViewOutputProtocol {
 
     func didTapShootSetting(_ type: ControlType) {
         openControl(of: type)
+    }
+
+    func didTapTrial() {
+        lastPaywallDate = Date()
+        // Without the output: the PRO values are applied already, and a purchase
+        // must not replace what the user has changed after choosing a preset
+        router.presentFullPaywall(moduleOutput: nil)
     }
 
     func didTapFrame(at point: CGPoint) {

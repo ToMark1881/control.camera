@@ -100,7 +100,7 @@ protocol MainCameraRouterInputProtocol: AnyObject {
 
     func presentPaywall(gate: PaywallGate, moduleOutput: PaywallModuleOutput)
 
-    func presentFullPaywall(moduleOutput: PaywallModuleOutput)
+    func presentFullPaywall(moduleOutput: PaywallModuleOutput?)
     /// Nothing else is open over the camera
     var canPresentPaywall: Bool { get }
 

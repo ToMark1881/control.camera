@@ -75,3 +75,9 @@
 - «Prova tutto PRO gratis per 7 giorni.» → «Prova tutto quello che offre PRO, gratis per 7 giorni.»
 - «PRO sarà di nuovo bloccato, ma le foto e i preset restano tuoi.» → «Poi PRO si blocca di nuovo, ma le tue foto e i tuoi preset restano.»
 - «gira una ghiera» → «gira una qualsiasi ghiera»
+
+## Покупка PRO під час тріалу
+
+Окремий рецензент, не носій мови, прочитав `Camera.trialDaysLeft` і `Paywall.trialActiveSubtitle` з усіма формами множини для 1–7 днів. Зауважень немає.
+
+Найменш певний рядок: останнє речення `Paywall.trialActiveSubtitle`. Воно каже, що план починається одразу, а про втрату решти днів тріалу читач має здогадатися.

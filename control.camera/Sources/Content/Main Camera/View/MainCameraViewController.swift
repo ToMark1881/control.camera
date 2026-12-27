@@ -255,6 +255,9 @@ private extension MainCameraViewController {
         shootPageView.onSelect = { [weak self] type in
             self?.output.didTapShootSetting(type)
         }
+        shootPageView.onTrialTap = { [weak self] in
+            self?.output.didTapTrial()
+        }
         lastPhotoButton.clipsToBounds = true
         lastPhotoButton.imageView?.contentMode = .scaleAspectFill
         lastPhotoButton.contentHorizontalAlignment = .fill

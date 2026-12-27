@@ -54,7 +54,10 @@ enum ProTrialState {
     case ended
 
     /// The texts of the paywall and the name of the product say 7 days too
-    static let duration: TimeInterval = 7 * 24 * 60 * 60
+    static let days = 7
+    static let duration = TimeInterval(days) * secondsInDay
+
+    private static let secondsInDay: TimeInterval = 24 * 60 * 60
 
     // ponytail: trusts the clock of the device, a server date is needed to stop those who turn it back
     init(endDate: Date?, now: Date = Date()) {
@@ -64,6 +67,11 @@ enum ProTrialState {
         }
 
         self = now < endDate ? .active : .ended
+    }
+
+    static func daysLeft(until endDate: Date, now: Date = Date()) -> Int {
+        // The clock of the device can be behind the App Store
+        return min(days, Int((endDate.timeIntervalSince(now) / secondsInDay).rounded(.up)))
     }
 }
 
@@ -91,6 +99,9 @@ protocol ProSubscriptionService: AnyObject {
 
     /// PRO is open only because of the trial
     var isOnTrial: Bool { get }
+
+    /// The current day counts too. nil when PRO is not on trial
+    var trialDaysLeft: Int? { get }
 
     /// Called on the main thread whenever the entitlement state changes
     var onEntitlementChange: (() -> Void)? { get set }
@@ -125,13 +136,22 @@ final class ProSubscriptionServiceImplementation: ProSubscriptionService {
     }
 
     var isOnTrial: Bool {
-        return trialState == .active && !defaults.bool(forKey: Constants.unlockedCacheKey)
+        return trialState == .active && !isBought
+    }
+
+    var trialDaysLeft: Int? {
+        guard isOnTrial else { return nil }
+
+        return trialEndDate.map({ ProTrialState.daysLeft(until: $0) })
     }
 
     var onEntitlementChange: (() -> Void)?
 
     private let defaults: UserDefaults
     private var trialEndDate: Date?
+    private var isBought: Bool {
+        return defaults.bool(forKey: Constants.unlockedCacheKey)
+    }
     private var updatesTask: Task<Void, Never>?
 
     init(defaults: UserDefaults = .standard) {
@@ -248,7 +268,8 @@ extension ProSubscriptionServiceImplementation {
     @MainActor
     private func set(isBought: Bool, trialEndDate: Date?) {
         let unlocked = isBought || ProTrialState(endDate: trialEndDate) == .active
-        let hasChanged = isProUnlocked != unlocked
+        // PRO bought during the trial was open before too
+        let hasChanged = isProUnlocked != unlocked || self.isBought != isBought
 
         self.trialEndDate = trialEndDate
         isProUnlocked = unlocked

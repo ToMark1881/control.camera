@@ -89,3 +89,11 @@
 
 - «Você tem todos os controles PRO, os seis looks de filme e a captura em» → «Você tem acesso a todos os controles PRO, aos seis looks de filme e à captura em»
 - «volta a ser bloqueado, e suas fotos» → «volta a ficar bloqueado, mas suas fotos»
+
+## Покупка PRO під час тріалу
+
+Окремий рецензент, не носій мови, прочитав `Camera.trialDaysLeft` і `Paywall.trialActiveSubtitle` з усіма формами множини для 1–7 днів. Прийнято одну правку в `Paywall.trialActiveSubtitle`:
+
+- «O plano começa imediatamente, não depois do teste.» → «O plano começa imediatamente, sem esperar o fim do teste.». Чому: рецензент (необов’язкове): менше схоже на кальку.
+
+Найменш певний рядок: останнє речення `Paywall.trialActiveSubtitle`. Воно каже, що план починається одразу, а про втрату решти днів тріалу читач має здогадатися.

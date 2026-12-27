@@ -98,6 +98,10 @@ enum LS {
         static let takePhoto = "Camera.takePhoto".localized()
         static let focusLock = "Camera.focusLock".localized()
         static let feedbackThanks = "Camera.feedbackThanks".localized()
+
+        static func trialDaysLeft(days: Int) -> String {
+            return "Camera.trialDaysLeft".localizedFormat(days)
+        }
     }
 
     enum ControlsList {
@@ -268,6 +272,11 @@ enum LS {
         }
 
         static let trialEndedSubtitle = "Paywall.trialEndedSubtitle".localized()
+
+        static func trialActiveSubtitle(days: Int) -> String {
+            return "Paywall.trialActiveSubtitle".localizedFormat(days)
+        }
+
         static let filmLooks = "Paywall.filmLooks".localized()
         static let choosePlan = "Paywall.choosePlan".localized()
         static let trial = "Paywall.trial".localized()

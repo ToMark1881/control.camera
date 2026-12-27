@@ -167,7 +167,7 @@ extension MainCameraRouter: MainCameraRouterInputProtocol {
         return view.presentedViewController == nil
     }
 
-    func presentFullPaywall(moduleOutput: PaywallModuleOutput) {
+    func presentFullPaywall(moduleOutput: PaywallModuleOutput?) {
         guard !paywallWireframe.isShowed else { return }
 
         paywallWireframe.presentIn(view, moduleOutput: moduleOutput)

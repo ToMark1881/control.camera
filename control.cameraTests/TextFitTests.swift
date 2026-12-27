@@ -263,6 +263,14 @@ final class TextFitTests: XCTestCase {
         }
         checkScrolled("Paywall trial", trialViewController)
 
+        let activeTrialViewController = PaywallViewController()
+        activeTrialViewController.output = keep(PaywallOutputStub())
+        check("Paywall during trial", activeTrialViewController) {
+            activeTrialViewController.update(with: self.paywallProps(subtitle: LS.Paywall.trialActiveSubtitle(days: 5),
+                                                                     purchaseTitle: LS.Paywall.subscribeYearly(price: Constants.price)))
+        }
+        checkScrolled("Paywall during trial", activeTrialViewController)
+
         let gates = [
             PaywallGateViewProperties(tileTitle: ControlType.bloomLevel.title,
                                       title: LS.Paywall.gateControlTitle(control: ControlType.bloomLevel.title),

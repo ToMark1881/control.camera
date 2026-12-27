@@ -114,7 +114,8 @@ New in 1.2.1, a free 7-day trial of PRO:
 - To find it, open any photo in Library, tap Edit, swipe to the dials and turn a dial with the PRO badge, for example Bloom. The PRO sheet opens with the button "Try PRO free for 7 days". The text below the button says how long the trial lasts, what locks again after it and what PRO costs then. "All plans" shows the trial next to the three paid plans.
 - The trial unlocks the same PRO controls and film looks as the paid plans. The PRO badges disappear as soon as it starts.
 - After 7 days the PRO controls and film looks lock again, and the PRO screen opens once with the three paid plans. Photos and presets stay. The trial can be used once per Apple Account and is not offered again.
-- While the trial is active, the PRO screens do not open. To review the paid plans, please open them before you start the trial.
+- The trial comes before the full unlock "PRO Lifetime", a non-consumable in-app purchase. PRO is also offered as monthly and yearly subscriptions.
+- To buy PRO while the trial is active, open the first page of the camera screen and tap the yellow "PRO, 7 days left" at the start of the strip with the settings, at the top. The PRO screen opens with the three paid plans, Restore and Redeem Code. This item disappears after a purchase and after the end of the trial.
 
 The photo editor: on the camera screen tap the photo thumbnail next to the shutter button to open Library, open any photo and tap Edit. The editor opens on a clean page: swipe to see the dials, and turn one to change the photo. Tap Save to keep the result as a copy or to replace the photo. Replace is turned off for Live Photos and for photos from shared albums; they can only be saved as copies. iOS may ask for permission before a photo is replaced. The original can be restored in the Photos app.
 

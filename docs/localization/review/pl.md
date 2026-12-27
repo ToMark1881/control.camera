@@ -94,3 +94,9 @@
 - «Masz wszystkie narzędzia PRO» → «Dostajesz wszystkie narzędzia PRO»
 - «PRO zostanie wtedy znów zablokowane» → «PRO znów się wtedy zablokuje»
 - «można skorzystać raz» → «można skorzystać tylko raz»
+
+## Покупка PRO під час тріалу
+
+Окремий рецензент, не носій мови, прочитав `Camera.trialDaysLeft` і `Paywall.trialActiveSubtitle` з усіма формами множини для 1–7 днів. Зауважень немає.
+
+Найменш певний рядок: останнє речення `Paywall.trialActiveSubtitle`. Воно каже, що план починається одразу, а про втрату решти днів тріалу читач має здогадатися.
