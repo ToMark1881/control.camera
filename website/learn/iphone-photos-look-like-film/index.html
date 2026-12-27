@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to make iPhone photos look like film, app or no app</title>
+<meta name="description" content="Settings for the Photos app, film grain on iPhone 18 Pro, and what needs another app. With a before and after photo and a film look to try on the page.">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="og:image" content="https://controlcamera.app/img/film-look.jpg">
+<meta property="og:image:alt" content="The same lake shore twice: as an iPhone took it, and with warm film colors and grain">
+<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://controlcamera.app/learn/iphone-photos-look-like-film/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Control">
+<meta property="og:title" content="How to make iPhone photos look like film, app or no app">
+<meta property="og:description" content="Settings for the Photos app, film grain on iPhone 18 Pro, and what needs another app. With a before and after photo and a film look to try on the page.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://controlcamera.app/learn/iphone-photos-look-like-film/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6443953369">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://controlcamera.app/#website",
+   "name": "Control",
+   "url": "https://controlcamera.app/",
+   "inLanguage": "en",
+   "alternateName": [
+    "Control: Manual Camera",
+    "control.camera"
+   ],
+   "publisher": [
+    {
+     "@type": "Person",
+     "name": "Vladyslav Vdovychenko",
+     "jobTitle": "Developer",
+     "url": "https://controlcamera.app/press/"
+    },
+    {
+     "@type": "Person",
+     "name": "Vitaliy Udovenko",
+     "jobTitle": "Designer",
+     "url": "https://controlcamera.app/press/"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "url": "https://controlcamera.app/learn/iphone-photos-look-like-film/",
+   "inLanguage": "en",
+   "author": {
+    "@type": "Person",
+    "name": "Vladyslav Vdovychenko",
+    "jobTitle": "Developer",
+    "url": "https://controlcamera.app/press/"
+   },
+   "publisher": [
+    {
+     "@type": "Person",
+     "name": "Vladyslav Vdovychenko",
+     "jobTitle": "Developer",
+     "url": "https://controlcamera.app/press/"
+    },
+    {
+     "@type": "Person",
+     "name": "Vitaliy Udovenko",
+     "jobTitle": "Designer",
+     "url": "https://controlcamera.app/press/"
+    }
+   ],
+   "isPartOf": {
+    "@id": "https://controlcamera.app/#website"
+   },
+   "image": "https://controlcamera.app/img/film-look.jpg",
+   "headline": "How to make iPhone photos look like film, app or no app",
+   "description": "Settings for the Photos app, film grain on iPhone 18 Pro, and what needs another app. With a before and after photo and a film look to try on the page.",
+   "dateModified": "2026-12-27",
+   "datePublished": "2026-12-27"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Guides",
+     "item": "https://controlcamera.app/learn/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "How to make iPhone photos look like film, app or no app"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="/film.js" defer></script>
+<script src="/learn-film.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="Home" width="40" height="40"><span>control.camera</span></a>
+</header>
+
+<main class="wrap doc">
+<article>
+<p class="hint"><a href="/learn/">Guides</a></p>
+<h1>How to make iPhone photos look like film</h1>
+<p class="lead">Shoot in soft or low light. Then open Photos, lower Highlights, Contrast and Black Point a little, add some Warmth, and crop to 3:2. That part is free on any iPhone. For film grain you need an iPhone 18 Pro, an iPhone Duo or another app.</p>
+<p class="hint">By <a href="/press/">Vladyslav Vdovychenko</a>, developer of Control. Updated <time datetime="2026-12-27">27 December 2026</time>.</p>
+
+<figure class="shot cut" id="cut">
+  <div class="photo">
+    <img src="/img/shore-iphone.webp" width="1200" height="800" fetchpriority="high" alt="Trees and reeds on a lake shore in evening sun, as the iPhone took it: strong contrast and deep greens">
+    <img src="/img/shore-photos.webp" width="1200" height="800" alt="The same shore after the edit in Photos: softer shadows, calmer greens, a warmer picture">
+    <input type="range" id="cutIn" min="0" max="100" value="50" aria-label="How much of the original photo to show" hidden>
+  </div>
+  <figcaption class="hint">Drag to compare. Left: the photo from the iPhone. Right: the same file edited in Photos, with the settings below and no other app.</figcaption>
+</figure>
+
+<h2 id="what">What makes a photo look like film</h2>
+<ul>
+  <li><b>Soft highlights.</b> On film, bright areas usually fade to white slowly. In a phone photo they can end in a hard white patch.</li>
+  <li><b>Shadows that are not pure black.</b> In many scans and prints the darkest parts are a deep gray, often with a slight tint.</li>
+  <li><b>Color with a character.</b> Each film shifts colors in its own way. One warms the skin and the grass, another cools the shadows.</li>
+  <li><b>Grain.</b> The picture is built from <a href="https://en.wikipedia.org/wiki/Film_grain">tiny silver particles or clouds of dye</a>, scattered without a pattern.</li>
+  <li><b>Halation.</b> A red glow around strong lights. The light goes through the film, bounces back and hits <a href="https://en.wikipedia.org/wiki/Anti-halation_backing">the layer that records red</a>.</li>
+</ul>
+<p>You rarely need all five. Color and soft contrast do most of the work by day. Grain and halation matter more at night.</p>
+
+<h2 id="see">See what each part does</h2>
+<p>Choose a film, then move one slider at a time. Halation shows best around the lamp, and noise in the dark sky.</p>
+<figure class="sim" id="look">
+  <div class="photo">
+    <img id="lookImg" src="/img/street.webp" width="900" height="1200" loading="lazy" alt="A foggy street at night: a bright lamp, a wet path and a person in a red hat walking away">
+    <canvas id="lookCv" aria-hidden="true"></canvas>
+  </div>
+  <div id="lookUi" hidden>
+    <div class="chips" id="lookFilms" role="group" aria-label="Film"></div>
+    <label for="lookGrain">Noise (grain) <output id="lookGrainOut" for="lookGrain"></output></label>
+    <input type="range" id="lookGrain" min="0" max="10">
+    <label for="lookHalation">Halation <output id="lookHalationOut" for="lookHalation"></output></label>
+    <input type="range" id="lookHalation" min="0" max="10">
+  </div>
+  <figcaption class="hint">The photo and the film looks are ours. The looks come from our app, Control.</figcaption>
+</figure>
+
+<h2 id="shoot">Before you take the photo</h2>
+<ol>
+  <li><b>Find the light first.</b> Low sun, a window or a street lamp gives the photo a shape. No edit can add that to flat midday light.</li>
+  <li><b>Protect the bright parts.</b> Tap the subject and drag the sun down a little. Dark shadows can be lifted later, but a white sky stays white.</li>
+  <li><b>Use 1x or 2x, not 0.5x.</b> Stretched corners look like a phone, not like a film camera.</li>
+  <li><b>Let something move.</b> A little blur is fine. It depends on <a href="/learn/iphone-shutter-speed/">shutter speed</a>, and we have a guide to that too.</li>
+</ol>
+
+<h2 id="photos">Without another app: settings for Photos</h2>
+<ol>
+  <li>Open the photo in Photos, tap the edit button, then Adjust.</li>
+  <li>Set the sliders as in the table.</li>
+  <li>Tap Crop, then the aspect ratio button at the top, and choose 3:2. That is the shape of <a href="https://en.wikipedia.org/wiki/135_film">a 35 mm film frame</a>.</li>
+  <li>Tap the check mark to save.</li>
+</ol>
+<table>
+  <thead><tr><th scope="col">Slider</th><th scope="col">Value</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Highlights</td><td>−40</td><td>Keeps color in the sky</td></tr>
+    <tr><td>Shadows</td><td>+15</td><td>Opens the dark parts</td></tr>
+    <tr><td>Contrast</td><td>−15</td><td>Makes the picture softer</td></tr>
+    <tr><td>Black Point</td><td>−10</td><td>Turns black into deep gray</td></tr>
+    <tr><td>Saturation</td><td>−10</td><td>Calms bright greens and reds</td></tr>
+    <tr><td>Warmth</td><td>+15</td><td>Adds a yellow tone</td></tr>
+  </tbody>
+</table>
+<p>Leave Sharpness and Definition at zero, because sharp edges work against the look. These are the numbers from the photo at the top, rounded to the nearest five. Take them as a start: a photo with cold light may need more Warmth, and a sunset may need none.</p>
+<p>To give a whole set the same look, tap the More button on the edited photo, then <a href="https://support.apple.com/guide/iphone/edit-photos-and-videos-iphb08064d57/ios">Copy Edits</a>, and paste them onto the others.</p>
+<figure class="shot">
+  <img src="/img/shore-too-much.webp" width="1200" height="800" loading="lazy" alt="The same shore edited too far: the sky is plain white and the shadows are milky gray">
+  <figcaption class="hint">Too much. The same edit with Exposure at +10 and Black Point at −15: the sky is gone, and the shadows look like milk.</figcaption>
+</figure>
+
+<h2 id="18-pro">Film grain on iPhone 18 Pro and iPhone Duo</h2>
+<p>These models have <a href="https://www.macrumors.com/how-to/iphone-18-pro-texture-controls-photographic-styles/">film texture and grain in the Camera app</a>, as part of Photographic Styles.</p>
+<ol>
+  <li>In Camera, tap the button with six dots, then Styles.</li>
+  <li>Swipe to a style and tap Customize.</li>
+  <li>Tap Texture, choose Film and drag the slider.</li>
+  <li>Tap Grain, then take the photo.</li>
+</ol>
+<p>You can change it later: in Photos, tap the edit button, Styles, Customize and Texture. This works only if Settings, Camera, Formats was set to High Efficiency when you took the photo. Apple lists <a href="https://support.apple.com/guide/iphone/edit-photos-and-videos-iphb08064d57/ios">all the conditions</a> in its guide.</p>
+<p>A photo from an older iPhone does not get the Texture button. As of iOS 27, Adjust in Photos has no grain slider either.</p>
+
+<h2 id="app">On other iPhones: grain and film colors in an app</h2>
+<p>Several camera and photo apps add grain. We make one of them, Control, so here is how it works there. Six film looks, Noise and Halation are part of PRO, and while you turn the Preset dial, each look shows on your photo even without PRO. EV, Contrast, Highlights, Shadows and white balance are free.</p>
+<ol>
+  <li>On the camera screen, tap the photo next to the shutter button to open Library. Open any photo and tap Edit.</li>
+  <li>Swipe to see the dials and turn Preset to a film, for example Portrait 400 for daylight or Tungsten 800 for a street at night.</li>
+  <li>Turn Noise for grain. Between 2 and 4 is enough for most photos.</li>
+  <li>If there are lamps in the frame, add Halation.</li>
+  <li>Save the result as a copy, or replace the photo. The original can be brought back in Photos.</li>
+</ol>
+<p>The same Preset dial works in the camera, so you can choose the film first and see the look while you shoot.</p>
+<figure class="shot">
+  <img src="/img/shore-control.webp" width="1200" height="800" loading="lazy" alt="The same shore with a film look: warm yellow leaves, a pale sky, dark brown water and fine grain">
+  <figcaption class="hint">The same photo with the look of Control: Portrait 400, EV 3, Shadows 4, Lift 2, Noise 3, Halation 1.</figcaption>
+</figure>
+
+<h2 id="which">Which photos suit the film look</h2>
+<table>
+  <thead><tr><th scope="col">Photo</th><th scope="col">What to do</th></tr></thead>
+  <tbody>
+    <tr><td>Portrait by day</td><td>Soft contrast, a little warmth, light grain. Watch the skin: it should not turn orange</td></tr>
+    <tr><td>Street at night</td><td>More grain, halation around the lamps, shadows left dark</td></tr>
+    <tr><td>Landscape</td><td>Lower Highlights first, then calm the greens</td></tr>
+    <tr><td>Flat gray day</td><td>Try black and white with grain</td></tr>
+    <tr><td>Food, products, documents</td><td>Leave them clean. True color matters more here</td></tr>
+  </tbody>
+</table>
+
+<h2 id="mistakes">Three mistakes that give it away</h2>
+<ul>
+  <li><b>Too much fade.</b> If the darkest part of the photo is light gray, bring Black Point back up.</li>
+  <li><b>Every effect at once.</b> Grain, glow, a vignette and strong color together look like a filter. Start with one or two.</li>
+  <li><b>One strength for every photo.</b> Grain that suits a night street is too rough for a face in daylight.</li>
+</ul>
+
+<h2 id="try">Try it on your iPhone</h2>
+<p>Take one photo from your library and make two versions: one with the table above, one with a film look. Look at both again tomorrow. The one that still feels natural is the right strength.</p>
+<p><a class="badge" href="https://apps.apple.com/app/apple-store/id6443953369?pt=119393519&amp;ct=site-learn&amp;mt=8"><img src="/img/app-store-white.svg" width="168" height="56" loading="lazy" alt="Download Control on the App Store"></a></p>
+<p class="hint">Control is free to download. Film looks, grain, halation and RAW are part of PRO.</p>
+<p>Next: <a href="/learn/iphone-shutter-speed/">how to change shutter speed on iPhone</a>.</p>
+</article>
+</main>
+
+<footer class="wrap foot">
+  <span>© 2026 control.camera</span>
+  <a href="/learn/">Guides</a>
+  <a href="/press/">Press</a>
+  <a href="/privacy/">Privacy</a>
+  <a href="/support/">Support</a>
+  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+</footer>
+</body>
+</html>

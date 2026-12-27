@@ -4,10 +4,10 @@
   python3 website-src/build.py
 
 Commit the result: Cloudflare serves website/ as is and does not run this script. 404.html, llms.txt, robots.txt,
-site.css, site.js, learn.js and images are written by hand in website/.
+site.css, the .js files and images are written by hand in website/.
 
 A page has its own <title> and description. {{head}}, {{footer}}, {{store}} and {{updated}} are filled in here.
-An article in learn/ also has article:published_time.
+An article in learn/ also has article:published_time. A page may have its own og:title and og:image (1200 x 630).
 """
 import datetime, html, json, re, sys
 from pathlib import Path
@@ -25,10 +25,8 @@ MAKERS = [{"@type": "Person", "name": "Vladyslav Vdovychenko", "jobTitle": "Deve
 HEAD = """<link rel="canonical" href="{url}">
 <meta property="og:type" content="{kind}">
 <meta property="og:site_name" content="Control">
-{og}<meta property="og:image" content="https://controlcamera.app/img/preview.jpg">
-<meta property="og:image:width" content="1200">
+{og}<meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Control only what you need: the camera app on an iPhone with shutter, ISO and focus dials">
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6443953369">
@@ -42,9 +40,13 @@ OG = """<meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 """
 
+OG_IMAGE = """<meta property="og:image" content="https://controlcamera.app/img/preview.jpg">
+<meta property="og:image:alt" content="Control only what you need: the camera app on an iPhone with shutter, ISO and focus dials">
+"""
+
 FOOTER = """<footer class="wrap foot">
   <span>© 2026 control.camera</span>
-  <a href="/learn/iphone-shutter-speed/">Shutter speed on iPhone</a>
+  <a href="/learn/">Guides</a>
   <a href="/press/">Press</a>
   <a href="/privacy/">Privacy</a>
   <a href="/support/">Support</a>
@@ -65,8 +67,11 @@ def json_ld(path, article=None):
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},   # free to download, PRO is a purchase in the app
             "sameAs": [APP, "https://www.instagram.com/control.camera/"]})
     if article:
-        graph.append({"@type": "Article", "url": f"{SITE}/{path}", "inLanguage": "en", "image": f"{SITE}/img/preview.jpg",
+        graph.append({"@type": "Article", "url": f"{SITE}/{path}", "inLanguage": "en",
                       "author": MAKERS[0], "publisher": MAKERS, "isPartOf": {"@id": f"{SITE}/#website"}, **article})
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Guides", "item": f"{SITE}/learn/"},
+            {"@type": "ListItem", "position": 2, "name": article["headline"]}]})
     data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
     # A data block, not a script: the CSP does not apply to it
     return '<script type="application/ld+json">\n' + data.replace("</", "<\\/") + "\n</script>"
@@ -90,7 +95,9 @@ def build():
         for name, value, limit in (("title", title, 60), ("description", description, 160)):   # Google cuts longer ones
             if len(html.unescape(value)) > limit:
                 problems.append(f"/{path}: {name} is {len(html.unescape(value))} characters, the limit is {limit}")
-        og = "" if "og:title" in text else OG.format(title=title, description=description)   # a page may have its own
+        og = "" if "og:title" in text else OG.format(title=title, description=description)
+        image = re.search(r'property="og:image" content="(.*?)"', text)
+        og += "" if image else OG_IMAGE
         learn = path.startswith("learn/")
         fill = {"head": "", "footer": FOOTER, "store": STORE.format(campaign="site-learn" if learn else "site-home"), "updated": "<time></time>"}
         page = re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], text)
@@ -99,9 +106,9 @@ def build():
         if url not in dates or not dest.exists() or main_text(dest.read_text(encoding="utf-8")) != main_text(page):
             dates[url] = datetime.date.today().isoformat()
         day = datetime.date.fromisoformat(dates[url])
-        article = {"headline": html.unescape(title), "description": html.unescape(description), "dateModified": dates[url],
-                   "datePublished": re.search(r'published_time" content="(.*?)"', text).group(1)} if learn else None
-        fill["head"] = HEAD.format(url=url, og=og, kind="article" if learn else "website", ld=json_ld(path, article))
+        article = {"image": image.group(1) if image else f"{SITE}/img/preview.jpg", "headline": html.unescape(title), "description": html.unescape(description), "dateModified": dates[url],
+                   "datePublished": re.search(r'published_time" content="(.*?)"', text).group(1)} if learn and path != "learn/" else None
+        fill["head"] = HEAD.format(url=url, og=og, kind="article" if article else "website", ld=json_ld(path, article))
         fill["updated"] = f'<time datetime="{day}">{day.day} {day:%B %Y}</time>'
         pages[dest] = re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], text)
         rows.append(f"<url><loc>{url}</loc><lastmod>{dates[url]}</lastmod></url>")
