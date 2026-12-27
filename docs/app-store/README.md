@@ -1,4 +1,4 @@
-# Тексти App Store, версія 1.2
+# Тексти App Store, версія 1.2.1
 
 Один файл на мову. Перевірка лімітів, назв плівок, посилань і чужих торгових марок: `python3 -B tools/l10n.py store`.
 Англійський файл є джерелом: змінився він, треба оновити решту.
@@ -80,6 +80,46 @@ New in 1.2, the photo editor: on the camera screen tap the photo thumbnail next 
 
 How to find the in-app purchases:
 1. Take a photo. The full PRO screen with all three plans opens once after the first photo.
+2. Or turn the Preset wheel to a film look, for example Portrait 400, in the camera or in the editor. The PRO sheet opens. Tap "All plans" to see every plan.
+
+The Restore button, Privacy Policy and Terms of Use are on both PRO screens.
+
+The app processes photos on the device and does not upload them. It sends anonymous usage statistics through TelemetryDeck, as described in the privacy policy.
+```
+
+## Покупка «7-day Trial»
+
+- ID `tomark.controlcamera.pro.trial.7days`, тип Non-Consumable, ціна 0. Назви й описи: останній розділ файлу кожної мови.
+- Назва без PRO, бо правило 3.1.1 вимагає вигляд «XX-day Trial».
+- Скриншот для рев'ю: `store-screenshots/iap-review/trial-7days.jpg` (папка лише на Mac, не в git).
+- Подавати разом із версією, у якій тріал уже є: у 1.2 його немає де показати.
+
+Review Notes самої покупки (англійською):
+
+```
+A free 7-day trial of PRO. Non-consumable at price 0, not a subscription. It does not renew or turn into a paid plan, and nothing is charged when it ends.
+
+Where to find it: Library > any photo > Edit > swipe to the dials > turn a dial with the PRO badge, for example Bloom. The button "Try PRO free for 7 days" opens the purchase. The text below the button gives the length of the trial, what locks after it and the prices of the paid plans.
+```
+
+## App Review Notes для 1.2.1 (англійською)
+
+```
+Control is a still photo camera with a photo editor. No account or sign-in is needed. Please test the camera on a real iPhone, because it is not available in the simulator.
+
+On first launch, tap "Give camera permission" and "Give gallery permission", then "Go to Camera". Please allow full access to photos, because Library and the editor show only the photos that the app can read. Photos are saved to the photo library.
+
+New in 1.2.1, a free 7-day trial of PRO:
+- It is the non-consumable in-app purchase "7-day Trial" (tomark.controlcamera.pro.trial.7days) at price 0. It is not a subscription, it does not turn into one, and nothing is charged when it ends.
+- To find it, open any photo in Library, tap Edit, swipe to the dials and turn a dial with the PRO badge, for example Bloom. The PRO sheet opens with the button "Try PRO free for 7 days". The text below the button says how long the trial lasts, what locks again after it and what PRO costs then. "All plans" shows the trial next to the three paid plans.
+- The trial unlocks the same PRO controls and film looks as the paid plans. The PRO badges disappear as soon as it starts.
+- After 7 days the PRO controls and film looks lock again, and the PRO screen opens once with the three paid plans. Photos and presets stay. The trial can be used once per Apple Account and is not offered again.
+- While the trial is active, the PRO screens do not open. To review the paid plans, please open them before you start the trial.
+
+The photo editor: on the camera screen tap the photo thumbnail next to the shutter button to open Library, open any photo and tap Edit. The editor opens on a clean page: swipe to see the dials, and turn one to change the photo. Tap Save to keep the result as a copy or to replace the photo. Replace is turned off for Live Photos and for photos from shared albums; they can only be saved as copies. iOS may ask for permission before a photo is replaced. The original can be restored in the Photos app.
+
+How to find the in-app purchases:
+1. Take a photo. The full PRO screen with the trial and all three paid plans opens once after the first photo.
 2. Or turn the Preset wheel to a film look, for example Portrait 400, in the camera or in the editor. The PRO sheet opens. Tap "All plans" to see every plan.
 
 The Restore button, Privacy Policy and Terms of Use are on both PRO screens.

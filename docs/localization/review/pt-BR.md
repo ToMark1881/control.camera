@@ -69,3 +69,23 @@
 
 - «De propósito.» (8)
 - «Controle» (1): може читатися як «перевіряти»
+
+## Пробний період (тріал)
+
+Окремий рецензент прочитав п'ять рядків: `Paywall.startTrial`, `trial`, `noSubscription`, `legalTrial`, `trialEndedSubtitle`.
+
+| Ключ | Було | Запропоновано | Чому | Джерело | Рішення |
+| --- | --- | --- | --- | --- | --- |
+| `Paywall.legalTrial` | são bloqueados de novo | voltam a ser bloqueados | природніше, як у trialEndedSubtitle | редакторське | прийнято |
+| `Paywall.startTrial` | Testar o PRO grátis por 7 dias | Testar PRO grátis por 7 dias | кнопки без артикля | Paywall.unlockMonthly | прийнято |
+
+Лишили «teste», хоча iOS має «avaliação»: це слово означає ще й відгук. Найменш певний: `Paywall.trial`.
+
+Покупка в App Store Connect, окремий рецензент. Зауважень до назви й опису покупки немає.
+
+## What's New 1.2.1
+
+Окремий рецензент, не носій мови. Внесені правки:
+
+- «Você tem todos os controles PRO, os seis looks de filme e a captura em» → «Você tem acesso a todos os controles PRO, aos seis looks de filme e à captura em»
+- «volta a ser bloqueado, e suas fotos» → «volta a ficar bloqueado, mas suas fotos»

@@ -69,20 +69,19 @@ Datenschutzrichtlinie: https://controlcamera.app/privacy/
 
 ## What's New
 ```
-Ab jetzt kannst du jedes Foto in deiner Mediathek direkt in Control bearbeiten.
+Teste 7 Tage lang kostenlos alles aus PRO.
 
-• Öffne ein Foto in der Mediathek und tippe auf »Bearbeiten«. Es kann aus Control, aus der iPhone-Kamera oder aus einer anderen Kamera kommen, auch als RAW-Datei.
-• Ein Foto, das du mit Control aufgenommen hast, öffnet sich mit dem Look, den du ihm gegeben hast. So änderst du ihn auch nach der Aufnahme.
-• Deine Presets funktionieren auch im Editor, ebenso die Filmlooks aus PRO.
-• Wähle mit dem Regler »Format« ein Seitenverhältnis, verschiebe das Foto durch Ziehen und zoome mit zwei Fingern, bis der Ausschnitt stimmt. Halte das Foto gedrückt, um das Original zu sehen.
-• Sichere eine Kopie oder ersetze das Foto. Das Original bleibt in beiden Fällen erhalten. Bei einem Live Photo wird ein Standbild als Kopie gesichert.
+• Du bekommst alle PRO-Regler, alle sechs Filmlooks und die Aufnahme in HEIC, RAW und ProRAW auf iPhones, die das unterstützen.
+• Das ist kein Abo, und nach den 7 Tagen wird nichts berechnet. PRO wird dann wieder gesperrt, deine Fotos und Presets bleiben dir erhalten.
+• So geht’s: Dreh an einem beliebigen Regler mit PRO-Symbol und tippe auf »PRO 7 Tage gratis testen«. Du kannst den Testzeitraum nur einmal nutzen.
 
-Control gibt es jetzt auch auf Deutsch und in zehn weiteren Sprachen.
+Wenn du PRO schon hast, ändert sich für dich nichts.
 ```
 
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | 7 Tage testen | Alle PRO-Regler und Filmlooks für 7 Tage |
 | monthly | PRO monatlich | Alle PRO-Regler und Filmlooks |
 | yearly | PRO jährlich | Alle PRO-Regler und Filmlooks |
 | lifetime | PRO Einmalkauf | Alle PRO-Regler und Filmlooks, einmal zahlen |

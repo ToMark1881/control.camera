@@ -69,20 +69,19 @@ Privacy Policy: https://controlcamera.app/privacy/
 
 ## What's New
 ```
-You can now edit any photo in your library, right in Control.
+Try everything in PRO free for 7 days.
 
-• Open a photo in Library and tap Edit. It can come from Control, from the iPhone Camera or from another camera, RAW files included.
-• A photo you shot with Control opens with the look you gave it, so you can change that look after the shot.
-• Your presets work in the editor, and so do the PRO film looks.
-• Pick a shape with the Form dial, then drag and pinch to crop. Hold the photo to see the original.
-• Save a copy or replace the photo. The original is kept either way. Live Photos can only be saved as a still copy.
+• You get all PRO controls, all six film looks, and shooting in HEIC, RAW and ProRAW on iPhones that support them.
+• It is not a subscription, and nothing is charged when the 7 days end. PRO then locks again, and your photos and presets stay with you.
+• To start, turn any dial with the PRO badge and tap “Try PRO free for 7 days”. The trial can be used once.
 
-Control is now available in 11 more languages: German, Spanish, French, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Ukrainian, and Simplified and Traditional Chinese.
+If you already have PRO, nothing changes for you.
 ```
 
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | 7-day Trial | All PRO controls and film looks for 7 days |
 | monthly | PRO Monthly | All PRO controls and film looks |
 | yearly | PRO Yearly | All PRO controls and film looks |
 | lifetime | PRO Lifetime | All PRO controls and film looks, pay once |

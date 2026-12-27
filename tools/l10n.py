@@ -302,9 +302,9 @@ def check_store(text, english):
         errors += [f"{key}: space around a comma" for w in words if w != w.strip()][:1]
         errors += [f"{key}: «{w}» twice" for w, n in Counter(words).items() if n > 1]
         errors += [f"{key}: «{w}» is already in the name or subtitle" for w in words if w in taken]
-    rows = re.findall(r"^\| (monthly|yearly|lifetime) \| (.+?) \| (.+?) \|$", text, re.M)
-    if len(rows) != 3:
-        errors.append("In-App Purchases: needs three rows")
+    rows = re.findall(r"^\| (trial|monthly|yearly|lifetime) \| (.+?) \| (.+?) \|$", text, re.M)
+    if len(rows) != 4:
+        errors.append("In-App Purchases: needs four rows")
     for product, title, about in rows:
         if len(title) > 30 or len(about) > 45:
             errors.append(f"In-App Purchases {product}: {len(title)} of 30, {len(about)} of 45 characters")

@@ -71,3 +71,27 @@
 Показати носієві мови:
 
 - «Contrôlez seulement l’essentiel.» (1): contrôler може читатися як «перевіряти»
+
+## Пробний період (тріал)
+
+Окремий рецензент прочитав п'ять рядків: `Paywall.startTrial`, `trial`, `noSubscription`, `legalTrial`, `trialEndedSubtitle`.
+
+| Ключ | Було | Запропоновано | Чому | Джерело | Рішення |
+| --- | --- | --- | --- | --- | --- |
+| `Paywall.legalTrial` | Aucun frais, aucun abonnement. | Sans frais ni abonnement. | frais має лише множину | vitrinelinguistique.oqlf.gouv.qc.ca/21440 | прийнято |
+| `Paywall.legalTrial` | PRO : (звичайний пробіл) | PRO : (нерозривний пробіл) | правило стилю | Sources.md | прийнято |
+| `Paywall.startTrial` | Essayer PRO 7 jours gratuits | Essai PRO gratuit de 7 jours | зламаний синтаксис | iOS StoreKit MODE_FREE «Essai gratuit» | прийнято |
+| `Paywall.legalTrial` | en une seule fois | en paiement unique | термін уже є в payOnce | Paywall.payOnce | прийнято |
+| `Paywall.trialEndedSubtitle` | Votre essai de 7 jours de PRO | Votre essai PRO de 7 jours | подвійне «de» | редакторське | прийнято |
+
+Найменш певний: `Paywall.startTrial`: на кнопці іменник, а не інфінітив, бо правильний інфінітив не вміщається.
+
+Покупка в App Store Connect, окремий рецензент. Зауважень до назви й опису покупки немає.
+
+## What's New 1.2.1
+
+Окремий рецензент, не носій мови. Внесені правки:
+
+- «Essayez tout PRO gratuitement pendant 7 jours.» → «Essayez gratuitement toutes les fonctions PRO pendant 7 jours.»
+- «« Essai PRO gratuit de 7 jours »» → «« Essai PRO gratuit de 7 jours »»
+- «L’essai est utilisable une seule fois.» → «Vous ne pouvez utiliser l’essai qu’une seule fois.»

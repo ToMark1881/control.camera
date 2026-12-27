@@ -54,3 +54,24 @@
 Показати носієві мови:
 
 - «Solo i controlli che ti servono.» (1)
+
+## Пробний період (тріал)
+
+Окремий рецензент прочитав п'ять рядків: `Paywall.startTrial`, `trial`, `noSubscription`, `legalTrial`, `trialEndedSubtitle`.
+
+| Ключ | Було | Запропоновано | Чому | Джерело | Рішення |
+| --- | --- | --- | --- | --- | --- |
+| `Paywall.legalTrial` | si bloccano di nuovo | saranno di nuovo bloccati | читається як «зависають» | treccani.it/vocabolario/bloccare | прийнято |
+| `Paywall.trialEndedSubtitle` | restano a te | restano tuoi | калька з англійської | редакторське | прийнято |
+
+Найменш певний: `Paywall.trialEndedSubtitle`.
+
+Покупка в App Store Connect, окремий рецензент. Зауважень до назви й опису покупки немає.
+
+## What's New 1.2.1
+
+Окремий рецензент, не носій мови. Внесені правки:
+
+- «Prova tutto PRO gratis per 7 giorni.» → «Prova tutto quello che offre PRO, gratis per 7 giorni.»
+- «PRO sarà di nuovo bloccato, ma le foto e i preset restano tuoi.» → «Poi PRO si blocca di nuovo, ma le tue foto e i tuoi preset restano.»
+- «gira una ghiera» → «gira una qualsiasi ghiera»

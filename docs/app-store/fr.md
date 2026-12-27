@@ -69,20 +69,19 @@ Confidentialité : https://controlcamera.app/privacy/
 
 ## What's New
 ```
-Vous pouvez désormais modifier n’importe quelle photo de votre photothèque directement dans Control.
+Essayez gratuitement toutes les fonctions PRO pendant 7 jours.
 
-• Ouvrez une photo dans Photothèque et touchez « Modifier ». Elle peut venir de Control, de l’app Caméra ou d’un autre appareil photo, fichiers RAW compris.
-• Une photo prise avec Control s’ouvre avec le rendu que vous lui avez donné : vous pouvez le changer après coup.
-• Vos préréglages fonctionnent dans l’éditeur, tout comme les rendus film PRO.
-• Choisissez un format avec la molette « Proportions », puis faites glisser et pincez pour recadrer. Maintenez le doigt sur la photo pour voir l’original.
-• Enregistrez une copie ou remplacez la photo. L’original est conservé dans les deux cas. Pour une Live Photo, la copie est une photo fixe.
+• Vous avez accès à toutes les commandes PRO, aux six rendus film et à la prise de vue en HEIC, RAW et ProRAW sur les iPhone compatibles.
+• Ce n’est pas un abonnement, et rien n’est facturé à la fin des 7 jours. PRO est alors de nouveau verrouillé, et vous conservez vos photos et vos préréglages.
+• Pour commencer, tournez une molette portant le badge PRO et touchez « Essai PRO gratuit de 7 jours ». Vous ne pouvez utiliser l’essai qu’une seule fois.
 
-Control est maintenant disponible en français et dans dix autres langues.
+Si vous avez déjà PRO, rien ne change pour vous.
 ```
 
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | Essai de 7 jours | Commandes PRO et rendus film pendant 7 jours |
 | monthly | PRO mensuel | Tous les rendus film et commandes PRO |
 | yearly | PRO annuel | Tous les rendus film et commandes PRO |
 | lifetime | PRO à vie | Commandes PRO et rendus film, achat unique |

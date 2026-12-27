@@ -252,6 +252,17 @@ final class TextFitTests: XCTestCase {
         }
         checkScrolled("Paywall", paywallViewController)
 
+        let trialLegalText = LS.Paywall.legalTrial(monthly: Constants.price, yearly: Constants.price, lifetime: Constants.price)
+        let trialViewController = PaywallViewController()
+        trialViewController.output = keep(PaywallOutputStub())
+        check("Paywall trial", trialViewController) {
+            trialViewController.update(with: self.paywallProps(subtitle: LS.Paywall.trialEndedSubtitle,
+                                                               purchaseTitle: LS.Paywall.startTrial,
+                                                               legalText: trialLegalText,
+                                                               hasTrial: true))
+        }
+        checkScrolled("Paywall trial", trialViewController)
+
         let gates = [
             PaywallGateViewProperties(tileTitle: ControlType.bloomLevel.title,
                                       title: LS.Paywall.gateControlTitle(control: ControlType.bloomLevel.title),
@@ -271,6 +282,14 @@ final class TextFitTests: XCTestCase {
             check("Gate \(index)", gateViewController) {
                 gateViewController.update(with: self.paywallProps(purchaseTitle: LS.Paywall.unlockYearly(price: Constants.price),
                                                                   gate: gate))
+            }
+
+            let trialGateViewController = PaywallGateViewController()
+            trialGateViewController.output = keep(PaywallOutputStub())
+            check("Gate trial \(index)", trialGateViewController) {
+                trialGateViewController.update(with: self.paywallProps(purchaseTitle: LS.Paywall.startTrial,
+                                                                       legalText: trialLegalText,
+                                                                       gate: gate))
             }
         }
     }
@@ -336,8 +355,18 @@ private extension TextFitTests {
                                     isCloseEnabled: true)
     }
 
-    func paywallProps(purchaseTitle: String, gate: PaywallGateViewProperties? = nil) -> PaywallViewProperties {
-        let plans = [
+    func paywallProps(subtitle: String = LS.Paywall.subtitle(controls: 14, films: 6),
+                      purchaseTitle: String,
+                      legalText: String = LS.Paywall.legalYearly(price: Constants.price),
+                      gate: PaywallGateViewProperties? = nil,
+                      hasTrial: Bool = false) -> PaywallViewProperties {
+        let trial = PaywallPlanViewProperties(title: LS.Paywall.trial,
+                                              price: Constants.price,
+                                              period: LS.Paywall.noSubscription,
+                                              badge: nil,
+                                              isSelected: true,
+                                              isWide: true)
+        let plans = (hasTrial ? [trial] : []) + [
             PaywallPlanViewProperties(title: LS.Paywall.monthly,
                                       price: Constants.price,
                                       period: LS.Paywall.perMonth,
@@ -356,11 +385,11 @@ private extension TextFitTests {
         ]
 
         return PaywallViewProperties(gate: gate,
-                                     subtitle: LS.Paywall.subtitle(controls: 14, films: 6),
+                                     subtitle: subtitle,
                                      proFeatureTitles: ControlType.proControlTypes.map({ $0.title }) + [LS.Paywall.filmLooks],
                                      plans: plans,
                                      purchaseTitle: purchaseTitle,
-                                     legalText: LS.Paywall.legalYearly(price: Constants.price),
+                                     legalText: legalText,
                                      statusMessage: nil,
                                      isInteractionEnabled: true)
     }

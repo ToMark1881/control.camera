@@ -162,15 +162,28 @@ extension MainCameraPresenter: MainCameraViewOutputProtocol {
         soundService.prepare()
         lastPhotoService.start()
 
-        updateProBadges()
+        updateProState()
         NotificationCenter.default.addObserver(self,
-                                               selector: #selector(updateProBadges),
+                                               selector: #selector(didChangeProEntitlement),
                                                name: .proEntitlementDidChange,
                                                object: nil)
     }
 
-    @objc private func updateProBadges() {
+    @objc private func didChangeProEntitlement() {
+        updateProState()
+
+        if !proSubscriptionService.isProUnlocked {
+            resetLockedProValues()
+            presentTrialEndPaywallIfNeeded()
+        }
+    }
+
+    private func updateProState() {
         moduleBuilder.isProBadgeHidden = proSubscriptionService.isProUnlocked
+
+        if proSubscriptionService.isOnTrial {
+            onboardingService.isTrialEndPaywallPending = true
+        }
     }
     
     func didSetupCameraLayer() {
@@ -188,6 +201,7 @@ extension MainCameraPresenter: MainCameraViewOutputProtocol {
     
     func onViewDidAppear() {
         captureEventService.start()
+        presentTrialEndPaywallIfNeeded()
     }
 
     func didTapControl(at index: Int) {
@@ -367,6 +381,21 @@ extension MainCameraPresenter: CameraConfigurationOutput {
             self.lastPaywallDate = Date()
             self.router.presentFullPaywall(moduleOutput: self)
         }
+    }
+
+    /// Once, when the user comes back after the last day of the trial.
+    /// While another screen is open, it waits for the camera
+    private func presentTrialEndPaywallIfNeeded() {
+        guard onboardingService.isTrialEndPaywallPending,
+              proSubscriptionService.trialState == .ended,
+              !proSubscriptionService.isProUnlocked,
+              router.canPresentPaywall else {
+            return
+        }
+
+        onboardingService.isTrialEndPaywallPending = false
+        lastPaywallDate = Date()
+        router.presentFullPaywall(moduleOutput: self)
     }
     
 }
@@ -828,6 +857,29 @@ private extension MainCameraPresenter {
         updateModuleInput(for: control.controlType, with: baseControl)
     }
 
+    /// PRO has ended while the camera is open: what it had turned on must
+    /// not stay in the preview and in the next photos
+    func resetLockedProValues() {
+        // The controls are not set up yet, and they start with the base values
+        guard settingsStorage.formatControl != nil else { return }
+
+        let controls: [CameraControl?] = [settingsStorage.formatControl,
+                                          settingsStorage.noiseControl,
+                                          settingsStorage.redControl,
+                                          settingsStorage.greenControl,
+                                          settingsStorage.blueControl]
+
+        (controls.compactMap({ $0 }) + Array(settingsStorage.recipeControls.values))
+            .filter({ $0.controlType.isProControl && hasActiveProValue($0) })
+            .forEach(revertProControl)
+
+        if let preset = presetsStorage.selectedPreset, containsLockedProValues(preset.values) {
+            apply(values: preset.values)
+        }
+
+        reloadShootSettings()
+    }
+
     // MARK: - Preset controls
 
     func setupSavePresetControl() {
@@ -1110,6 +1162,7 @@ extension MainCameraPresenter: LibraryModuleOutput {
         captureEventService.start()
         // The access to the photos can be given in the library
         lastPhotoService.start()
+        presentTrialEndPaywallIfNeeded()
 
         if isGoodVisit {
             askForFeedbackIfNeeded()

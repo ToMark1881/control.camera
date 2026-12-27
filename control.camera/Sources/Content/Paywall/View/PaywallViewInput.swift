@@ -12,6 +12,8 @@ struct PaywallPlanViewProperties {
     let period: String
     let badge: String?
     let isSelected: Bool
+    /// Takes a row of its own above the other plans
+    var isWide = false
 }
 
 struct PaywallGateViewProperties {

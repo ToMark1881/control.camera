@@ -74,20 +74,19 @@ Política de privacidad: https://controlcamera.app/privacy/
 
 ## What's New
 ```
-Ahora puedes editar cualquier foto de tu fototeca directamente en Control.
+Prueba gratis durante 7 días todo lo que incluye PRO.
 
-• Abre una foto en la fototeca de Control y toca “Editar”. Puede ser de Control, de la cámara del iPhone o de otra cámara, incluidos los archivos RAW.
-• Una foto tomada con Control se abre con el look que le diste, así que puedes cambiarlo después de disparar.
-• En el editor también puedes usar tus preajustes y los looks de película de PRO.
-• Elige un formato con el dial “Proporción” y luego arrastra y pellizca para recortar. Mantén pulsada la foto para ver el original.
-• Guarda una copia o reemplaza la foto. El original se conserva en ambos casos. De una Live Photo se guarda una copia como foto fija, sin movimiento.
+• Tienes todos los controles PRO, los seis looks de película y el disparo en HEIC, RAW y ProRAW en los iPhone compatibles.
+• No es una suscripción y no se cobra nada al terminar los 7 días. Después, PRO se bloquea de nuevo y conservas tus fotos y preajustes.
+• Para empezar, gira cualquier dial con la etiqueta PRO y toca “Probar PRO gratis 7 días”. La prueba se puede usar una sola vez.
 
-Control ya está en español y en otros diez idiomas nuevos.
+Si ya tienes PRO, para ti no cambia nada.
 ```
 
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | Prueba de 7 días | 7 días con todo PRO y sus looks de película |
 | monthly | PRO mensual | Todos los controles PRO y looks de película |
 | yearly | PRO anual | Todos los controles PRO y looks de película |
 | lifetime | PRO de por vida | Todo PRO y sus looks de película, pago único |

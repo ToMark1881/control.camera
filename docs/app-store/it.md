@@ -69,20 +69,19 @@ Informativa sulla privacy: https://controlcamera.app/privacy/
 
 ## What's New
 ```
-Ora puoi modificare qualsiasi foto della tua libreria direttamente in Control.
+Prova tutto quello che offre PRO, gratis per 7 giorni.
 
-• Apri una foto in Libreria e tocca “Modifica”. Vanno bene le foto di Control, della fotocamera di iPhone e di altre fotocamere, file RAW compresi.
-• Una foto scattata con Control si apre con il look che le avevi dato, così puoi cambiarlo anche dopo lo scatto.
-• I tuoi preset funzionano anche nell’editor, e lo stesso vale per i look pellicola PRO.
-• Scegli le proporzioni con l’apposita ghiera, poi trascina e pizzica per ritagliare. Tieni premuta la foto per vedere l’originale.
-• Salva una copia o sostituisci la foto. L’originale viene conservato in entrambi i casi. Le Live Photo si possono salvare solo come copia, in una foto statica.
+• Hai tutti i controlli PRO, tutti e sei i look pellicola e lo scatto in HEIC, RAW e ProRAW sugli iPhone che li supportano.
+• Non è un abbonamento e alla fine dei 7 giorni non ti viene addebitato nulla. Poi PRO si blocca di nuovo, ma le tue foto e i tuoi preset restano.
+• Per iniziare, gira una qualsiasi ghiera con l’etichetta PRO e tocca “Prova PRO gratis per 7 giorni”. Puoi usare la prova una sola volta.
 
-Control ora è disponibile anche in italiano e in altre dieci lingue.
+Se hai già PRO, per te non cambia nulla.
 ```
 
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | Prova di 7 giorni | Controlli PRO e look pellicola per 7 giorni |
 | monthly | PRO mensile | Tutti i controlli PRO e i look pellicola |
 | yearly | PRO annuale | Tutti i controlli PRO e i look pellicola |
 | lifetime | PRO a vita | Controlli PRO e look pellicola, una tantum |

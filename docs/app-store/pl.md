@@ -69,20 +69,19 @@ Polityka prywatności: https://controlcamera.app/privacy/
 
 ## What's New
 ```
-Teraz możesz edytować każde zdjęcie z biblioteki bezpośrednio w Control.
+Testuj wszystko, co daje PRO, przez 7 dni za darmo.
 
-• Otwórz zdjęcie w Bibliotece i stuknij w Edytuj. Może pochodzić z Control, z aparatu iPhone’a albo z innego aparatu, także jako plik RAW.
-• Zdjęcie zrobione w Control otwiera się z Twoim lookiem, więc możesz go zmienić także po zrobieniu zdjęcia.
-• Twoje presety działają też w edytorze, tak samo jak looki filmowe z PRO.
-• Wybierz kształt kadru pokrętłem Proporcje, a potem wykadruj zdjęcie: przeciągaj je i rozsuwaj lub zsuwaj palce. Przytrzymaj zdjęcie, aby zobaczyć oryginał.
-• Zachowaj kopię albo zastąp zdjęcie. W obu przypadkach oryginał zostaje. Edytowane Live Photo możesz zachować tylko jako kopię: nieruchome zdjęcie.
+• Dostajesz wszystkie narzędzia PRO, wszystkie sześć looków filmowych oraz zdjęcia w HEIC, RAW i ProRAW na iPhone’ach, które je obsługują.
+• To nie jest subskrypcja, a po 7 dniach nie pobierzemy żadnej opłaty. PRO znów się wtedy zablokuje, a Twoje zdjęcia i presety zostaną z Tobą.
+• Aby zacząć, obróć dowolne pokrętło z oznaczeniem PRO i stuknij w „Testuj PRO 7 dni za darmo”. Z okresu próbnego można skorzystać tylko raz.
 
-Control działa teraz po polsku i w dziesięciu innych językach.
+Jeśli masz już PRO, nic się dla Ciebie nie zmienia.
 ```
 
 ## In-App Purchases
 | Product | Display Name | Description |
 | --- | --- | --- |
+| trial | 7 dni na próbę | Narzędzia PRO i looki filmowe przez 7 dni |
 | monthly | PRO co miesiąc | Wszystkie narzędzia PRO i looki filmowe |
 | yearly | PRO co rok | Wszystkie narzędzia PRO i looki filmowe |
 | lifetime | PRO na zawsze | Narzędzia PRO i looki filmowe, płacisz raz |

@@ -15205,6 +15205,84 @@
         }
       }
     },
+    "Paywall.legalTrial" : {
+      "comment" : "Paywall, small text under the button that starts the free trial. It must say what is lost after 7 days and what PRO costs then. %1$@ is the monthly price, %2$@ the yearly price, %3$@ the price that is paid once, all with the currency.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Test kostet nichts und ist kein Abo. Nach 7 Tagen werden die PRO-Regler und Filmlooks wieder gesperrt, es sei denn, du kaufst PRO: %1$@ pro Monat, %2$@ pro Jahr oder einmalig %3$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The trial is free and is not a subscription. After 7 days, the PRO controls and film looks lock again unless you buy PRO: %1$@ monthly, %2$@ yearly or %3$@ once."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin cargos ni suscripción. Después de 7 días, los controles PRO y los looks de película se bloquean de nuevo, salvo que compres PRO: %1$@ al mes, %2$@ al año o %3$@ en un solo pago."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans frais ni abonnement. Après 7 jours, les commandes PRO et les rendus film sont de nouveau verrouillés, sauf si vous achetez PRO : %1$@ par mois, %2$@ par an ou %3$@ en paiement unique."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun addebito e nessun abbonamento. Dopo 7 giorni i controlli PRO e i look pellicola saranno di nuovo bloccati, a meno che non acquisti PRO: %1$@ al mese, %2$@ all’anno o %3$@ una volta sola."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お試しに料金はかからず、サブスクリプションでもありません。7日間が過ぎると、PROを購入しない限りPROコントロールとフィルムルックは再びロックされます。PROの価格は月額%1$@、年額%2$@、買い切り%3$@です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요금이 청구되지 않으며 구독이 아닙니다. 7일이 지나면 PRO를 구입하지 않는 한 PRO 컨트롤과 필름 룩이 다시 잠깁니다. PRO 가격은 매월 %1$@, 매년 %2$@ 또는 일회성 구입 %3$@입니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez opłat i bez subskrypcji. Po 7 dniach narzędzia PRO i looki filmowe znów zostaną zablokowane, chyba że kupisz PRO: %1$@ miesięcznie, %2$@ rocznie albo %3$@ jednorazowo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem cobrança e sem assinatura. Após 7 dias, os controles PRO e os looks de filme voltam a ser bloqueados, a menos que você compre o PRO: %1$@ por mês, %2$@ por ano ou %3$@ em um pagamento único."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без оплати й без підписки. Через 7 днів PRO-інструменти та плівкові стилі знову заблокуються, якщо ви не придбаєте PRO: %1$@ на місяць, %2$@ на рік або %3$@ одноразово."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不收费，也不是订阅。7 天后，PRO 控件和胶片风格将重新锁定，除非你购买 PRO：每月 %1$@、每年 %2$@ 或一次付清 %3$@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "試用不收費，也不是訂閱。7 天後，PRO 控制項目和底片風格會重新鎖定。如要繼續使用，請購買 PRO：每月 %1$@、每年 %2$@，或一次買斷 %3$@。"
+          }
+        }
+      }
+    },
     "Paywall.legalYearly" : {
       "comment" : "Paywall, small text under the purchase button of the yearly plan. %@ is the price with its currency. Settings is the system app.",
       "extractionState" : "manual",
@@ -15513,6 +15591,84 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每月"
+          }
+        }
+      }
+    },
+    "Paywall.noSubscription" : {
+      "comment" : "Paywall, small text under the price 0 of the free trial: nothing renews after it. Up to 30 characters, CJK 15.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kein Abo"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no subscription"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sin suscripción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sans abonnement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nessun abbonamento"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サブスクリプションなし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구독 아님"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bez subskrypcji"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sem assinatura"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "без підписки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无需订阅"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無需訂閱"
           }
         }
       }
@@ -16531,6 +16687,84 @@
         }
       }
     },
+    "Paywall.startTrial" : {
+      "comment" : "Paywall, purchase button that starts the free trial of PRO, one line. It is not a subscription. Up to 30 characters, CJK 15.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRO 7 Tage gratis testen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try PRO free for 7 days"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probar PRO gratis 7 días"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essai PRO gratuit de 7 jours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prova PRO gratis per 7 giorni"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PROを7日間無料で試す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRO 7일 무료 체험"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testuj PRO 7 dni za darmo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testar PRO grátis por 7 dias"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRO безкоштовно на 7 днів"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRO 免费试用 7 天"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免費試用 PRO 7 天"
+          }
+        }
+      }
+    },
     "Paywall.subscribeMonthly" : {
       "comment" : "Paywall, purchase button, one line. %@ is the price with its currency. Up to 30 characters, CJK 15 without the price.",
       "extractionState" : "manual",
@@ -17049,6 +17283,162 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "解鎖所有\n控制項目。"
+          }
+        }
+      }
+    },
+    "Paywall.trial" : {
+      "comment" : "Paywall, name of the free trial in the list of plans, over the price 0. Up to 30 characters, CJK 15.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 Tage testen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7-day trial"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prueba de 7 días"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essai de 7 jours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prova di 7 giorni"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7日間お試し"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7일 무료 체험"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 dni na próbę"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teste de 7 dias"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7-денний пробний період"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 天试用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 天試用"
+          }
+        }
+      }
+    },
+    "Paywall.trialEndedSubtitle" : {
+      "comment" : "Under the title of the paywall that opens once after the last day of the free trial. The plans are below.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine 7 Testtage mit PRO sind vorbei. Deine Fotos und Presets bleiben dir erhalten. Wähle einen Tarif, um die PRO-Regler und Filmlooks wieder zu nutzen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your 7-day PRO trial has ended. Your photos and presets stay with you. Choose a plan to use the PRO controls and film looks again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu prueba de 7 días de PRO ha terminado. Conservas tus fotos y preajustes. Elige un plan para volver a usar los controles PRO y los looks de película."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre essai PRO de 7 jours est terminé. Vous conservez vos photos et vos préréglages. Choisissez une formule pour retrouver les commandes PRO et les rendus film."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua prova di 7 giorni di PRO è terminata. Le foto e i preset restano tuoi. Scegli un piano per usare di nuovo i controlli PRO e i look pellicola."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PROの7日間お試しが終了しました。写真とプリセットはそのまま残ります。PROコントロールとフィルムルックを再び使うには、プランを選択してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRO 7일 무료 체험이 종료되었습니다. 사진과 프리셋은 그대로 유지됩니다. PRO 컨트롤과 필름 룩을 다시 사용하려면 플랜을 선택하십시오."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój 7-dniowy okres próbny PRO dobiegł końca. Twoje zdjęcia i presety zostają z Tobą. Wybierz plan, aby znów używać narzędzi PRO i looków filmowych."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu teste de 7 dias do PRO terminou. Suas fotos e seus presets continuam com você. Escolha um plano para voltar a usar os controles PRO e os looks de filme."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш 7-денний пробний період PRO завершився. Фото й пресети залишаються з вами. Виберіть план, щоб знову користуватися PRO-інструментами та плівковими стилями."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 7 天 PRO 试用已结束。你的照片和预设都会保留。选择方案即可继续使用 PRO 控件和胶片风格。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRO 的 7 天試用已結束。你的照片和預設集都會保留。選擇方案即可繼續使用 PRO 控制項目和底片風格。"
           }
         }
       }
