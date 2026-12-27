@@ -1,7 +1,8 @@
 # Cloudflare (Worker control-site, static assets; see wrangler.jsonc) reads this file and adds these HTTP headers to responses.
-# The site loads nothing from other hosts, so the policy allows only its own files.
+# The policy allows only the site's own files and the script of Cloudflare Web Analytics, which Cloudflare adds to every page
+# (it reports to /cdn-cgi/rum on this domain, so connect-src stays 'self'). It is described on /privacy/.
 /*
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

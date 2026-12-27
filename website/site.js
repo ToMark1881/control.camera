@@ -35,7 +35,7 @@ vec3 appleLog(vec3 x) {
   vec3 toe = max(x + .05641088, 0.);
   return clamp(mix(47.28711 * toe * toe, .08550479 * log2(max(x + .00964052, 1e-6)) + .6933695, step(.01, x)), 0., 1.);
 }
-// img/films.png: a row of 33 blue slices for each film
+// img/films.webp: a row of 33 blue slices for each film
 vec3 cube(vec3 c) {
   vec3 q = c * 32.; float b = min(floor(q.b), 31.), y = (film * 33. + .5 + q.g) / 198.;
   return mix(texture2D(lut, vec2((b * 33. + .5 + q.r) / 1089., y)).rgb,
@@ -66,13 +66,14 @@ void main() {
 
 const NEUTRAL = { ev: 0, contrast: 0, wb: [1, 1, 1], film: -1, bloom: 0, threshold: .8, halation: 0, grain: 0, defocus: 0, shake: 0 };
 let filmsOnce;
-const filmsImg = () => filmsOnce ||= (async () => { const i = new Image(); i.src = "/img/films.png"; await i.decode(); return i; })();
+const filmsImg = () => filmsOnce ||= (async () => { const i = new Image(); i.src = "/img/films.webp"; await i.decode(); return i; })();
 
 // Draws `img` on `canvas` with the given settings. Without WebGL the plain photo stays on screen.
 async function renderer(img, canvas) {
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
   if (!gl) throw new Error("no WebGL");
-  const [films] = await Promise.all([filmsImg(), img.decode()]);
+  await img.decode();   // the photo first: on a slow network the films would compete with it
+  const films = await filmsImg();
   const W = canvas.width = img.naturalWidth, H = canvas.height = img.naturalHeight, S = Math.min(W, H) / 1500;
 
   const program = src => {
