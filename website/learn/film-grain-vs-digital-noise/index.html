@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Film grain vs digital noise: what is the difference?</title>
+<meta name="description" content="Film grain is what a film photo is made of. Digital noise comes from too little light. Compare both on one photo, and fix grainy iPhone photos.">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="og:image" content="https://controlcamera.app/img/grain.jpg">
+<meta property="og:image:alt" content="The same night street twice: with colored digital noise and with even film grain">
+<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://controlcamera.app/learn/film-grain-vs-digital-noise/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Control">
+<meta property="og:title" content="Film grain vs digital noise: what is the difference?">
+<meta property="og:description" content="Film grain is what a film photo is made of. Digital noise comes from too little light. Compare both on one photo, and fix grainy iPhone photos.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://controlcamera.app/learn/film-grain-vs-digital-noise/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6443953369">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://controlcamera.app/#website",
+   "name": "Control",
+   "url": "https://controlcamera.app/",
+   "inLanguage": "en",
+   "alternateName": [
+    "Control: Manual Camera",
+    "control.camera"
+   ],
+   "publisher": [
+    {
+     "@type": "Person",
+     "name": "Vladyslav Vdovychenko",
+     "jobTitle": "Developer",
+     "url": "https://controlcamera.app/press/"
+    },
+    {
+     "@type": "Person",
+     "name": "Vitaliy Udovenko",
+     "jobTitle": "Designer",
+     "url": "https://controlcamera.app/press/"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "url": "https://controlcamera.app/learn/film-grain-vs-digital-noise/",
+   "inLanguage": "en",
+   "author": {
+    "@type": "Person",
+    "name": "Vladyslav Vdovychenko",
+    "jobTitle": "Developer",
+    "url": "https://controlcamera.app/press/"
+   },
+   "publisher": [
+    {
+     "@type": "Person",
+     "name": "Vladyslav Vdovychenko",
+     "jobTitle": "Developer",
+     "url": "https://controlcamera.app/press/"
+    },
+    {
+     "@type": "Person",
+     "name": "Vitaliy Udovenko",
+     "jobTitle": "Designer",
+     "url": "https://controlcamera.app/press/"
+    }
+   ],
+   "isPartOf": {
+    "@id": "https://controlcamera.app/#website"
+   },
+   "image": "https://controlcamera.app/img/grain.jpg",
+   "headline": "Film grain vs digital noise: what is the difference?",
+   "description": "Film grain is what a film photo is made of. Digital noise comes from too little light. Compare both on one photo, and fix grainy iPhone photos.",
+   "dateModified": "2026-12-27",
+   "datePublished": "2026-12-27"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Guides",
+     "item": "https://controlcamera.app/learn/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Film grain vs digital noise: what is the difference?"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="/learn-grain.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="Home" width="40" height="40"><span>control.camera</span></a>
+</header>
+
+<main class="wrap doc">
+<article>
+<p class="hint"><a href="/learn/">Guides</a></p>
+<h1>Film grain vs digital noise: what is the difference?</h1>
+<p class="lead">Film grain is what a film photo is made of: specks of silver or tiny clouds of dye, scattered at random. Digital noise is a side effect of too little light: pixels next to each other catch different amounts of it, so an even wall comes out speckled. Grain looks even across the frame. Noise starts in the dark parts and is often colored.</p>
+<p class="hint">By <a href="/press/">Vladyslav Vdovychenko</a>, developer of Control. Updated <time datetime="2026-12-27">27 December 2026</time>.</p>
+
+<figure class="shot">
+  <img src="/img/grain-three.webp" width="1200" height="800" fetchpriority="high" alt="Three close-ups of a person with a pink backpack on a night street: clean, with red, green and blue speckles in the dark parts, and with even grain">
+  <figcaption class="hint">Left: clean. Middle: digital noise. Right: film grain. This is our own phone photo. The noise and the grain are simulated and stronger than usual.</figcaption>
+</figure>
+
+<h2 id="difference">Film grain vs noise, side by side</h2>
+<table>
+  <thead><tr><td></td><th scope="col">Film grain</th><th scope="col">Digital noise</th></tr></thead>
+  <tbody>
+    <tr><td>What it is</td><td>The material of the picture</td><td>An error in measuring light</td></tr>
+    <tr><td>Shape</td><td>Uneven clumps of different sizes</td><td>Separate pixels, or blotches after noise removal</td></tr>
+    <tr><td>Color</td><td>Close to the color around it</td><td>Often red, green and blue speckles</td></tr>
+    <tr><td>Where you see it</td><td>Even tones: sky, skin, walls</td><td>Dark parts first</td></tr>
+    <tr><td>What makes it stronger</td><td>A film with a higher ISO, a bigger print</td><td>Less light, brightening the photo later</td></tr>
+  </tbody>
+</table>
+
+<h2 id="compare">Compare them on one photo</h2>
+<p>Choose the sensor or the film, then raise the ISO. Watch the dark trousers and the shadow on the ground first, then the yellow path.</p>
+<figure class="sim">
+  <div class="photo">
+    <img id="grainImg" src="/img/street-close.webp" width="600" height="800" loading="lazy" alt="A person in a red hat with a pink backpack walks along a yellow path at night">
+    <canvas id="grainCv" aria-hidden="true"></canvas>
+  </div>
+  <div id="grainUi" hidden>
+    <div class="chips" id="grainModes" role="group" aria-label="What records the photo">
+      <button type="button" value="sensor">Digital sensor</button>
+      <button type="button" value="film">Film</button>
+    </div>
+    <label for="grainIso">ISO <output id="grainIsoOut" for="grainIso"></output></label>
+    <input type="range" id="grainIso" min="0" max="5" value="4">
+    <p id="grainSays" aria-live="polite"></p>
+  </div>
+  <figcaption class="hint">Our simulation. For the sensor we count the light in every pixel, with no noise removal. Your phone removes most of this noise before you see the photo. The film is an average one, not a copy of a real brand.</figcaption>
+</figure>
+<p>ISO means two different things here. On film it is a property of the roll: a fast film has bigger crystals, and they stay big in any light. On a phone the sensor is always the same. A higher ISO only makes a weak signal brighter, and the noise in it gets brighter too.</p>
+
+<h2 id="grain">What film grain is</h2>
+<p>Film is covered with tiny crystals of silver salt. Light marks some of them, and the developer turns the marked ones into black silver. So a black and white print has no gray in it, only specks and gaps. From far enough away, your eye mixes them into gray.</p>
+<figure class="sim" id="print" hidden>
+  <div class="photo live"><canvas id="printCv" role="img" aria-label="The same photo made only of black specks on white. From far away it looks gray, close up you see the specks"></canvas></div>
+  <label for="printNear">How close you look <output id="printNearOut" for="printNear"></output></label>
+  <input type="range" id="printNear" min="0" max="100" value="0">
+  <figcaption class="hint">Move the slider to walk up to the print. This is our drawing, with specks much larger than on real film. Every point is either black or white.</figcaption>
+</figure>
+<p>A single speck is too small to see. What you notice is <a href="https://www.kodak.com/en/motion/page/glossary-of-motion-picture-terms/">clumps of them</a>. Color film works in the same way, but the silver is washed out and small <a href="https://en.wikipedia.org/wiki/Film_grain">clouds of dye</a> stay in its place.</p>
+
+<h2 id="noise">Why digital photos have noise</h2>
+<p>Light arrives in separate portions, photons, and they land like rain. Put a row of cups under a light rain for a second, and one catches three drops, the next one five. In a downpour they all fill up almost equally.</p>
+<p>Pixels are these cups. If a pixel catches about 10,000 photons, it is usually off by about 1%, and you do not see it. With 100 photons it is off by 10%. The rule is a <a href="https://en.wikipedia.org/wiki/Shot_noise">square root</a>: a hundred times less light makes the noise ten times more visible. The electronics of the camera add a little noise of their own, mostly in the dark parts.</p>
+<p>The color comes from the sensor too. Each pixel measures only red, green or blue, and each of the three makes its own errors.</p>
+
+<h2 id="iphone">Why your iPhone photos look grainy</h2>
+<p>It is noise, and almost always the reason is too little light. Find your case:</p>
+<table>
+  <thead><tr><th scope="col">What you see</th><th scope="col">Why</th><th scope="col">What helps</th></tr></thead>
+  <tbody>
+    <tr><td>Speckles in a dim room or at night</td><td>Little light, high ISO</td><td>Turn on a lamp, or use Night mode and keep the phone still</td></tr>
+    <tr><td>Only zoomed photos are grainy</td><td>The zoom lens lets in less light, or the phone enlarges a part of the frame</td><td>Go back to 1x and step closer</td></tr>
+    <tr><td>It appeared after editing</td><td>You made dark parts brighter, and the noise with them</td><td>Lower Shadows, Exposure and Brilliance</td></tr>
+    <tr><td>Soft blotches like watercolor</td><td>The phone removed noise and took detail with it</td><td>More light. See <a href="/learn/turn-off-iphone-photo-processing/">how to turn off iPhone photo processing</a></td></tr>
+    <tr><td>You set a fast shutter speed</td><td>A short exposure collects little light</td><td>Choose <a href="/learn/iphone-shutter-speed/">the slowest speed</a> that still stops the movement</td></tr>
+  </tbody>
+</table>
+<p>Night mode turns on by itself in the dark on iPhone 11 and later. To get more light into the photo, <a href="https://support.apple.com/en-us/102519">set the capture time to Max</a> and put the phone on something solid.</p>
+<p>The lens matters more than it seems. On iPhone 17 Pro the main camera has an aperture of ƒ/1.78 and the 4x camera <a href="https://support.apple.com/en-us/125090">ƒ/2.8</a>. That is about 2.5 times less light on every square millimeter of the sensor.</p>
+
+<h2 id="fix">How to fix a photo that is already grainy</h2>
+<ol>
+  <li>Open it in Photos, tap the edit button and lower Exposure or Shadows a little. Noise hides in the dark, and a night photo may be dark.</li>
+  <li>Move Noise Reduction up slowly. Stop when hair or leaves start to look painted.</li>
+  <li>If colored speckles remain, make the photo black and white. Without color, noise looks much more like film.</li>
+</ol>
+
+<h2 id="why">Why people add grain on purpose</h2>
+<ul>
+  <li><b>Smooth areas get a surface.</b> A clean digital sky or cheek can look like plastic. Fine grain gives it texture.</li>
+  <li><b>It hides bands in the sky.</b> A smooth sunset can split into stripes, and a little randomness <a href="https://www.redsharknews.com/the-art-of-noise-and-why-film-just-looks-better?hs_amp=true">breaks them up</a>.</li>
+  <li><b>It hides blotches.</b> One even layer covers the marks of noise removal.</li>
+  <li><b>It reminds us of film.</b> We have seen it in old photos and movies all our lives.</li>
+</ul>
+
+<h2 id="add">How to add grain to photos on iPhone</h2>
+<h3>iPhone 18 Pro and iPhone Duo</h3>
+<p>The Camera app has <a href="https://www.macrumors.com/how-to/iphone-18-pro-texture-controls-photographic-styles/">its own grain</a>, so you need nothing else.</p>
+<ol>
+  <li>In Camera, tap the button with six dots, then Styles.</li>
+  <li>Swipe to a style and tap Customize.</li>
+  <li>Tap Texture, choose Film and check that Grain is on.</li>
+</ol>
+<h3>Other iPhones</h3>
+<p>As of iOS 27, Adjust in Photos has no grain slider, so you need an app. In Control, the app we make, the dials are called Noise and Grain Size. Both are part of PRO.</p>
+<ol>
+  <li>On the camera screen, tap the photo next to the shutter button to open Library. Open a photo and tap Edit.</li>
+  <li>Swipe to the Noise dial and turn it up until you notice the grain.</li>
+  <li>Go one step back. For most photos you end up between 2 and 4.</li>
+  <li>For rougher grain, as on a fast film, turn Grain Size to 2.</li>
+</ol>
+<p>Our grain has no color, only light and dark, so it does not look like sensor noise. For film colors as well, see <a href="/learn/iphone-photos-look-like-film/">how to make iPhone photos look like film</a>.</p>
+
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+  <li><b>Judging it zoomed in.</b> Look at the whole photo, at the size other people will see it.</li>
+  <li><b>Adding grain over strong noise.</b> You get both. Remove the colored speckles first.</li>
+  <li><b>The same strength everywhere.</b> A night street can take more grain than a face in daylight.</li>
+  <li><b>Very fine grain for a chat.</b> Messengers compress photos, and the finest grain disappears or turns into squares.</li>
+</ul>
+
+<h2 id="try">Try it tonight</h2>
+<p>Take a photo of a plain wall with the lamp on. Turn the lamp off, leave a little light from the next room and take the same photo with Night mode off. Zoom in on both. The speckles in the second one are the raindrops from the story above.</p>
+<p><a class="badge" href="https://apps.apple.com/app/apple-store/id6443953369?pt=119393519&amp;ct=site-learn&amp;mt=8"><img src="/img/app-store-white.svg" width="168" height="56" loading="lazy" alt="Download Control on the App Store"></a></p>
+<p class="hint">Control is free to download, with manual ISO and shutter speed. Grain, halation and film looks are part of PRO.</p>
+<p>Next: <a href="/learn/halation-vs-bloom/">what halation is, and how bloom is different</a>, or <a href="/learn/iphone-shutter-speed/">how to change shutter speed on iPhone</a>.</p>
+</article>
+</main>
+
+<footer class="wrap foot">
+  <span>© 2026 control.camera</span>
+  <a href="/learn/">Guides</a>
+  <a href="/press/">Press</a>
+  <a href="/privacy/">Privacy</a>
+  <a href="/support/">Support</a>
+  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+</footer>
+</body>
+</html>

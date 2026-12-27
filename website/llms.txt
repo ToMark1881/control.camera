@@ -8,6 +8,7 @@ Control is made by two friends, Vladyslav Vdovychenko (development) and Vitaliy 
 - [How to change shutter speed on iPhone](https://controlcamera.app/learn/iphone-shutter-speed/): steps for iPhone 18 Pro and for older models, and which speed to choose
 - [How to make iPhone photos look like film](https://controlcamera.app/learn/iphone-photos-look-like-film/): settings for the Photos app, grain on iPhone 18 Pro, and film looks in a camera app
 - [What is halation, and how is bloom different?](https://controlcamera.app/learn/halation-vs-bloom/): why film gives lights a red glow, how bloom differs, and how to get both on iPhone
+- [Film grain vs digital noise: what is the difference?](https://controlcamera.app/learn/film-grain-vs-digital-noise/): where each comes from, why iPhone photos look grainy and how to fix them, and how to add grain
 - [How to turn off iPhone photo processing](https://controlcamera.app/learn/turn-off-iphone-photo-processing/): what reduces processing on each iPhone model, RAW and ProRAW, and how to fix an overprocessed photo
 - [Press kit](https://controlcamera.app/press/): facts, prices, images and contact
 - [Support](https://controlcamera.app/support/): common questions
